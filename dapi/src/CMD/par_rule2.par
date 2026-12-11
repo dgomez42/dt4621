@@ -1,10 +1,9 @@
 ;/*
 ; ***********************************************************************
 ; *
-; *                           Copyright ©
+; *                           Coryright (c)
 ; *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
 ; *    © Compaq Computer Corporation 1999, All Rights Reserved
-; *    Copyright © 2000 Force Computers, Inc., a Solectron company Alll rights reserved.
 ; *
 ; *    Restricted Rights: Use, duplication, or disclosure by the U.S.
 ; *    Government is subject to restrictions as set forth in subparagraph
@@ -12,9 +11,9 @@
 ; *    52.227-14 Alt. III, as applicable.
 ; *
 ; *    This software is proprietary to and embodies the confidential
-; *    technology of Force Computers Incorporated and other parties.
+; *    technology of Digital Equipment Corporation and other parties.
 ; *    Possession, use, or copying of this software and media is authorized
-; *    only pursuant to a valid written license from Force or an
+; *    only pursuant to a valid written license from Digital or an
 ; *    authorized sublicensor.
 ; *
 ; ***********************************************************************
@@ -98,14 +97,14 @@
 ; * 034     GL      04/21/1998      "X:YY Uhr" will be "X Uhr, YY"
 ; * 035     GL      04/28/1998      Need DM for rule 393.  Check dictionary miss before
 ; *                                 breaking away the string like "TextToSpeech..." to "Text To Speech..." 
-; * 036		MGS		06/09/1998		Added German compound nouns stuff
+; *	036		MGS		06/09/1998		Added German compound nouns stuff
 ; * 037		MGS		06/15/1998		really fixed bats 424 V4.40.38
-; * 038		GL		07/27/1998      BATS#717 apply forward slash rule(rule 388) to all languages.
+; * 038     GL      07/27/1998      BATS#717 apply forward slash rule(rule 388) to all languages.
 ; * 039		MGS		08/18/1998		BATS#727 Added Latin American to the rules
 ; * 040		GL		10/15/1998		Added DM to the rules 388 and 391 to support the
 ; *                                 dict entry like "c/c" or "km2"
-; * 041		MGS		10/20/1998		BATS #770 Added UK date format to US english for mode europe
-; * 042		GL		10/28/1998		BATS #781 fix "punto de" problem
+; * 041	    MGS		10/20/1998		BATS #770 Added UK date format to US english for mode europe
+; * 042     GL		10/28/1998		BATS #781 fix "punto de" problem
 ; * 043		MGS		11/09/1998		Added Spanish phone number rules
 ; *									fixed a number of incorrect rule numbers
 ; * 044		MGS		11/10/1998		Spanish date and credit card number rules
@@ -117,10 +116,6 @@
 ; * 049		MGS		01/19/1999		Added spanish rile or 1 to uno conversion
 ; * 050		MGS		03/03/1999		BATS #744 Part of the fix for lynchburg
 ; * 051		MGS		03/11/1999		BATS #876 Fixed phone number with highlighting
-; * 052		MGS		10/19/1999		BATS #911 fixed `` problem with internet stuff
-; * 053		MGS		05/09/2000		Changed periods at the end of phone numbers to commas
-; * 054 	CAB		10/16/2000		Changed copyright info
-; * 055		MGS		10/24/2000		Fixed '' problem and alpha/alpha should not pronoune the /
 ; *
 ; */
 ;
@@ -185,9 +180,9 @@ STOP,R650
 ; GL 03/11/1997 BATS#286 fix the right TYPE_quot problem
 ; GL 04/02/1997 BATS#331 add " in this list
 ; need to handle "(test)," and "(test)test" differently.
-0xFFFFFFFF-0x00000032:R31,o/d/S{'"','``','\'\''}<1>//S{W<+>,H<+>,'$','-','_',',','%','.'}<+>o/d/E<+>//d/S{')',']','>','}','"','\'\'','``'}<+>/E<+>
-0xFFFFFFFF-0x00000032:R32,o/d/S{'"','``','\'\''}<1>//S{W<+>,H<+>,'$','-','_',',','%','.'}<+>o/E<+>/r/S{')',']','>','}','"','\'\'','``'}<+>/' '/S{H<+>,'-','_'}<+>
-0xFFFFFFFF-0x00000032:R33,o/d/S{'"','``','\'\''}<1>//S{W<+>,H<+>,'$','-','_',',','%','.'}<+>o/E<+>/d/S{')',']','>','}','"','\'\'','``'}<+>/
+0xFFFFFFFF-0x00000032:R31,o/d/'"'//S{W<+>,H<+>,'$','-','_',',','%','.'}<+>o/d/E<+>//d/S{')',']','>','}','"'}<+>/E<+>
+0xFFFFFFFF-0x00000032:R32,o/d/'"'//S{W<+>,H<+>,'$','-','_',',','%','.'}<+>o/E<+>/r/S{')',']','>','}','"'}<+>/' '/S{H<+>,'-','_'}<+>
+0xFFFFFFFF-0x00000032:R33,o/d/'"'//S{W<+>,H<+>,'$','-','_',',','%','.'}<+>o/E<+>/d/S{')',']','>','}','"'}<+>/
 
 ; GL 05/14/1997 BATS#373,374,375,376 fix the e-mail parsing problem
 ; force to spell VMS mail node
@@ -266,17 +261,10 @@ STOP,R650
 0xFFFFFFFF-0x00000032:R53,P<1>
 0xFFFFFFFF-0x00000032:R5300,A<+>
 
-;MGS add French Money strings
-0x00000002-0xFFFFFFFF:R48,o/S{'-','+'}<1>/S{D<+>,'.'D<+>,'\,'D<+>}<+>'f'
-
 ; take care of meaningful double punctuation  like "boom!,"
 ; GL 04/02/1997 For BATS#328
 ; MGS 11/16/1998 BATS #810
 0xFFFFFFFF-0x00000032:R54;H56,A<+>S{'?','!'}<+>r/S{',','.',';','!','-'}<1>/' '0x80'.'0x81' '/
-
-; BATS #911 fixed `` problem with internet stuff
-0xFFFFFFFF-0x00000032:R5400;H53,r/'``'/'"'/W~<*>
-0xFFFFFFFF-0x00000032:R5401;H53,r/'\'\''/'"'/W~<*>
 
 ; punct some multiple deletion  ??? -> ?   ... -> .
 ;!0xFFFFFFFF-0x00000032:R55;H55,W~<*>($1,E<1>)d/S{$1}<+>/W~<*>
@@ -346,9 +334,7 @@ STOP,R140
 ; rule number 400 - 499
 0x00000004-0xFFFFFFFF:R400,Dx[0-23]r/($1,S{',',':'}<1>)/':'/Dx[0-59]o/r/$1/':'/Dx[0-59]/W<0-3>d/S{'U'`hr`,`h.`,`h`}<1>/
 ;  german dates  DD/MM/YYYY or DD/MM/YY
-0x00000004-0xFFFFFFFF:R401,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/german_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
-; dates as such 20.november.2000 for all languages
-0x00000004-0xFFFFFFFF:R4010,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/german_month_words,A<+>/r/$7/$9/|FAIL/o/r/$1/'-'/D<2,4>/
+0x00000004-0xFFFFFFFF:R401,Dx[1-31]r/($1,S{'/','-','.'}<1>)/'-'/h/german_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
 ;  german .wav need to pronunce as .wehv
 0x00000004-0xFFFFFFFF:R402,r/'wav'/'wehv'/
 
@@ -375,25 +361,23 @@ STOP,R140
 ; rule numbers 500 - 550                 
 ;  spanish dates  DD/MM/YYYY or DD/MM/YY
 ;  Uk english rule as well
-0x00000048-0xFFFFFFFF:R500,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/spanish_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
+0x00000048-0xFFFFFFFF:R500,Dx[1-31]r/($1,S{'/','-','.'}<1>)/'-'/h/spanish_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
 
 ; US rule for the ones that are not UK format
 ;  /* US dates for spanish */  /* 5/10/96  5-10-96 */
 0x00000048-0xFFFFFFFF:R514,d/($1,h/spanish_months,Dx[1-12]/r/$7/$9/|FAIL/)($2,S{'/','-'}<1>)/Dx[1-31]r/$2/'-'$1'-'/D<2,4>
-; dates as such 20.november.2000 
-0x00000048-0xFFFFFFFF:R5140,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/spanish_month_words,A<+>/r/$7/$9/|FAIL/o/r/$1/'-'/D<2,4>/
 
 ; MGS 11/09/1998 Spanish phone numbers
 ;us phone numbers with a twist
-0x00000048-0xFFFFFFFF:R501;H547,o/'1'r/'-'/0x86', '//i/D<2-3>/0x86' '/r/'-'/0x86', '/i/Dx[2-9]D<2>/0x86' '/r/'-'/0x86', '/a/i/Dx<4>/0x86' '//0x860x80','0x81/ 
+0x00000048-0xFFFFFFFF:R501;H547,o/'1'r/'-'/0x86', '//i/D<2-3>/0x86' '/r/'-'/0x86', '/i/Dx[2-9]D<2>/0x86' '/r/'-'/0x86', '/a/i/Dx<4>/0x86' '//0x860x80'.'0x81/ 
 ;  /* phone number 1 508 555 1212  and 508 555 1212 */
-0x00000048-0xFFFFFFFF:R502;H547,o/'1'r/' '/0x86', '//i/D<2-3>/0x86' '/r/' '/0x86', '/i/Dx[2-9]D<2>/0x86' '/r/' '/0x86', '/a/i/Dx<4>/0x86' '//0x860x80','0x81/
+0x00000048-0xFFFFFFFF:R502;H547,o/'1'r/' '/0x86', '//i/D<2-3>/0x86' '/r/' '/0x86', '/i/Dx[2-9]D<2>/0x86' '/r/' '/0x86', '/a/i/Dx<4>/0x86' '//0x860x80'.'0x81/
 
 ; GL 05/14/1997 BATS#373,374,375,376 fix the e-mail parsing problem
 ; add comma after and before area code
 ;  /* phone number  (508)555-1212 (508) 555-1212 (508)555 1212 (508) 555 1212 */
 ;  /* (508)5551212 (508) 5551212 */
-0x00000048-0xFFFFFFFF:R503;H547,b/a/i/D<2-3>/0x86' '//0x86', '//0x80','0x81/W<*>i/Dx[2-9]D<2>/0x86' '/r/S{'-',' ',''}<1>/0x86', '/a/i/Dx<4>/0x86' '//0x860x80','0x81/
+0x00000048-0xFFFFFFFF:R503;H547,b/a/i/D<2-3>/0x86' '//0x86', '//0x80','0x81/W<*>i/Dx[2-9]D<2>/0x86' '/r/S{'-',' ',''}<1>/0x86', '/a/i/Dx<4>/0x86' '//0x860x80'.'0x81/
 ;
 ;spanish phone numbers
 0x00000048-0xFFFFFFFF:R504;H520,D<2-3>S{W<1-3>,'-'}<1>D<5,7,9,11>
@@ -410,7 +394,7 @@ STOP,R140
 
 ; * 044		MGS		11/10/1998		Spanish date and credit card number rules
 ; credit card numbers for spanish
-0x00000048-0xFFFFFFFF:R515;H547,i/D<4>/0x86' '/r/'-'/0x86', '/i/D<4>/0x86' '/r/'-'/0x86', '/i/D<4>/0x86' '/r/'-'/0x86', '/a/i/D<4>/0x86' '//0x860x80','0x81/
+0x00000048-0xFFFFFFFF:R515;H547,i/D<4>/0x86' '/r/'-'/0x86', '/i/D<4>/0x86' '/r/'-'/0x86', '/i/D<4>/0x86' '/r/'-'/0x86', '/a/i/D<4>/0x86' '//0x860x80'.'0x81/
 
 ; MGS new spanish rule. for 1 to uno
 0x00000048-0xFFFFFFFF:R516;H399,r/'1'/'uno'/S{W<1-3>D<1>,E<1>}<1>
@@ -419,22 +403,9 @@ STOP,R140
 ;UK English Rules 0x00000020
 ; rule numbers 551 - 599                 
 ; UK dates  DD/MM/YYYY or DD/MM/YY
-0x00000020-0xFFFFFFFF:R551,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/english_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
+0x00000020-0xFFFFFFFF:R551,Dx[1-31]r/($1,S{'/','-','.'}<1>)/'-'/h/english_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
 ; UK address rule
 0x00000020-0xFFFFFFFF:R552,U<+>D<+>r/' _ '/', '/D<+>U<+>
-
-;French Rules 0x00000002
-
-;MGS French ordinals
-0x00000002-0xFFFFFFFF:R3880,D<+>S{`er`,`ème`,`ère`}<1>
-;MGS French time strings
-0x00000002-0xFFFFFFFF:R4801,Dx[0-24]'h'Dx[0-60]
-; FR dates  DD/MM/YYYY or DD/MM/YY
-0x00000002-0xFFFFFFFF:R5510,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/french_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
-;  /* dates */  /* 5/10/96  5-10-96 */
-0x00000002-0xFFFFFFFF:R3120,d/($1,h/french_months,Dx[1-12]/r/$7/$9/|FAIL/)($2,S{'/','-'}<1>)/Dx[1-31]r/$2/'-'$1'-'/D<2,4>
-; dates as such 20.november.2000 
-0x00000002-0xFFFFFFFF:R31201,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/french_month_words,A<+>/r/$7/$9/|FAIL/o/r/$1/'-'/D<2,4>/
 
 
 ;English Rules 0x00000001
@@ -458,9 +429,7 @@ STOP,R140
 
 ; MGS 10/20/1998 BATS #770 Added UK date format to US english for mode europe
 ; UK dates for us english  DD/MM/YYYY or DD/MM/YY
-0x00000001-0x00000008:R317,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/english_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
-; dates as such 20.november.2000 for all languages
-0xFFFFFFFF-0xFFFFFFFF:R318,Dx[1-31]r/($1,S{'/','-','.',' . '}<1>)/'-'/h/month_words,A<+>/r/$7/$9/|FAIL/o/r/$1/'-'/D<2,4>/
+0x00000001-0x00000008:R317,Dx[1-31]r/($1,S{'/','-','.'}<1>)/'-'/h/english_months,Dx[1-12]/r/$7/$9/|FAIL/r/$1/'-'/D<2,4>
 ;  /* dates */  /* 5/10/96  5-10-96 */
 0x00000001-0xFFFFFFFF:R312,d/($1,h/english_months,Dx[1-12]/r/$7/$9/|FAIL/)($2,S{'/','-'}<1>)/Dx[1-31]r/$2/'-'$1'-'/D<2,4>
 ;  /* Dr. Lin  DR. Lin  Dr. LIN  DR. LIN (cover in ls_task.c)  */ 
@@ -575,10 +544,7 @@ STOP,R140
 ; GL 03/12/1997 BATS#288 change rule to handel "source/destination" problem
 ; testing new rule hit type
 ;0x00000021-0xFFFFFFFF:R388,S{A<+>,D<+>}<1>r/'/'/' / '/A<+>C<*>
-; Fix August/Arfung per Corine.
-0xFFFFFFFF-0xFFFFFFFF:R3887;DM,A<+>r/'/'/' '/A<+>
-; fix this rule so Aut/ser34 works correctly
-0xFFFFFFFF-0xFFFFFFFF:R388;H8020;DM,S{A<+>,D<+>}<1>r/'/'/' / '/A<+>W~<*>
+0xFFFFFFFF-0xFFFFFFFF:R388;DM,S{A<+>,D<+>}<1>r/'/'/' / '/A<+>W~<*>
 
 ; break away any word mixed number ex: "disk2" to "disk 2"  "2disk" to "2 disk"
 ; but don't break away 1st 2nd 3rd or 4th
@@ -613,29 +579,29 @@ STOP,R140
 
 ;  /* phone number 1-508-555-1212  and 508-555-1212 */
 ;  need for all local language to support the possible US phone number.
-0x0000006F-0xFFFFFFFF:R204,o/'1'r/'-'/', '//i/D<3>/' '/r/'-'/', '/i/Dx[2-9]D<2>/' '/r/'-'/', '/a/i/Dx<4>/' '//0x80','0x81/ 
+0x0000006F-0xFFFFFFFF:R204,o/'1'r/'-'/', '//i/D<3>/' '/r/'-'/', '/i/Dx[2-9]D<2>/' '/r/'-'/', '/a/i/Dx<4>/' '//0x80'.'0x81/ 
 ;  /* phone number 1 508 555 1212  and 508 555 1212 */
 ; * 051		MGS		03/11/1999		BATS #876 Fixed phone number with highlighting
-0x0000006F-0xFFFFFFFF:R205,o/'1'r/W<1-3>/', '//i/D<3>/' '/r/W<1-3>/', '/i/Dx[2-9]D<2>/' '/r/W<1-3>/', '/a/i/Dx<4>/' '//0x80','0x81/
+0x0000006F-0xFFFFFFFF:R205,o/'1'r/W<1-3>/', '//i/D<3>/' '/r/W<1-3>/', '/i/Dx[2-9]D<2>/' '/r/W<1-3>/', '/a/i/Dx<4>/' '//0x80'.'0x81/
 
 ; GL 05/14/1997 BATS#373,374,375,376 fix the e-mail parsing problem
 ; add comma after and before area code
 ;  /* phone number  (508)555-1212 (508) 555-1212 (508)555 1212 (508) 555 1212 */
 ;  /* (508)5551212 (508) 5551212 */
 ;!0x0000000F-0xFFFFFFFF:R206,d/'('/i/D<3>/' '/r/')'W<*>/', '/i/Dx[2-9]D<2>/' '/r/S{'-',' ',''}<1>/', '/a/i/Dx<4>/' '//0x80'.'0x81/
-0x0000006F-0xFFFFFFFF:R206,b/a/i/D<3>/' '//', '//0x80','0x81/W<*>i/Dx[2-9]D<2>/' '/r/S{'-',' ',''}<1>/', '/a/i/Dx<4>/' '//0x80','0x81/
+0x0000006F-0xFFFFFFFF:R206,b/a/i/D<3>/' '//', '//0x80','0x81/W<*>i/Dx[2-9]D<2>/' '/r/S{'-',' ',''}<1>/', '/a/i/Dx<4>/' '//0x80'.'0x81/
 
 ;  /* phone number 15085551212 and 5085551212 */
-0x00000001-0xFFFFFFFF:R207,o/a/'1'/', '//a/i/Dx[2-9]D<2>/' '//', '/a/i/Dx[2-9]D<2>/' '//', '/a/i/Dx<4>/' '//0x80','0x81/
+0x00000001-0xFFFFFFFF:R207,o/a/'1'/', '//a/i/Dx[2-9]D<2>/' '//', '/a/i/Dx[2-9]D<2>/' '//', '/a/i/Dx<4>/' '//0x80'.'0x81/
 ;  /* phone number 555-1212   555 1212  5551212 */
-0x00000001-0xFFFFFFFF:R208,i/D[2-9]D<2>/' '/r/S{'-',W<1-3>,''}<1>/', '/a/i/D<4>/' '//0x80','0x81/
+0x00000001-0xFFFFFFFF:R208,i/D[2-9]D<2>/' '/r/S{'-',W<1-3>,''}<1>/', '/a/i/D<4>/' '//0x80'.'0x81/
 
 ; GL 10/31/1997 add UK phone number rule */
 ;  /* phone number  (19323)43154 19323-43154
-0x00000020-0xFFFFFFFF:R210,i/D<5>/' '/r/S{'-',W<1-3>,''}<1>/', '/a/i/D<5>/' '//0x80','0x81/
+0x00000020-0xFFFFFFFF:R210,i/D<5>/' '/r/S{'-',W<1-3>,''}<1>/', '/a/i/D<5>/' '//0x80'.'0x81/
 
 ; credit card numbers
-0xFFFFFFFF-0xFFFFFFFF:R212,i/D<4>/' '/r/'-'/', '/i/D<4>/' '/r/'-'/', '/i/D<4>/' '/r/'-'/', '/a/i/D<4>/' '//0x80','0x81/
+0xFFFFFFFF-0xFFFFFFFF:R212,i/D<4>/' '/r/'-'/', '/i/D<4>/' '/r/'-'/', '/i/D<4>/' '/r/'-'/', '/a/i/D<4>/' '//0x80'.'0x81/
 
 ; * 048		MGS		12/18/1998		BATS #634 fixed math mode for /
 ;math mode rule for /
@@ -732,12 +698,6 @@ STOP,R533
 ;rest of the number
 0xFFFFFFFF-0xFFFFFFFF:R530;C530;M537,d/o/S{W<+>,'-'}<1>//a/D<2>/', '/
 STOP,R537
-
-
-0xFFFFFFFF-0xFFFFFFFF:R8020;C391,S{A<+>,D<+>}<1>r/'/'/' / '/
-
-STOP,R8030
-
 
 
 
@@ -950,31 +910,6 @@ WY~Wyoming
 11~nov
 12~dec
 
-[DICT,french_months]
-1~jan
-2~fev
-3~mar
-4~avr
-5~mai
-6~jun
-7~jui
-8~aou
-9~sep
-01~jan
-02~fev
-03~mar
-04~avr
-05~mai
-06~jun
-07~jui
-08~auo
-09~sep
-10~oct
-11~nov
-12~dec
-
-
-
 ;unused dictionary commented
 ;[DICT,3_letter_email]
 ;org~org
@@ -1153,61 +1088,19 @@ Nov~
 Dec~
 
 [DICT,month_words]
-January~jan
-February~feb
-March~mar
-April~apr
-May~may
-June~jun
-July~jul
-August~aug
-September~sep
-October~oct
-November~nov
-December~dec
+January~
+February~
+March~
+April~
+May~
+June~
+July~
+August~
+September~
+October~
+November~
+December~
 
-[DICT,german_month_words]
-Januar~jan
-Februar~feb
-März~mär
-April~apr
-Mag~mai
-Mai~mai
-Juni~jun
-Juli~jul
-August~aug
-September~sep
-Oktober~okt
-Nevember~nov
-Dezember~dez
-
-[DICT,spanish_month_words]
-Enero~ene
-Febrero~feb
-Marcha~mar
-Abril~abr
-Puede~may
-Junio~jun
-Julio~jul
-Agosto~ago
-Septiembre~sep
-Octubre~oct
-Nevember~nov
-Diciembre~dic
-
-[DICT,french_month_words]
-Janvier~jan
-Février~fev
-Mars~mar
-Avril~avr
-Peut~mai
-Juin~jun
-Juillet~jul
-Août~auo
-Septembre~sep
-Octobre~oct
-Nevember~nov
-Décembre~dec
 
 [DICT,day_words]
 Mon~Monday

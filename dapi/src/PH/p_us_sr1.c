@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright (c)
- *	  Copyright © 2000 Force Computers, a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997 All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -35,11 +34,7 @@
  *	002 SIK		07/12/1996  	Cleaning up and maintenance
  *  003	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
  *  004	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
- *  005	MGS		04/13/2000		Changes for integrated phoneme set 
- *  006 NAL		06/12/2000		Warning removal
- *  007 EAB     06/28/2000     	Unified Phoneme Set Changes
- *  008	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- *  009 CAB		10/18/2000		Changed copyright info and formatted comments
+ *
  */
 
 /* 
@@ -50,7 +45,7 @@
 #define NOCLUSTER   	0
 #define CLUSTER      	1
 #define CLUSTER_TRYS   	2
-
+
 /*
  *      Function Name: get_stress_of_conson()       
  *
@@ -67,11 +62,8 @@
  *      Comments:
  *
  */
-static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compound_destress)
+static void get_stress_of_conson (PDPH_T pDph_t, short msym, short compound_destress)
 {
-	//PKSD_T                  pKsd_t = phTTS->pKernelShareData;
-	PDPH_T                  pDph_t = phTTS->pPHThreadData;
-	
 	short                   m, mcl = 0, cl = 0, sy = 0, stresslevel = 0;
 /* GL 04/21/1997  change this for the OSF build */
 	extern short            phcluster (short f, short s);
@@ -97,33 +89,33 @@ static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compou
 					return;
 				/* See if triple of consonants next to vowel is legal cluster */
 				if ((mcl == 3)
-					&& ((cl != CLUSTER_TRYS) || (pDph_t->symbols[m - 3] != USP_S)))
+					&& ((cl != CLUSTER_TRYS) || (pDph_t->symbols[m - 3] != S)))
 					return;
 			}
 			if (sy == S1)
 			{
-				add_feature (pDph_t, FSTRESS_1, (short)(CURRPHONE) ); // NAL warning removal
+				add_feature (pDph_t, FSTRESS_1, CURRPHONE);
 #ifdef MSDBG8
 				printf ("add_feature(FSTRESS_1,CURRPHONE)\n");
 #endif
 			}
 			if (sy == S2)
 			{
-				add_feature (pDph_t, FSTRESS_2, (short)(CURRPHONE) ); // NAL warning removal
+				add_feature (pDph_t, FSTRESS_2, CURRPHONE);
 #ifdef MSDBG8
 				printf ("add_feature(FSTRESS_2, CURRPHONE)\n");
 #endif
 			}
 			if (sy == SEMPH)
 			{
-				add_feature (pDph_t, FEMPHASIS, (short)(CURRPHONE) ); // NAL warning removal
+				add_feature (pDph_t, FEMPHASIS, CURRPHONE);
 #ifdef MSDBG8
 				printf ("add_feature(FEMPHASIS, CURRPHONE)\n");
 #endif
 			}
 			return;
 		}
-		if ((phone_feature(pDph_t, sy) & FSYLL) IS_PLUS)
+		if ((featb[sy] & FSYLL) IS_PLUS)
 		{
 			return;					   /* No stress before vowel */
 		}
@@ -133,7 +125,7 @@ static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compou
 		}
 	}
 }
-
+
 /*
  *      Function Name: phcluster()
  *
@@ -153,47 +145,47 @@ short phcluster (short f, short s)
 {
 	switch (f)
 	{
-	case USP_P:
-		if ((s == USP_LL) || (s == USP_R))
+	case P:
+		if ((s == LL) || (s == R))
 			return (CLUSTER_TRYS);
 		break;
-	case USP_B:
-		if ((s == USP_LL) || (s == USP_R))
+	case B:
+		if ((s == LL) || (s == R))
 			return (CLUSTER);
 		break;
-	case USP_F:
-		if (s == USP_R)
+	case F:
+		if (s == R)
 			return (CLUSTER_TRYS);
-		if (s == USP_LL)
+		if (s == LL)
 			return (CLUSTER);
 		break;
-	case USP_T:
-		if (s == USP_R)
+	case T:
+		if (s == R)
 			return (CLUSTER_TRYS);
-		if (s == USP_W)
+		if (s == W)
 			return (CLUSTER);
 		break;
-	case USP_D:
-	case USP_TH:
-		if ((s == USP_R) || (s == USP_W))
+	case D:
+	case TH:
+		if ((s == R) || (s == W))
 			return (CLUSTER);
 		break;
-	case USP_K:
-		if ((s == USP_R) || (s == USP_LL) || (s == USP_W))
+	case K:
+		if ((s == R) || (s == LL) || (s == W))
 			return (CLUSTER_TRYS);
 		break;
-	case USP_G:
-		if ((s == USP_R) || (s == USP_LL) || (s == USP_W))
+	case G:
+		if ((s == R) || (s == LL) || (s == W))
 			return (CLUSTER);
 		break;
-	case USP_S:
-		if ((s == USP_W) || (s == USP_LL) || (s == USP_P) || (s == USP_T)
-			|| (s == USP_K) || (s == USP_M) || (s == USP_N) || (s == USP_F))
+	case S:
+		if ((s == W) || (s == LL) || (s == P) || (s == T)
+			|| (s == K) || (s == M) || (s == N) || (s == F))
 			return (CLUSTER);
 		break;
-	case USP_SH:
-		if ((s == USP_W) || (s == USP_LL) || (s == USP_P) || (s == USP_T)
-			|| (s == USP_R) || (s == USP_M) || (s == USP_N))
+	case SH:
+		if ((s == W) || (s == LL) || (s == P) || (s == T)
+			|| (s == R) || (s == M) || (s == N))
 			return (CLUSTER);
 		break;
 	}

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron company. All rights reserved 
+ *                           Coryright (c)
  *    Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -31,9 +30,6 @@
  *	Rev	Who		Date    	Description
  *	---	-----	-----------	-----------------------------------------------
  *	001	MGS		08/18/1998	Fixed missing ;
- *	002	NAL		05/23/2000	Changed NULLs to 0 for integer varaible initialization
- *								(warning removal)
- *  003 CAB		10/16/2000	Changed copyright info
  */
 
 
@@ -300,10 +296,10 @@ int noun_character_mapping_table[256] = {
 
 int noun_number_of_conjunctions = 0;
 
-int noun_conjunction = 0; // NAL warning removal
+noun_conjunction = NULL;
 
-int noun_index_table = 0; // NAL warning removal
+int noun_index_table = NULL;
 
 
-unsigned char noun_data_table = 0; // NAL warning removal
+unsigned char noun_data_table = NULL;
  

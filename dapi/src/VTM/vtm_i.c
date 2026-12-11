@@ -1,12 +1,11 @@
 /*
  ***********************************************************************
  *
- *                           Copyright (c)
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
- * 	  Copyright (c)        1984                    by Dennis H. Klatt
- *    Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.
- *    Copyright (c) 1993 Digital Equipment Corporation, Maynard, Mass.
+ * Copyright (c)        1984                    by Dennis H. Klatt
+ * Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.
+ * Copyright (c) 1993 Digital Equipment Corporation, Maynard, Mass.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -14,9 +13,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -28,9 +27,8 @@
  *
  ***********************************************************************
  *    Revision History:
- * 0001 23-MAR-95 	CJL 	Add vtm_ip.h and auto-generate proto files
- *                    		add vtm_idef.h to contain symbol definitions.
- * 0002 10/16/00	CAB		Changed copyright info
+ * 0001 23-MAR-95 CJL Add vtm_ip.h and auto-generate proto files
+ *                    add vtm_idef.h to contain symbol definitions.
  */
 
 /**********************************************************************/
@@ -510,8 +508,8 @@ void read_speaker_definition()
   /*  Cascade fourth formant                                          */
   /********************************************************************/
 
-  f4c = ((SPD_CHIP *)spdeftochip)->r4cb;   /*  1                       */
-  b4c = ((SPD_CHIP *)spdeftochip)->r4cc;   /*  2                       */
+  f4c = ((SP_CHIP *)spdeftochip)->r4cb;   /*  1                       */
+  b4c = ((SP_CHIP *)spdeftochip)->r4cc;   /*  2                       */
 
   d2pole_cf45( &R4cb, &R4cc, f4c, b4c, 0 );
 
@@ -519,8 +517,8 @@ void read_speaker_definition()
   /*  Cascade fifth formant                                           */
   /********************************************************************/
 
-  f5c = ((SPD_CHIP *)spdeftochip)->r5cb;   /*  3                       */
-  b5c = ((SPD_CHIP *)spdeftochip)->r5cc;   /*  4                       */
+  f5c = ((SP_CHIP *)spdeftochip)->r5cb;   /*  3                       */
+  b5c = ((SP_CHIP *)spdeftochip)->r5cc;   /*  4                       */
 
   d2pole_cf45( &R5cb, &R5cc, f5c, b5c, 0 );
 
@@ -528,7 +526,7 @@ void read_speaker_definition()
   /*  Parallel fourth formant                                         */
   /********************************************************************/
 
-  f4p = ((SPD_CHIP *)spdeftochip)->r4pb;   /*  5                       */
+  f4p = ((SP_CHIP *)spdeftochip)->r4pb;   /*  5                       */
   b4p = 400;
 
   d2pole_pf( &R4pb, &r4pc, f4p, b4p, 0 );
@@ -537,7 +535,7 @@ void read_speaker_definition()
   /*  Parallel fifth formant                                          */
   /********************************************************************/
 
-  f5p = ((SPD_CHIP *)spdeftochip)->r5pb;    /*  6                      */
+  f5p = ((SP_CHIP *)spdeftochip)->r5pb;    /*  6                      */
   b5p = 500;
 
   d2pole_pf( &R5pb, &r5pc, f5p, b5p, 0 );
@@ -549,7 +547,7 @@ void read_speaker_definition()
 
   /********************************************************************/
   /*  The following parameter deleted 12-JUL-85                       */
-  /*  TLToff = ((SPD_CHIP *)spdeftochip)->tltoff;      7               */
+  /*  TLToff = ((SP_CHIP *)spdeftochip)->tltoff;      7               */
   /********************************************************************/
 
   /********************************************************************/
@@ -558,9 +556,9 @@ void read_speaker_definition()
   /********************************************************************/
 
   if ( t0jitr < 0 )
-    t0jitr = -((SPD_CHIP *)spdeftochip)->t0jit;    /*  8               */
+    t0jitr = -((SP_CHIP *)spdeftochip)->t0jit;    /*  8               */
   else
-    t0jitr = ((SPD_CHIP *)spdeftochip)->t0jit;
+    t0jitr = ((SP_CHIP *)spdeftochip)->t0jit;
 
   switch( uiSampleRateChange )
   {
@@ -588,15 +586,15 @@ void read_speaker_definition()
   /*  bits).                                                          */
   /********************************************************************/
 
-  a5gain = ((SPD_CHIP *)spdeftochip)->r5ca;    /*  9                   */
+  a5gain = ((SP_CHIP *)spdeftochip)->r5ca;    /*  9                   */
   R5ca = amptable[a5gain];
-  a4gain = ((SPD_CHIP *)spdeftochip)->r4ca;    /*  10                  */
+  a4gain = ((SP_CHIP *)spdeftochip)->r4ca;    /*  10                  */
   R4ca = amptable[a4gain];
-  a3gain = ((SPD_CHIP *)spdeftochip)->r3ca;    /*  11                  */
+  a3gain = ((SP_CHIP *)spdeftochip)->r3ca;    /*  11                  */
   r3cg = amptable[a3gain];
-  a2gain = ((SPD_CHIP *)spdeftochip)->r2ca;    /*  12                  */
+  a2gain = ((SP_CHIP *)spdeftochip)->r2ca;    /*  12                  */
   r2cg = amptable[a2gain];
-  a1gain = ((SPD_CHIP *)spdeftochip)->r1ca;    /*  13                  */
+  a1gain = ((SP_CHIP *)spdeftochip)->r1ca;    /*  13                  */
   r1cg = amptable[a1gain];
 
   /********************************************************************/
@@ -604,55 +602,55 @@ void read_speaker_definition()
   /*  glottal period.                                                 */
   /********************************************************************/
 
-  k1 = ((SPD_CHIP *)spdeftochip)->nopen1;      /* 14                   */
-  k2 = ((SPD_CHIP *)spdeftochip)->nopen2;      /* 15                   */
+  k1 = ((SP_CHIP *)spdeftochip)->nopen1;      /* 14                   */
+  k2 = ((SP_CHIP *)spdeftochip)->nopen2;      /* 15                   */
 
   /********************************************************************/
   /*  Breathiness coefficient.                                        */
   /********************************************************************/
 
-  Aturb = ((SPD_CHIP *)spdeftochip)->aturb;    /*  16                  */
+  Aturb = ((SP_CHIP *)spdeftochip)->aturb;    /*  16                  */
   Aturb = amptable[Aturb];
 
   /********************************************************************/
-  /*  T0range = ((SPD_CHIP *)spdeftochip)->f0scale;  17  (Not used)    */
+  /*  T0range = ((SP_CHIP *)spdeftochip)->f0scale;  17  (Not used)    */
   /********************************************************************/
 
   /********************************************************************/
   /*  Scale factor for variable formants F1inHZ, F2inHZ, and F3inHZ.  */
   /********************************************************************/
 
-  fnscal = ((SPD_CHIP *)spdeftochip)->fnscale;     /*  18              */
+  fnscal = ((SP_CHIP *)spdeftochip)->fnscale;     /*  18              */
 
   /********************************************************************/
   /*  Overall gain of frication source re other sources               */
   /********************************************************************/
 
-  afg = ((SPD_CHIP *)spdeftochip)->afgain;     /*  19                  */
+  afg = ((SP_CHIP *)spdeftochip)->afgain;     /*  19                  */
   AFgain = amptable[afg];
 
   /********************************************************************/
   /*  Gain of the nasal pole resonator of cascade filter section.     */
   /********************************************************************/
 
-  rnpg = ((SPD_CHIP *)spdeftochip)->rnpgain;   /*  20                  */
+  rnpg = ((SP_CHIP *)spdeftochip)->rnpgain;   /*  20                  */
   rnpa = amptable[rnpg];
 
   /********************************************************************/
   /*  Overall gain of voicing source relative to other sources        */
   /********************************************************************/
 
-  avg = ((SPD_CHIP *)spdeftochip)->azgain;     /*  21                  */
+  avg = ((SP_CHIP *)spdeftochip)->azgain;     /*  21                  */
   avgain = amptable[avg];
 
   /********************************************************************/
   /*  Overall gain of aspiration source relative to other sources     */
   /********************************************************************/
 
-  apg = ((SPD_CHIP *)spdeftochip)->apgain;     /*  22                  */
+  apg = ((SP_CHIP *)spdeftochip)->apgain;     /*  22                  */
   APgain = amptable[apg];
 
-  uiCurrentSpeaker = (DWORD)((SPD_CHIP *)spdeftochip)->speaker;
+  uiCurrentSpeaker = (DWORD)((SP_CHIP *)spdeftochip)->speaker;
 
   return;
 }

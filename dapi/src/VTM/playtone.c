@@ -1,7 +1,6 @@
 /************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -30,11 +29,9 @@
  * ---  -----   ----------- --------------------------------------------
  * 001  BH 		11/15/195	Initial release
  * 002	GL		04/21/1997	BATS#357  Add the code for __osf__ build 
- * 003  ETT		10/05/1998  Added Linux code.
+ * 003  ETT		10/05/1998      Added Linux code.
  * 004  mfg		10/15/1998	made MAX_TONE_BLOCK  4096 for UNDER_CE
  * 005  ETT		11/12/1998	fixed stuff for osf.
- * 006	mfg		10/10/2000	windows CE new compilier and warning fixes
- * 007 	CAB		10/16/2000	Changed copyright info
  */
 
 /**********************************************************************/
@@ -79,8 +76,7 @@ extern void OutputData( LPTTS_HANDLE_T,
                         short *,
                         unsigned int,
                         DWORD,
-                        DWORD,
-						DWORD);
+                        DWORD );
 
 /**********************************************************************/
 /*  Function prototypes.                                              */
@@ -252,7 +248,7 @@ BOOL PlayTones( LPTTS_HANDLE_T phTTS,
               pToneBuffer,
               iRiseSamples,
               TONE_SYMBOL,
-              (DWORD)( 0.15625 * DurationInMsec ),0);
+              (DWORD)( 0.15625 * DurationInMsec ));
 
   /********************************************************************/
   /*  Generate the center portion of the tone.                        */
@@ -284,7 +280,7 @@ BOOL PlayTones( LPTTS_HANDLE_T phTTS,
     /*  Queue the samples.                                            */
     /******************************************************************/
 
-    OutputData( phTTS, pToneBuffer, iSynthCount, TONE_SYMBOL, 0 ,0);
+    OutputData( phTTS, pToneBuffer, iSynthCount, TONE_SYMBOL, 0 );
   }
 
   /********************************************************************/
@@ -304,7 +300,7 @@ BOOL PlayTones( LPTTS_HANDLE_T phTTS,
   /*  Play the fall time portion of the tone waveform.                */
   /********************************************************************/
 
-  OutputData( phTTS, pToneBuffer, iRiseSamples, TONE_SYMBOL, 0,0 );
+  OutputData( phTTS, pToneBuffer, iRiseSamples, TONE_SYMBOL, 0 );
 
   /********************************************************************/
   /*  Free the rise gain buffer and the tone audio buffer.            */

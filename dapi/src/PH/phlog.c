@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -30,25 +29,21 @@
  *
  *  Rev Name    Date        Description
  *  --- -----   ----------- --------------------------------------------
- *  001 MGS     03/25/1996	Merged WIN 95 code to 42c
- *  002	MGS	06/06/1996	Changed file name from phlog.c ph_log.c
- *  003 GL	10/03/1996  	Add many logging hook for WIN95
- *				add make sure LATIN mode get the correct logging for Spanish
- *  004 GL	03/21/1997  	for BATS#305	
- *				need to send the space for single phoneme character logging
- *				for WIN32
- *  005 GL	03/24/1997  	for BATS#313	
- *				the ascky logging should no have the spaces.
- *  006	GL	04/21/1997	BATS#357  Add the code for __osf__ build 
- *  007 GL      11/06/1997  	BATS#486 change display to 72 character from 35
- *  008	MFG	05/8/1998	    	added dbglog.txt logging for debug switch[:debug 2008]
- *  009 MFG	05/12/1998	cleanup of dbglog.txt logging
- *  010 MFG	05/19/1998	excluded dbglog logging when build 16-bit code (MSDOS)	 
- *  011 ETT	10/05/1998  	Added Linux code.
- *  012	MGS	04/13/2000	Changes for integrated phoneme set 
- *  013	CHJ	07/20/2000	Added French
- *  014 CAB	10/18/2000	Changed copyright info and formatted comments
- *	015	MGS	11/06/2000	Changes all foreigh langauge phonemes to print with lower case letters
+ *  001 MGS     3/25/1996	Merged WIN 95 code to 42c
+ *	002	MGS		06/06/1996	Changed file name from phlog.c ph_log.c
+ *  003 GL		10/03/1996  Add many logging hook for WIN95
+ *							add make sure LATIN mode get the correct logging for Spanish
+ *  004 GL		03/21/1997  for BATS#305	
+ *							need to send the space for single phoneme character logging
+ *							for WIN32
+ *  005 GL		03/24/1997  for BATS#313	
+ *							the ascky logging should no have the spaces.
+ *  006	GL		04/21/1997	BATS#357  Add the code for __osf__ build 
+ *  007 GL      11/06/1997  BATS#486 change display to 72 character from 35
+ *  008	MFG		05/8/98	    added dbglog.txt logging for debug switch[:debug 2008]
+ *	009 MFG		05/12/98	cleanup of dbglog.txt logging
+ *  010 MFG		05/19/98	excluded dbglog logging when build 16-bit code (MSDOS)	 
+ *  011 ETT		10/05/1998     Added Linux code.
  */
 
 #include		"port.h"
@@ -68,22 +63,9 @@
 #include        "kernel.h"
 #include        "cmd.h"
 #include        "esc.h"
-#include        "p_all_ph.h"
+#include        "l_us_ph.h"
 #include        "pcport.h"
 #include        "186.h"
-
-
-extern unsigned char *arpabet_arrays[];
-extern unsigned int arpabet_sizes[];
-extern unsigned int arpabet_lang_flags[];
-extern unsigned int arpabet_lang_fonts[];
-
-extern unsigned char usa_arpa[];
-extern unsigned char spanish_arpa[];
-extern unsigned char la_arpa[];
-extern unsigned char german_arpa[];
-extern unsigned char uk_arpa[];
-extern unsigned char french_arpa[];
 
 #if defined (WIN32) && defined (PRINTFDEBUG)
 #define printf WINprintf
@@ -94,10 +76,6 @@ extern unsigned char french_arpa[];
 void dologphoneme (short phone, short dur, short f0);
 #else
 void dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0);
-#endif
-
-#if !defined MSDOS
-unsigned char _far * PrintLangBit(LPTTS_HANDLE_T phTTS, short);
 #endif
 
 /*
@@ -563,7 +541,6 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 	unsigned char _far     *arpa;
 	unsigned char _far     *ascky;
 	PKSD_T                  pKsd_t;
-	short tmp;
 
 #ifdef MSDOS
 	pKsd_t = kernel_share;
@@ -588,14 +565,14 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 	ascky = (char _far *) pKsd_t->ascky;
 	arpa = (unsigned char _far *) pKsd_t->arpabet;
 
-/* GL 10/03/1996       */ /*mfg_debug*/
+/* GL 10/03/1996 */ /*mfg_debug*/
 /* make sure the logging for LATIN mode is correct. change E_TH(17) to E_S(15) */
-	if ((pKsd_t->lang_curr == LANG_latin_american)  && (pKsd_t->modeflag & MODE_LATIN) && (phone == SPP_TH))
+		if ((pKsd_t->lang_curr == LANG_latin_american)  && (pKsd_t->modeflag & MODE_LATIN) && (phone == 17))
 		{
-			phone = SPP_S;
+			phone = 15;
 		}
-	tmp = phone >> 8;
-	phone &= PVALUE;
+
+
 #ifdef MSDOS
 	if (pKsd_t->phoneme_mode & PHONEME_ASCKY)
 	{
@@ -603,16 +580,29 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 		{
 			if (ascky[phone] == '_')
 			{
-				printf ("%c<0,0>", ascky[phone]);
+#ifndef MSDOS
+			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+				fprintf(pKsd_t->dbglog,"%c<0,0>\n", ascky[phone]);
+#endif
+			printf ("%c<0,0>", ascky[phone]);
 			}
 			else
 			{
-				printf ("%c<%d,%d>", ascky[phone], dur, f0);
+#ifndef MSDOS
+			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+				fprintf(pKsd_t->dbglog,"%c<%d,%d>\n", ascky[phone], dur, f0);
+#endif
+
+			printf ("%c<%d,%d>", ascky[phone], dur, f0);
 			}
 		}
 		else
 		{
-			printf ("%c ", ascky[phone]);
+#ifndef MSDOS
+		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+			fprintf(pKsd_t->dbglog,"%c ", ascky[phone]);
+#endif
+		printf ("%c ", ascky[phone]);
 		}
 	}
 	else
@@ -623,15 +613,27 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 			{
 			    if (arpa[phone * 2] == '_')
 				{
-					printf ("%c<0,0>", arpa[phone * 2]);
+#ifndef MSDOS
+				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+					fprintf(pKsd_t->dbglog,"%c<0,0>\n", arpa[phone * 2]);
+#endif
+				printf ("%c<0,0>", arpa[phone * 2]);
 				}
 				else
 				{
-					printf ("%c<%d,%d>", arpa[phone * 2], dur, f0);
+#ifndef MSDOS
+				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+					fprintf(pKsd_t->dbglog,"%c<%d,%d>\n", arpa[phone * 2], dur, f0);
+#endif
+				printf ("%c<%d,%d>", arpa[phone * 2], dur, f0);
 				}
 			}
 			else
 			{
+#ifndef MSDOS
+				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+					fprintf(pKsd_t->dbglog,"%c ", arpa[phone * 2]);
+#endif
 				printf ("%c ", arpa[phone * 2]);
 			}
 		}
@@ -639,25 +641,36 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 		{
 			if (dur != 0 || f0 != 0)
 			{
+#ifndef MSDOS
+				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+					fprintf(pKsd_t->dbglog,"%c%c<%d,%d>\n", arpa[phone * 2], arpa[phone * 2 + 1], dur, f0);
+#endif
 				printf ("%c%c<%d,%d>", arpa[phone * 2], arpa[phone * 2 + 1], dur, f0);
 			}
 			else
 			{
+#ifndef MSDOS
+				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+					fprintf(pKsd_t->dbglog,"%c%c", arpa[phone * 2], arpa[phone * 2 + 1]);
+#endif
 				printf ("%c%c", arpa[phone * 2], arpa[phone * 2 + 1]);
 			}
 		}
 	}
-#else // MSDOS
+#else
 	if (pKsd_t->phoneme_mode & PHONEME_ASCKY)
 	{
 		if (dur != 0 || f0 != 0)
 		{
 #ifdef PRINTFDEBUG
 			if (ascky[phone] == '_')
-				printf("%c<0,0>",ascky[phone]);
+			printf ("%c<0,0>", ascky[phone]);			
 			else
-				printf ("%c<%d,%d>", ascky[phone], dur, f0);
+			printf ("%c<%d,%d>", ascky[phone], dur, f0);
 #endif
+
+
+#ifndef MSDOS
 			if (pKsd_t->dbglog)	/* mfg added for dbglog.txt logging support*/
 			{
 				if (ascky[phone] == '_')
@@ -665,6 +678,8 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 				else
 					fprintf(pKsd_t->dbglog,"%c<%d,%d>\n", ascky[phone], dur, f0);
 			}
+#endif
+
 			if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
 			{
 
@@ -683,8 +698,10 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 #ifdef PRINTFDEBUG
 			printf ("%c", ascky[phone]);
 #endif
+#ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
 					fprintf(pKsd_t->dbglog,"%c", ascky[phone]);
+#endif
 			if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
 			{
 				if (fprintf (phTTS->pLogFile, "%c", ascky[phone]) < 0)
@@ -699,33 +716,26 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 	}
 	else
 	{
-		// print the langauge bits and set the arpabet table for the phonemes if applicable
-		if (tmp)
-		{
-			arpa=PrintLangBit(phTTS, tmp);
-		}
 		if (arpa[phone * 2 + 1] == ' ')
 		{
 			if (dur != 0 || f0 != 0)
 			{
 #ifdef PRINTFDEBUG
 			    if (arpa[phone * 2] == '_')
-				{
-					printf ("%c<0,0>", arpa[phone * 2]);
-				}
+			    printf ("%c<0,0>", arpa[phone * 2]);
 			    else
-				{
-					printf ("%c<%d,%d>", arpa[phone * 2], dur, f0);
-				}
+				printf ("%c<%d,%d>", arpa[phone * 2], dur, f0);
 #endif
 								
-				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-				{
-				    if (arpa[phone * 2] == '_')
-					    fprintf (pKsd_t->dbglog,"%c<0,0>\n", arpa[phone * 2]);
-				    else
-						fprintf (pKsd_t->dbglog,"%c<%d,%d>\n", arpa[phone * 2], dur, f0);
-				}
+#ifndef MSDOS
+			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
+			{
+			    if (arpa[phone * 2] == '_')
+			    fprintf (pKsd_t->dbglog,"%c<0,0>\n", arpa[phone * 2]);
+			    else
+				fprintf (pKsd_t->dbglog,"%c<%d,%d>\n", arpa[phone * 2], dur, f0);
+			}
+#endif
 
 				if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
 				{
@@ -745,8 +755,10 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 				printf ("%c ", arpa[phone * 2]);
 #endif
 
+#ifndef MSDOS
 				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
 					fprintf(pKsd_t->dbglog,"%c ", arpa[phone * 2]);
+#endif
 
 				if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
 				{
@@ -767,8 +779,10 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 #ifdef PRINTFDEBUG
 				printf ("%c%c<%d,%d>", arpa[phone * 2], arpa[phone * 2 + 1], dur, f0);
 #endif
+#ifndef MSDOS
 				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
 					fprintf(pKsd_t->dbglog,"%c%c<%d,%d>\n", arpa[phone * 2], arpa[phone * 2 + 1], dur, f0);
+#endif
 				
 				if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
 				{
@@ -783,12 +797,15 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 			else
 			{
 
+
 #ifdef PRINTFDEBUG
 				printf ("%c%c", arpa[phone * 2], arpa[phone * 2 + 1]);
 #endif
 
+#ifndef MSDOS
 				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
 					fprintf(pKsd_t->dbglog,"%c%c", arpa[phone * 2], arpa[phone * 2 + 1]);
+#endif
 				
 				if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
 				{
@@ -802,7 +819,7 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 			}
 		}
 	}
-#endif // MSDOS
+#endif
 
 #ifdef WIN32
 	LeaveCriticalSection (phTTS->pcsLogFile);
@@ -813,114 +830,4 @@ dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0)
 	OP_UnlockMutex( phTTS->pcsLogFile );
 #endif
 }
-
-unsigned char _far * PrintLangBit(LPTTS_HANDLE_T phTTS, short tmp)
-{
-	PKSD_T                  pKsd_t;
-
-#ifdef MSDOS
-	pKsd_t = kernel_share;
-#else
-	pKsd_t = phTTS->pKernelShareData;
-#endif
-
-	
-	switch(tmp)
-	{
-#ifndef ENGLISH_US
-	case PFUSA:
-		printf("us_");
-		if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
-		{
-			if (fprintf (phTTS->pLogFile, "us_") < 0)
-			{
-				TextToSpeechErrorHandler (phTTS,
-					ERROR_WRITING_FILE,
-					0L);
-			}
-		}
-		return usa_arpa;
-		break;
-#endif
-#ifndef ENGLISH_UK
-	case PFUK:
-		printf("uk_");
-		if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
-		{
-			if (fprintf (phTTS->pLogFile, "uk_") < 0)
-			{
-				TextToSpeechErrorHandler (phTTS,
-					ERROR_WRITING_FILE,
-					0L);
-			}
-		}
-		return uk_arpa;
-		break;
-#endif
-#ifndef SPANISH_SP
-	case PFSP:
-		printf("sp_");
-		if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
-		{
-			if (fprintf (phTTS->pLogFile, "sp_") < 0)
-			{
-				TextToSpeechErrorHandler (phTTS,
-					ERROR_WRITING_FILE,
-					0L);
-			}
-		}
-		return spanish_arpa;
-		break;
-#endif
-#ifndef SPANISH_LA
-	case PFLA:
-		printf("la_");
-		if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
-		{
-			if (fprintf (phTTS->pLogFile, "la_") < 0)
-			{
-				TextToSpeechErrorHandler (phTTS,
-					ERROR_WRITING_FILE,
-					0L);
-			}
-		}
-		return la_arpa;
-		break;
-#endif
-#ifndef GERMAN
-	case PFGR:
-		printf("gr_");
-		if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
-		{
-			if (fprintf (phTTS->pLogFile, "gr_") < 0)
-			{
-				TextToSpeechErrorHandler (phTTS,
-					ERROR_WRITING_FILE,
-					0L);
-			}
-		}
-		return german_arpa;
-		break;
-#endif
-#ifndef FRENCH
-	case PFFR:
-		printf("fr_");
-		if ((pKsd_t->logflag & LOG_OUTPHON) || (pKsd_t->logflag & LOG_PHONEMES))
-		{
-			if (fprintf (phTTS->pLogFile, "fr_") < 0)
-			{
-				TextToSpeechErrorHandler (phTTS,
-					ERROR_WRITING_FILE,
-					0L);
-			}
-		}
-		return french_arpa;
-		break;
-#endif
-	default:
-		return pKsd_t->arpabet;
-		break;
-	}
-}
-
 /************************************end of phlog.c***************************/

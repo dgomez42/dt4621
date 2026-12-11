@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *	  Copyright © 2000 Force Computers, a Solectron Company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,11 +9,11 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:    lsa_util.c
@@ -34,10 +33,6 @@
  * 								include file a tthe bottom
  *  004 TQL     02/05/1997      Moved #include "ls_def.h" to follow #define ACNA 
  *  005 GL      10/13/1997      For BATS#486 remove English_us only ACNA setting 
- *  006	MGS		04/13/2000		Changes for integrated phoneme set 
- *  007 NAL		06/12/2000		Warning removal
- *  008	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- *  009 cab		10/18/2000 		Added copyright info
  */
 
 #ifdef ACNA
@@ -49,7 +44,7 @@ int lsa_util_force_english(void);
 
 
  
- 
+ 
 /*
  *      Function Name:       
  *
@@ -89,7 +84,7 @@ int lsa_util_pcmp(PHONE *fpp, PHONE *lpp, char *p, unsigned short p_len)
    return (TRUE);
 }
 
- 
+ 
 /*
  *      Function Name: lsa_util_stress_fr()      
  *
@@ -131,7 +126,7 @@ void lsa_util_stress_fr(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
    pLts_t->sylp[pLts_t->psyl-1]->p_stress = pstype;
 }
  
- 
+ 
 /*
  *      Function Name: lsa_util_stress_gr()      
  *
@@ -156,10 +151,10 @@ void lsa_util_stress_fr(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 
 void lsa_util_stress_gr(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp,int pstype)
 {
-   char excep_1[7] = {6, US_V, US_AE, US_N, US_D, US_AX, US_N};
-   char excep_2[6] = {5, US_V, US_AE, US_N, US_D, US_RR};
-   char excep_3[6] = {5, US_V, US_AE, US_N, US_D, US_AX};
-   char excep_4[4] = {3, US_V, US_AE, US_N};
+   char excep_1[7] = {6, V, AE, N, D, AX, N};
+   char excep_2[6] = {5, V, AE, N, D, RR};
+   char excep_3[6] = {5, V, AE, N, D, AX};
+   char excep_4[4] = {3, V, AE, N};
 
    /*
 	* Germanic stress is initial, unless the first syllable is [v][@][n], in
@@ -182,7 +177,7 @@ void lsa_util_stress_gr(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp,int pstype)
    pLts_t->sylp[pLts_t->psyl-1]->p_stress = pstype;
 }
 
- 
+ 
 /*
  *      Function Name: lsa_util_stress_it()      
  *
@@ -207,8 +202,8 @@ void lsa_util_stress_gr(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp,int pstype)
 
 void lsa_util_stress_it(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 {
-   char excep_1[3] = {2, US_IY, US_OW};
-   char excep_2[3] = {2, US_IY, US_AX};
+   char excep_1[3] = {2, IY, OW};
+   char excep_2[3] = {2, IY, AX};
 
    fpp = NULL;
 
@@ -227,7 +222,7 @@ void lsa_util_stress_it(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
    pLts_t->sylp[pLts_t->psyl-1]->p_stress = pstype;
 }
 
- 
+ 
 /*
  *      Function Name: lsa_util_stress_ja()      
  *
@@ -265,7 +260,7 @@ void lsa_util_stress_ja(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 }
 
 
- 
+ 
 /*
  *      Function Name: lsa_util_stress_sl()       
  *
@@ -291,16 +286,16 @@ void lsa_util_stress_ja(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 void lsa_util_stress_sl(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 {
    PHONE *pp;               /* pointer to 3rd to last phoneme */
-   char excep_1[4]  = {3, US_V , US_IH, US_CH};
-   char excep_2[4]  = {3, US_W , US_IH, US_CH};
-   char excep_3[5]  = {4, US_V , US_IH, US_T, US_S};
-   char excep_4[4]  = {3, US_CH, US_AE, US_K};
-   char excep_5[4]  = {3, US_CH, US_EH, US_K};
-   char excep_6[4]  = {3, US_CH, US_UH, US_K};
-   char excep_7[4]  = {3, US_CH, US_IH, US_K};
-   char excep_8[3]  = {2, US_AO, US_F};
-   char excep_9[5]  = {4, US_W,  US_IH, US_T, US_S};
-   char excep_10[4] = {3, US_IY, US_AE, US_K};
+   char excep_1[4]  = {3, V , IH, CH};
+   char excep_2[4]  = {3, W , IH, CH};
+   char excep_3[5]  = {4, V , IH, T , S};
+   char excep_4[4]  = {3, CH, AE, K};
+   char excep_5[4]  = {3, CH, EH, K};
+   char excep_6[4]  = {3, CH, UH, K};
+   char excep_7[4]  = {3, CH, IH, K};
+   char excep_8[3]  = {2, AO, F};
+   char excep_9[5]  = {4, W,  IH, T, S};
+   char excep_10[4] = {3, IY, AE, K};
 
    fpp = NULL;
 
@@ -349,7 +344,7 @@ void lsa_util_stress_sl(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 }
 
 
- 
+ 
 /*
  *      Function Name: lsa_util_stress_sp()      
  *
@@ -375,13 +370,13 @@ void lsa_util_stress_sl(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 void lsa_util_stress_sp(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
 {
    PHONE *pp;               /* temporary pointer */
-   char excep_1[2] = {1, US_R};
-   char excep_2[2] = {1, US_LL};
-   char excep_3[2] = {1, US_N};
-   char excep_4[2] = {1, US_D};
-   char excep_5[3] = {2, US_EH, US_Z};
-   char excep_6[3] = {2, US_IY, US_OW};
-   char excep_7[3] = {2, US_IY, US_AX};
+   char excep_1[2] = {1, R};
+   char excep_2[2] = {1, LL};
+   char excep_3[2] = {1, N};
+   char excep_4[2] = {1, D};
+   char excep_5[3] = {2, EH, Z};
+   char excep_6[3] = {2, IY, OW};
+   char excep_7[3] = {2, IY, AX};
 
    fpp = NULL;
 
@@ -414,7 +409,7 @@ void lsa_util_stress_sp(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp, int pstype)
    pLts_t->sylp[pLts_t->psyl-1]->p_stress = pstype;
 }
 
- 
+ 
 /*
  *      Function Name: lsa_util_init_lang()      
  *
@@ -458,8 +453,8 @@ int lsa_util_id_name(LETTER *llp,LETTER *rlp)
 
 	for(i=0;llp < rlp;i++)
 		{
-		name[i] = (char)(*llp).l_ch; // NAL warning removal
-		if((ls_char_feat[(int)name[i]] & (CFEAT_vowel|CFEAT_cons)) == 0)
+		name[i] = (*llp).l_ch;
+		if((ls_char_feat[name[i]] & (CFEAT_vowel|CFEAT_cons)) == 0)
 			 return(NAME_ENGLISH);
 		llp++;
 		}
@@ -498,7 +493,7 @@ int lsa_util_id_name(LETTER *llp,LETTER *rlp)
 	
 			for(j=0;j<NO_LANGS;j++)
 				{
-				if((tri_prob = lp[j].tri_grams[index]))
+				if(tri_prob = lp[j].tri_grams[index])
 					{
 					lp[j].hits += 1;
 					if(tri_prob & tri_mask)
@@ -549,7 +544,7 @@ int lsa_util_id_name(LETTER *llp,LETTER *rlp)
 }
 
 
- 
+ 
 /*
  *      Function Name: lsa_util_print_ntype()      
  *
@@ -569,7 +564,7 @@ void lsa_util_print_ntype(int type)
 }
 
 
- 
+ 
 /*
  *      Function Name: lsa_util_force_english()      
  *
@@ -589,7 +584,7 @@ int lsa_util_force_english(void)
 	unsigned char *er;
 	int off,nm,miss,i,j;
 
-	for(j=0;(er=elim_rules[j]);j++)
+	for(j=0;er=elim_rules[j];j++)
 		{
 		nm = off = 0;
 		miss = false;
@@ -599,7 +594,7 @@ int lsa_util_force_english(void)
 
 				case    'C' :
 
-					if(ls_char_feat[(int)name[i]] & CFEAT_cons)
+					if(ls_char_feat[name[i]] & CFEAT_cons)
 						nm += 1;
 					else if(nm)
 						{
@@ -613,7 +608,7 @@ int lsa_util_force_english(void)
 
 				case    'N' :
 
-					if(ls_char_feat[(int)name[i]] & CFEAT_cons)
+					if(ls_char_feat[name[i]] & CFEAT_cons)
 						break;
 					i += 1;
 					off += 1;
@@ -621,7 +616,7 @@ int lsa_util_force_english(void)
 
 				case    'V' :
 
-					if(ls_char_feat[(int)name[i]] & CFEAT_vowel)
+					if(ls_char_feat[name[i]] & CFEAT_vowel)
 						nm += 1;
 					else if(nm > 0 && nm <=2)
 						{

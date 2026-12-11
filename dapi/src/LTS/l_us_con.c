@@ -1,21 +1,19 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©
- *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.    
- *    © SMART Modular Technologies 1999, 2000. All rights reserved.    
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
+ *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
-  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                         
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:	l_us_con.c
@@ -58,17 +56,12 @@
  * 019  GL      11/04/1998      BATS#478 use "Y" instead of "IY" for million, billion
  *                              trillion in nwdtab[]
  * 020	MGS		11/23/1998		BATS #329 fixed 02-apr-2001
- * 021  EAB		02/02/1999 		Fixed BATS 863 which corrected the number before 
-								a quatitiy (hudred thousand ect ) from stressed to unstressed
-								Plus Made NWSNOAA->NWS_US
-								change to support more than nwsnooa for english only
- * 022  EAB		03/04/1999 		Correct typo in up8 
- * 023  GL		05/14/1999		BATS#865 create OHpunits[] for NWS_US 
- * 024	MGS		04/13/2000		Changes for integrated phoneme set 
- * 025  NAL		06/12/2000		Warning removal (FVELAR chnged to FLTSVELAR)
- * 026 	CAB		10/18/2000		Changed copyright info
- * 027  EAb 	03/22/2001		fix bats 945
- * 028 	CAB		03/26/2001		Updated copyright info
+ * 021  EAB		2/2/99 Fixed BATS 863 which corrected the number before 
+				a quatitiy (hudred thousand ect ) from stressed to unstressed
+				Plus Made NWSNOAA->NWS_US
+				change to support more than nwsnooa for english only
+ * 022 EAB		3/4/99 Correct typo in up8 
+ * 023 GL		05/14/1999		BATS#865 create OHpunits[] for NWS_US 
  */
   
   
@@ -177,7 +170,7 @@ U16 lsctype[] = {
 	ALWAYS+UU+C+PR,		/* V				            */
 	ALWAYS+UU+C+PR,		/* W				            */
 	ALWAYS+UU+C+PR,		/* X				            */
-	ALWAYS+UU+PR,		/* Y (-US_V, -C)		            */
+	ALWAYS+UU+PR,		/* Y (-V, -C)		            */
 	ALWAYS+UU+C+PR,		/* Z				            */
 	ALWAYS+LS+FB+PR,	/* [				            */
 	ALWAYS+PR,			/* \				            */
@@ -209,7 +202,7 @@ U16 lsctype[] = {
 	ALWAYS+C+PR,		/* v							*/
 	ALWAYS+C+PR,		/* w							*/
 	ALWAYS+C+PR,		/* x							*/
-	ALWAYS+PR,			/* y (-US_V, -C)					*/
+	ALWAYS+PR,			/* y (-V, -C)					*/
 	ALWAYS+C+PR,		/* z							*/
 	ALWAYS+LS+FB+PR,	/* {							*/
 	ALWAYS+PR,			/* |							*/
@@ -363,165 +356,165 @@ U16 lsctype[] = {
 unsigned char nabtab[] = {
 
 	28,	'c',	'm',	EOS,
-	US_S,	S1,	US_EH,	US_N,	US_T,	US_AX,	US_M,	S2,
-	US_IY,	US_T,	US_RR,	SIL,
-	US_S,	S1,	US_EH,	US_N,	US_T,	US_AX,	US_M,	S2,
-	US_IY,	US_T,	US_RR,	US_Z,	SIL,
+	S,	S1,	EH,	N,	T,	AX,	M,	S2,
+	IY,	T,	RR,	SIL,
+	S,	S1,	EH,	N,	T,	AX,	M,	S2,
+	IY,	T,	RR,	Z,	SIL,
 
 	26,	'm','m',EOS,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_M,	S2,	US_IY,
-	US_T,	US_RR,	SIL,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_M,	S2,	US_IY,
-	US_T,	US_RR,	US_Z,	SIL,
+	M,	S1,	IH,	LL,	AX,	M,	S2,	IY,
+	T,	RR,	SIL,
+	M,	S1,	IH,	LL,	AX,	M,	S2,	IY,
+	T,	RR,	Z,	SIL,
 
 	24,	'k','m',EOS,
-	US_K,	US_IX,	US_LL,	S1,	US_AA,	US_M,	US_AX,	US_T,
-	US_RR,	SIL,
-	US_K,	US_IX,	US_LL,	S1,	US_AA,	US_M,	US_AX,	US_T,
-	US_RR,	US_Z,	SIL,
+	K,	IX,	LL,	S1,	AA,	M,	AX,	T,
+	RR,	SIL,
+	K,	IX,	LL,	S1,	AA,	M,	AX,	T,
+	RR,	Z,	SIL,
 
 	15,	'i','n',EOS,
-	S1,	US_IH,	US_N,	US_SH,	SIL,
-	S1,	US_IH,	US_N,	US_SH,	US_IX,	US_Z,	SIL,
+	S1,	IH,	N,	SH,	SIL,
+	S1,	IH,	N,	SH,	IX,	Z,	SIL,
 
 	18,	'i','n','s',EOS,
-	S1,	US_IH,	US_N,	US_SH,	US_IX,	US_Z,	SIL,
-	S1,	US_IH,	US_N,	US_SH,	US_IX,	US_Z,	SIL,
+	S1,	IH,	N,	SH,	IX,	Z,	SIL,
+	S1,	IH,	N,	SH,	IX,	Z,	SIL,
 
 	13,	'f','t',EOS,
-	US_F,	S1,	US_UH,	US_T,	SIL,
-	US_F,	S1,	US_IY,	US_T,	SIL,
+	F,	S1,	UH,	T,	SIL,
+	F,	S1,	IY,	T,	SIL,
 
 	16,	'y','d',EOS,
-	US_Y,	S1,	US_AA,	US_R,	US_D,	SIL,
-	US_Y,	S1,	US_AA,	US_R,	US_D,	US_Z,	SIL,
+	Y,	S1,	AA,	R,	D,	SIL,
+	Y,	S1,	AA,	R,	D,	Z,	SIL,
 
 	18,	'y','d','s',EOS,
-	US_Y,	S1,	US_AA,	US_R,	US_D,	US_Z,	SIL,
-	US_Y,	S1,	US_AA,	US_R,	US_D,	US_Z,	SIL,
+	Y,	S1,	AA,	R,	D,	Z,	SIL,
+	Y,	S1,	AA,	R,	D,	Z,	SIL,
 
 	14,	'm',	'i',	EOS,
-	US_M,	S1,	US_AY,	US_LL,	SIL,
-	US_M,	S1,	US_AY,	US_LL,	US_Z,	SIL,
+	M,	S1,	AY,	LL,	SIL,
+	M,	S1,	AY,	LL,	Z,	SIL,
 
 	18,	'h',	'a',	EOS,
-	US_HX,	S1,	US_EH,	US_K,	US_T,	US_RR,	SIL,
-	US_HX,	S1,	US_EH,	US_K,	US_T,	US_RR,	US_Z,	SIL,
+	HX,	S1,	EH,	K,	T,	RR,	SIL,
+	HX,	S1,	EH,	K,	T,	RR,	Z,	SIL,
 
 	24,	'm',	'l',	EOS,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_LL,	US_IY,	US_T,
-	US_RR,	SIL,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_LL,	US_IY,	US_T,
-	US_RR,	US_Z,	SIL,
+	M,	S1,	IH,	LL,	AX,	LL,	IY,	T,
+	RR,	SIL,
+	M,	S1,	IH,	LL,	AX,	LL,	IY,	T,
+	RR,	Z,	SIL,
 
 
 	25,	't',	's',	'p',	EOS,
-	US_T,	S1,	US_IY,	MBOUND,	US_S,	US_P,	S1,	US_UW,
-	US_N,	SIL,
-	US_T,	S1,	US_IY,	MBOUND,	US_S,	US_P,	S1,	US_UW,
-	US_N,	US_Z,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	Z,	SIL,
 
 	27,	't',	's',	'p',	's',	EOS,
-	US_T,	S1,	US_IY,	MBOUND,	US_S,	US_P,	S1,	US_UW,
-	US_N,	US_Z,	SIL,
-	US_T,	S1,	US_IY,	MBOUND,	US_S,	US_P,	S1,	US_UW,
-	US_N,	US_Z,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	Z,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	Z,	SIL,
 
 	30,	't',	'b',	's',	'p',	EOS,
-	US_T,	S1,	US_EY,	US_B,	US_EL,	MBOUND,	US_S,	US_P,
-	S1,	US_UW,	US_N,	SIL,
-	US_T,	S1,	US_EY,	US_B,	US_EL,	MBOUND,	US_S,	US_P,
-	S1,	US_UW,	US_N,	US_Z,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	Z,	SIL,
 
 	32,	't',	'b',	's',	'p',	's',	EOS,
-	US_T,	S1,	US_EY,	US_B,	US_EL,	MBOUND,	US_S,	US_P,
-	S1,	US_UW,	US_N,	US_Z,	SIL,
-	US_T,	S1,	US_EY,	US_B,	US_EL,	MBOUND,	US_S,	US_P,
-	S1,	US_UW,	US_N,	US_Z,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	Z,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	Z,	SIL,
 
 	18,	'q',	't',	EOS,
-	US_K,	US_W,	S1,	US_OW,	US_R,	US_T,	SIL,
-	US_K,	US_W,	S1,	US_OW,	US_R,	US_T,	US_S,	SIL,
+	K,	W,	S1,	OW,	R,	T,	SIL,
+	K,	W,	S1,	OW,	R,	T,	S,	SIL,
 
 	16,	'g',	'm',	EOS,
-	US_G,	US_R,	S1,	US_AE,	US_M,	SIL,
-	US_G,	US_R,	S1,	US_AE,	US_M,	US_Z,	SIL,
+	G,	R,	S1,	AE,	M,	SIL,
+	G,	R,	S1,	AE,	M,	Z,	SIL,
 
 	24,	'm',	'g',	EOS,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_G,	US_R,	US_AE,
-	US_M,	SIL,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_G,	US_R,	US_AE,
-	US_M,	US_Z,	SIL,
+	M,	S1,	IH,	LL,	AX,	G,	R,	AE,
+	M,	SIL,
+	M,	S1,	IH,	LL,	AX,	G,	R,	AE,
+	M,	Z,	SIL,
 
 	24,	'k',	'g',	EOS,
-	US_K,	S1,	US_IH,	US_LL,	US_AX,	US_G,	US_R,	US_AE,
-	US_M,	SIL,
-	US_K,	S1,	US_IH,	US_LL,	US_AX,	US_G,	US_R,	US_AE,
-	US_M,	US_Z,	SIL,
+	K,	S1,	IH,	LL,	AX,	G,	R,	AE,
+	M,	SIL,
+	K,	S1,	IH,	LL,	AX,	G,	R,	AE,
+	M,	Z,	SIL,
 
 	16,	'l',	'b',	EOS,
-	US_P,	S1,	US_AW,	US_N,	US_D,	SIL,
-	US_P,	S1,	US_AW,	US_N,	US_D,	US_Z,	SIL,
+	P,	S1,	AW,	N,	D,	SIL,
+	P,	S1,	AW,	N,	D,	Z,	SIL,
 	
 	18,	'l',	'b',	's',	EOS,
-	US_P,	S1,	US_AW,	US_N,	US_D,	US_Z,	SIL,
-	US_P,	S1,	US_AW,	US_N,	US_D,	US_Z,	SIL,
+	P,	S1,	AW,	N,	D,	Z,	SIL,
+	P,	S1,	AW,	N,	D,	Z,	SIL,
 
 	15,	'o',	'z',	EOS,
-	S1,	US_AW,	US_N,	US_S,	SIL,
-	S1,	US_AW,	US_N,	US_S,	US_IX,	US_Z,	SIL,
+	S1,	AW,	N,	S,	SIL,
+	S1,	AW,	N,	S,	IX,	Z,	SIL,
 
 	18,	'o',	'z',	's',	EOS,
-	S1,	US_AW,	US_N,	US_S,	US_IX,	US_Z,	SIL,
-	S1,	US_AW,	US_N,	US_S,	US_IX,	US_Z,	SIL,
+	S1,	AW,	N,	S,	IX,	Z,	SIL,
+	S1,	AW,	N,	S,	IX,	Z,	SIL,
 
 	32,	'n',	's',	'e',	'c',	EOS,
-	US_N,	S1,	US_AE,	US_N,	US_OW,	US_S,	S1,	US_EH,
-	US_K,	US_AX,	US_N,	US_D,	SIL,
-	US_N,	S1,	US_AE,	US_N,	US_OW,	US_S,	S1,	US_EH,
-	US_K,	US_AX,	US_N,	US_D,	US_Z,	SIL,
+	N,	S1,	AE,	N,	OW,	S,	S1,	EH,
+	K,	AX,	N,	D,	SIL,
+	N,	S1,	AE,	N,	OW,	S,	S1,	EH,
+	K,	AX,	N,	D,	Z,	SIL,
 
 	34,	'u',	's',	'e',	'c',	EOS,
-	US_M,	S1,	US_AY,	US_K,	US_R,	US_AX,	US_S,	S1,
-	US_EH,	US_K,	US_AX,	US_N,	US_D,	SIL,
-	US_M,	S1,	US_AY,	US_K,	US_R,	US_AX,	US_S,	S1,
-	US_EH,	US_K,	US_AX,	US_N,	US_D,	US_Z,	SIL,
+	M,	S1,	AY,	K,	R,	AX,	S,	S1,
+	EH,	K,	AX,	N,	D,	SIL,
+	M,	S1,	AY,	K,	R,	AX,	S,	S1,
+	EH,	K,	AX,	N,	D,	Z,	SIL,
 
 	32,	'm',	's',	'e',	'c',	EOS,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_S,	S1,	US_EH,
-	US_K,	US_AX,	US_N,	US_D,	SIL,
-	US_M,	S1,	US_IH,	US_LL,	US_AX,	US_S,	S1,	US_EH,
-	US_K,	US_AX,	US_N,	US_D,	US_Z,	SIL,
+	M,	S1,	IH,	LL,	AX,	S,	S1,	EH,
+	K,	AX,	N,	D,	SIL,
+	M,	S1,	IH,	LL,	AX,	S,	S1,	EH,
+	K,	AX,	N,	D,	Z,	SIL,
 
 	21,	's',	'e',	'c',	EOS,
-	US_S,	S1,	US_EH,	US_K,	US_AX,	US_N,	US_D,	SIL,
-	US_S,	S1,	US_EH,	US_K,	US_AX,	US_N,	US_D,	US_Z,
+	S,	S1,	EH,	K,	AX,	N,	D,	SIL,
+	S,	S1,	EH,	K,	AX,	N,	D,	Z,
 	SIL,
 
 	22,	's',	'e',	'c',	's',	EOS,
-	US_S,	S1,	US_EH,	US_K,	US_AX,	US_N,	US_D,	SIL,
-	US_S,	S1,	US_EH,	US_K,	US_AX,	US_N,	US_D,	US_Z,
+	S,	S1,	EH,	K,	AX,	N,	D,	SIL,
+	S,	S1,	EH,	K,	AX,	N,	D,	Z,
 	SIL,
 
 	19,	'm',	'i',	'n',	EOS,
-	US_M,	S1,	US_IH,	US_N,	US_IX,	US_T,	SIL,
-	US_M,	S1,	US_IH,	US_N,	US_IX,	US_T,	US_S,	SIL,
+	M,	S1,	IH,	N,	IX,	T,	SIL,
+	M,	S1,	IH,	N,	IX,	T,	S,	SIL,
 
 	12,	'h',	'r',	EOS,
-	S1,	US_AW,	US_R,	SIL,
-	S1,	US_AW,	US_R,	US_Z,	SIL,
+	S1,	AW,	R,	SIL,
+	S1,	AW,	R,	Z,	SIL,
 
 	19,	'd',	'e',	'g',	EOS,
-	US_D,	US_AX,	US_G,	US_R,	S1,	US_IY,	SIL,
-	US_D,	US_AX,	US_G,	US_R,	S1,	US_IY,	US_Z,	SIL,
+	D,	AX,	G,	R,	S1,	IY,	SIL,
+	D,	AX,	G,	R,	S1,	IY,	Z,	SIL,
 
 	14,	'k',	't',	EOS,
-	US_N,	S1,	US_AA,	US_T,	SIL,
-	US_N,	S1,	US_AA,	US_T,	US_S,	SIL,
+	N,	S1,	AA,	T,	SIL,
+	N,	S1,	AA,	T,	S,	SIL,
 
 	16,	'k',	't',	's',	EOS,
-	US_N,	S1,	US_AA,	US_T,	US_S,	SIL,
-	US_N,	S1,	US_AA,	US_T,	US_S,	SIL,
+	N,	S1,	AA,	T,	S,	SIL,
+	N,	S1,	AA,	T,	S,	SIL,
 
 	0
 };
@@ -536,29 +529,29 @@ unsigned char nabtab[] = {
 unsigned char nwdtab[] = {
 	17,	'h',	'u',	'n',	'd',	'r',	'e',	'd',
 	EOS,
-	US_HX,	S1,	US_AH,	US_N,	US_D,	US_R,	US_AX,	US_D,
+	HX,	S1,	AH,	N,	D,	R,	AX,	D,
 	SIL,
 
 	17,	't',	'h',	'o',	'u',	's',	'a',	'n',
 	'd',	EOS,
-	US_TH,	S1,	US_AW,	US_S,	US_AX,	US_N,	US_D,	SIL,
+	TH,	S1,	AW,	S,	AX,	N,	D,	SIL,
 
 	16,	'm',	'i',	'l',	'l',	'i',	'o',	'n',
 	EOS,
-	US_M,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL,
+	M,	S1,	IH,	LL,	Y,	AX,	N,	SIL,
 
 	16,	'b',	'i',	'l',	'l',	'i',	'o',	'n',
 	EOS,
-	US_B,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL,
+	B,	S1,	IH,	LL,	Y,	AX,	N,	SIL,
 
 	18,	't',	'r',	'i',	'l',	'l',	'i',	'o',
 	'n',	EOS,
-	US_T,	US_R,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,
+	T,	R,	S1,	IH,	LL,	Y,	AX,	N,
 	SIL,
 
 	16,	'z',	'i',	'l',	'l',	'i',	'o',	'n',
 	EOS,
-	US_Z,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL,
+	Z,	S1,	IH,	LL,	Y,	AX,	N,	SIL,
 
 	0
 };
@@ -593,124 +586,124 @@ unsigned char  *months[] = {
 };
 
 unsigned char pdegree[] = {
-	US_D,	US_IX,	US_G,	US_R,	S1,	US_IY,	SIL
+	D,	IX,	G,	R,	S1,	IY,	SIL
 };
 
 /* 
  * unsigned char pdash[] = {
- *	US_D,	S1,	US_AE,	US_SH,	SIL
+ *	D,	S1,	AE,	SH,	SIL
  * };	eab out-found no longer used
  */
                                                         
 unsigned char pminus[] = {
-	US_M,	S1,	US_AY,	US_N,	US_AX,	US_S,	SIL
+	M,	S1,	AY,	N,	AX,	S,	SIL
 };
 
 unsigned char pplus[] = {
-	US_P, US_LL,	S1, US_AH,	US_S,	SIL
+	P, LL,	S1, AH,	S,	SIL
 };
 
 
 unsigned char pstreet[] = {
-	US_S,	US_T,	US_R,	S2,	US_IY,	US_T,	SIL
+	S,	T,	R,	S2,	IY,	T,	SIL
 };
 
 unsigned char psaint[]  = {
-	US_S,	US_EY,	US_N,	US_T,	SIL
+	S,	EY,	N,	T,	SIL
 };
 
 unsigned char pdoctor[] = {
-	US_D,	US_AA,	US_K,	US_T,	US_RR,	SIL
+	D,	AA,	K,	T,	RR,	SIL
 };
 
 unsigned char pdrive[] = {
-	US_D,	US_R,	S1,	US_AY,	US_V,	SIL
+	D,	R,	S1,	AY,	V,	SIL
 };
 
 /* 020	MGS	11/23/1998	BATS #329 fixed 02-apr-2001 */
 unsigned char pOH[] = {
-	S1,	US_OW,	SIL
+	S1,	OW,	SIL
 };
 
 
 unsigned char p0[]	= {
-	US_Z,	S1,	US_IY,	US_R,	US_OW,	SIL
+	Z,	S1,	IY,	R,	OW,	SIL
 };
 
 unsigned char p1[]	= {
-	US_W,	S1,	US_AH,	US_N,	SIL
+	W,	S1,	AH,	N,	SIL
 };
 
 unsigned char p2[]	= {
-	US_T,	S1,	US_UW,	SIL
+	T,	S1,	UW,	SIL
 };
 
 unsigned char p3[]	= {
-	US_TH,	US_R,	S1,	US_IY,	SIL
+	TH,	R,	S1,	IY,	SIL
 };
 
 unsigned char p4[]	= {
-	US_F,	S1,	US_OR,	SIL
+	F,	S1,	OR,	SIL
 };
 
 unsigned char p5[]	= {
-	US_F,	S1,	US_AY,	US_V,	SIL
+	F,	S1,	AY,	V,	SIL
 };
 
 unsigned char p6[]	= {
-	US_S,	S1,	US_IH,	US_K,	US_S,	SIL
+	S,	S1,	IH,	K,	S,	SIL
 };
 
 unsigned char p7[]	= {
-	US_S,	S1,	US_EH,	US_V,	US_AX,	US_N,	SIL
+	S,	S1,	EH,	V,	AX,	N,	SIL
 };
 
 unsigned char p8[]	= {
-	S1,	US_EY,	US_T,	SIL
+	S1,	EY,	T,	SIL
 };
 
 unsigned char p9[]	= {
-	US_N,	S1,	US_AY,	US_N,	SIL
+	N,	S1,	AY,	N,	SIL
 };
 
 unsigned char up0[]	= {
-	US_Z,	S1,	US_IY,	US_R,	US_OW,	SIL
+	Z,	S1,	IY,	R,	OW,	SIL
 };
 
 unsigned char up1[]	= {
-	US_W,		US_AH,	US_N,	SIL
+	W,		AH,	N,	SIL
 };
 
 unsigned char up2[]	= {
-	US_T,		US_UW,	SIL
+	T,		UW,	SIL
 };
 
 unsigned char up3[]	= {
-	US_TH,	US_R,	US_IY,	SIL
+	TH,	R,	IY,	SIL
 };
 
 unsigned char up4[]	= {
-	US_F,	US_OR,	SIL
+	F,	OR,	SIL
 };
 
 unsigned char up5[]	= {
-	US_F,	US_AY,	US_V,	SIL
+	F,	AY,	V,	SIL
 };
 
 unsigned char up6[]	= {
-	US_S,	US_IH,	US_K,	US_S,	SIL
+	S,	IH,	K,	S,	SIL
 };
 
 unsigned char up7[]	= {
-	US_S,	US_EH,	US_V,	US_AX,	US_N,	SIL
+	S,	EH,	V,	AX,	N,	SIL
 };
 
 unsigned char up8[]	= {
-		US_EY,	US_T,	SIL
+		EY,	T,	SIL
 };
 
 unsigned char up9[]	= {
-	US_N,	US_AY,	US_N,	SIL
+	N,	AY,	N,	SIL
 };
 
 #ifdef NWS_US
@@ -736,73 +729,73 @@ unsigned char *upunits[] = {
 
 
 unsigned char phundred[] = {
-	US_HX,	S1,	US_AH,	US_N,	US_D,	US_R,	US_AX,	US_D,	SIL
+	HX,	S1,	AH,	N,	D,	R,	AX,	D,	SIL
 };
 
 unsigned char pthousand[] = {
-	US_TH,	S1,	US_AW,	US_Z,	US_AX,	US_N,	US_D,	SIL
+	TH,	S1,	AW,	Z,	AX,	N,	D,	SIL
 };
 
 unsigned char pmillion[] = {
-	US_M,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL
+	M,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char pbillion[] = {
-	US_B,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL
+	B,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char ptrillion[] = {
-	US_T,	US_R,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL
+	T,	R,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char pquadrillion[] = {
-	US_K,	US_W,	US_AO,	US_D,	US_R,	S1,	US_IH,	US_LL,	US_Y,	US_AX,	US_N,	SIL
+	K,	W,	AO,	D,	R,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char p10[]	= {
-	US_T,	S1,	US_EH,	US_N,	SIL
+	T,	S1,	EH,	N,	SIL
 };
 
 unsigned char p11[]	= {
-	US_AX,	US_LL,	S1,	US_EH,	US_V,	US_AX,	US_N,	SIL
+	AX,	LL,	S1,	EH,	V,	AX,	N,	SIL
 };
 
 unsigned char p12[]	= {
-	US_T,	US_W,	S1,	US_EH,	US_LL,	US_V,	SIL
+	T,	W,	S1,	EH,	LL,	V,	SIL
 };
 
 unsigned char p13[]	= {
-	US_TH,	S1,	US_RR,	MBOUND,	US_T,	S1,	US_IY,	US_N,
+	TH,	S1,	RR,	MBOUND,	T,	S1,	IY,	N,
 	SIL
 };
 
 unsigned char p14[]	= {
-	US_F,	S1,	US_OR,	MBOUND,	US_T,	S1,	US_IY,	US_N,
+	F,	S1,	OR,	MBOUND,	T,	S1,	IY,	N,
 	SIL
 };
 
 unsigned char p15[]	= {
-	US_F,	S1,	US_IH,	US_F,	MBOUND,	US_T,	S1,	US_IY,
-	US_N,	SIL
+	F,	S1,	IH,	F,	MBOUND,	T,	S1,	IY,
+	N,	SIL
 };
 
 unsigned char p16[]	= {
-	US_S,	S1,	US_IH,	US_K,	US_S,	MBOUND,	US_T,	S1,
-	US_IY,	US_N,	SIL
+	S,	S1,	IH,	K,	S,	MBOUND,	T,	S1,
+	IY,	N,	SIL
 };
 
 unsigned char p17[]	= {
-	US_S,	S1,	US_EH,	US_V,	US_AX,	US_N,	MBOUND,	US_T,
-	S1,	US_IY,	US_N,	SIL
+	S,	S1,	EH,	V,	AX,	N,	MBOUND,	T,
+	S1,	IY,	N,	SIL
 };
 
 unsigned char p18[]	= {
-	S1,	US_EY,	MBOUND,	US_T,	S1,	US_IY,	US_N,	SIL
+	S1,	EY,	MBOUND,	T,	S1,	IY,	N,	SIL
 };
 
 unsigned char p19[]	= {
-	US_N,	S1,	US_AY,	US_N,	MBOUND,	US_T,	S1,	US_IY,
-	US_N,	SIL
+	N,	S1,	AY,	N,	MBOUND,	T,	S1,	IY,
+	N,	SIL
 };
 
 unsigned char *pteens[] = {
@@ -815,36 +808,36 @@ unsigned char pnone[]	= {
 };
 
 unsigned char p20[]	= {
-	US_T,	US_W,	S1,	US_EH,	US_N,	US_T,	US_IY,	SIL
+	T,	W,	S1,	EH,	N,	T,	IY,	SIL
 };
 
 unsigned char p30[]	= {
-	US_TH,	S1,	US_RR,	US_T,	US_IY,	SIL
+	TH,	S1,	RR,	T,	IY,	SIL
 };
 
 unsigned char p40[]	= {
-	US_F,	S1,	US_OR,	US_T,	US_IY,	SIL
+	F,	S1,	OR,	T,	IY,	SIL
 };
 
 unsigned char p50[]	= {
-	US_F,	S1,	US_IH,	US_F,	US_T,	US_IY,	SIL
+	F,	S1,	IH,	F,	T,	IY,	SIL
 };
 
 unsigned char p60[]	= {
-	US_S,	S1,	US_IH,	US_K,	US_S,	US_T,	US_IY,	SIL
+	S,	S1,	IH,	K,	S,	T,	IY,	SIL
 };
 
 unsigned char p70[]	= {
-	US_S,	S1,	US_EH,	US_V,	US_AX,	US_N,	US_T,	US_IY,
+	S,	S1,	EH,	V,	AX,	N,	T,	IY,
 	SIL
 };
 
 unsigned char p80[]	= {
-	S1,	US_EY,	US_T,	US_IY,	SIL
+	S1,	EY,	T,	IY,	SIL
 };
 
 unsigned char p90[]	= {
-	US_N,	S1,	US_AY,	US_N,	US_T,	US_IY,	SIL
+	N,	S1,	AY,	N,	T,	IY,	SIL
 };
 
 unsigned char *ptens[]	= {
@@ -853,95 +846,95 @@ unsigned char *ptens[]	= {
 };
 
 unsigned char ppence[] = {
-	US_P,	S1,	US_EH,	US_N,	US_S,	SIL
+	P,	S1,	EH,	N,	S,	SIL
 };
 
 unsigned char ppercent[] = {
-	WBOUND, US_P,	US_RR,	US_S,	S1,	US_EH,	US_N,	US_T,
+	WBOUND, P,	RR,	S,	S1,	EH,	N,	T,
 	SIL
 };
 	
 unsigned char pcent[] = {
-	US_S,	S1,	US_EH,	US_N,	US_T,	SIL
+	S,	S1,	EH,	N,	T,	SIL
 };
 
 unsigned char ppound[] = {
-	WBOUND,	US_P,	S1,	US_AW,	US_N,	US_D,	SIL
+	WBOUND,	P,	S1,	AW,	N,	D,	SIL
 };
 
 unsigned char pdollar[] = {
-	WBOUND,	US_D,	S1,	US_AA,	US_LL,	US_RR,	SIL
+	WBOUND,	D,	S1,	AA,	LL,	RR,	SIL
 };
 
 unsigned char pand[] = {
-	WBOUND,	VPSTART, US_EH,	US_N,	US_D,	WBOUND,	SIL
+	WBOUND,	VPSTART, EH,	N,	D,	WBOUND,	SIL
 };
 
 unsigned char ppoint[] = {
-	US_P,	S1,	US_OY,	US_N,	US_T,	SIL
+	P,	S1,	OY,	N,	T,	SIL
 };
 
 unsigned char ptt2tp[] = {
-	WBOUND,	US_T,	S2,	US_AY,	US_M,	US_Z,	WBOUND,
-	US_T,	S1,	US_EH,	US_N,	WBOUND,	US_T,	US_UH,
-	WBOUND,	US_DH,	US_AX,	WBOUND,	US_P,	S1,	US_AW,
-	US_RR,	WBOUND,	SIL
+	WBOUND,	T,	S2,	AY,	M,	Z,	WBOUND,
+	T,	S1,	EH,	N,	WBOUND,	T,	UH,
+	WBOUND,	DH,	AX,	WBOUND,	P,	S1,	AW,
+	RR,	WBOUND,	SIL
 };
 
 unsigned char pjan[] = {
-	US_JH,	S1,	US_AE,	US_N,	US_YU,	US_EH,	US_R,	US_IY,
+	JH,	S1,	AE,	N,	YU,	EH,	R,	IY,
 	SIL
 };
 
 unsigned char pfeb[] = {
-	US_F,	S1,	US_EH,	US_B,	US_R,	US_UW,	US_EH,	US_R,
-	US_IY,	SIL
+	F,	S1,	EH,	B,	R,	UW,	EH,	R,
+	IY,	SIL
 };
 
 unsigned char pmar[] = {
-	US_M,	S1,	US_AA,	US_R,	US_CH,	SIL
+	M,	S1,	AA,	R,	CH,	SIL
 };
 
 unsigned char papr[] = {
-	S1,	US_EY,	US_P,	US_R,	US_EL,	SIL
+	S1,	EY,	P,	R,	EL,	SIL
 };
 
 unsigned char pmay[] = {
-	US_M,	S1,	US_EY,	SIL
+	M,	S1,	EY,	SIL
 };
 
 unsigned char pjun[] = {
-	US_JH,	S1,	US_UW,	US_N,	SIL
+	JH,	S1,	UW,	N,	SIL
 };
 
 unsigned char pjul[] = {
-	US_JH,	US_IX,	US_LL,	S1,	US_AY,	SIL
+	JH,	IX,	LL,	S1,	AY,	SIL
 };
 
 unsigned char	paug[] = {
-	S1,	US_AO,	US_G,	US_AX,	US_S,	US_T,	SIL
+	S1,	AO,	G,	AX,	S,	T,	SIL
 };
 
  
 unsigned char	psep[] = {
-	US_S,	US_EH,	US_P,	US_T,	S1,	US_EH,	US_M,	US_B,
-	US_RR,	SIL
+	S,	EH,	P,	T,	S1,	EH,	M,	B,
+	RR,	SIL
 };
 
  
 unsigned char	poct[] = {
-	US_AA,	US_K,	US_T,	S1,	US_OW,	US_B,	US_RR,	SIL
+	AA,	K,	T,	S1,	OW,	B,	RR,	SIL
 };
 
  
 unsigned char	pnov[] = {
-	US_N,	US_OW,	US_V,	S1,	US_EH,	US_M,	US_B,	US_RR,
+	N,	OW,	V,	S1,	EH,	M,	B,	RR,
 	SIL
 };
 
  
 unsigned char	pdec[] = {
-	US_D,	US_IX,	US_S,	S1,	US_EH,	US_M,	US_B,	US_RR,
+	D,	IX,	S,	S1,	EH,	M,	B,	RR,
 	SIL
 };
 
@@ -953,52 +946,52 @@ unsigned char *pmonths[] = {
 
  
 unsigned char	p0th[] = {
-	US_Z,	S1,	US_IY,	US_R,	US_OW,	US_TH,	SIL
+	Z,	S1,	IY,	R,	OW,	TH,	SIL
 };
 
  
 unsigned char	p1st[] = {
-	US_F,	S1,	US_RR,	US_S,	US_T,	SIL
+	F,	S1,	RR,	S,	T,	SIL
 };
 
  
 unsigned char	p2nd[] = {
-	US_S,	S1,	US_EH,	US_K,	US_AX,	US_N,	US_D,	SIL
+	S,	S1,	EH,	K,	AX,	N,	D,	SIL
 };
 
  
 unsigned char	p3rd[] = {
-	US_TH,	S1,	US_RR,	US_D,	SIL
+	TH,	S1,	RR,	D,	SIL
 };
 
  
 unsigned char	p4th[] = {
-	US_F,	S1,	US_OR,	US_TH,	SIL
+	F,	S1,	OR,	TH,	SIL
 };
 
  
 unsigned char	p5th[] = {
-	US_F,	S1,	US_IH,	US_F,	US_TH,	SIL
+	F,	S1,	IH,	F,	TH,	SIL
 };
 
  
 unsigned char	p6th[] = {
-	US_S,	S1,	US_IH,	US_K,	US_S,	US_TH,	SIL
+	S,	S1,	IH,	K,	S,	TH,	SIL
 };
 
  
 unsigned char	p7th[] = {
-	US_S,	S1,	US_EH,	US_V,	US_AX,	US_N,	US_TH,	SIL
+	S,	S1,	EH,	V,	AX,	N,	TH,	SIL
 };
 
  
 unsigned char	p8th[] = {
-	S1,	US_EY,	US_TH,	SIL
+	S1,	EY,	TH,	SIL
 };
 
  
 unsigned char	p9th[] = {
-	US_N,	S1,	US_AY,	US_N,	US_TH,	SIL
+	N,	S1,	AY,	N,	TH,	SIL
 };
 
  
@@ -1009,19 +1002,19 @@ unsigned char *pordin[] = {
 
  
 unsigned char	phalf[] = {
-	US_HX,	S1,	US_AE,	US_F,	SIL
+	HX,	S1,	AE,	F,	SIL
 };
 
  
 unsigned char	phalves[] = {
-	US_HX,	S1,	US_AE,	US_V,	US_Z,	SIL
+	HX,	S1,	AE,	V,	Z,	SIL
 };
 
 unsigned char	pthe[] = {
-	US_DH,	S1,	US_AX,	SIL
+	DH,	S1,	AX,	SIL
 };
 unsigned char	pof[] = {
-	S1,	US_AX,	US_V,	SIL
+	S1,	AX,	V,	SIL
 };
 
 /*
@@ -1041,11 +1034,11 @@ U16 feats[]	= {
 	FSEG+FCONS+FVOICE+FCOR,				/* D				*/
 	FSEG+FVOC+FSYL,						/* E				*/
 	FSEG+FCONS,							/* F				*/
-	FSEG+FCONS+FVOICE+FLTSVELAR,			/* G				*/
+	FSEG+FCONS+FVOICE+FVELAR,			/* G				*/
 	FSEG+FCONS,							/* H				*/
 	FSEG+FVOC+FHIGH+FSYL,				/* I				*/
 	FSEG+FCONS+FVOICE+FSIB+FCOR,		/* J				*/
-	FSEG+FCONS+FLTSVELAR,					/* K				*/
+	FSEG+FCONS+FVELAR,					/* K				*/
 	FSEG+FCONS+FVOICE+FLIQ+FCOR+FL,		/* L				*/
 	FSEG+FCONS+FVOICE+FNAS,				/* M				*/
 	FSEG+FCONS+FVOICE+FNAS+FCOR,		/* N				*/
@@ -1061,7 +1054,7 @@ U16 feats[]	= {
 	FSEG+FCONS+FSIB+FX,					/* X				*/
 	FSEG,								/* Y				*/
 	FSEG+FCONS+FVOICE+FSIB+FCOR,		/* Z				*/
-	FSEG+FCONS+FVOICE+FLTSVELAR,			/* GU				*/
+	FSEG+FCONS+FVOICE+FVELAR,			/* GU				*/
 	FSEG+FCONS,							/* QU				*/
 	0,									/* '				*/
 	0									/* +				*/
@@ -1089,7 +1082,7 @@ U16 pfeat[] = {
 	PVOC+PVOICE,				/* UH				        */
 	PVOC+PVOICE,				/* UW				        */
 	PBOTH+PVOICE,				/* RR				        */
-	PVOC+PVOICE,				/* US_YU,				        */
+	PVOC+PVOICE,				/* YU				        */
 	PVOC+PVOICE,				/* AX				        */
 	PVOC+PVOICE,				/* IX				        */
 	0,							/* IR	(No translation)	*/
@@ -1160,31 +1153,15 @@ U16 pfeat[] = {
 unsigned char sdic[] = 
 {
 #ifndef NWS_US
-	9,'f','o','r',EOS,SPECIALWORD,PPSTART,US_F,US_RR,SIL,
+	9,'f','o','r',EOS,SPECIALWORD,PPSTART,F,RR,SIL,
 #else
-	9,'f','o','r',EOS,SPECIALWORD,PPSTART,US_F,US_OR,SIL,
+	9,'f','o','r',EOS,SPECIALWORD,PPSTART,F,OR,SIL,
 #endif
-	10,'a','n','d',EOS,SPECIALWORD,PPSTART,US_AE,US_N,US_D,SIL,
-	12,'m','w','i','z','i',EOS,PPSTART,US_K,US_AO,US_P,US_IY,SIL,
-	8,'t','o',EOS,SPECIALWORD,PPSTART,US_T,US_UH,SIL,
+	10,'a','n','d',EOS,SPECIALWORD,PPSTART,EH,N,D,SIL,
+	12,'m','w','i','z','i',EOS,PPSTART,K,AO,P,IY,SIL,
+	8,'t','o',EOS,SPECIALWORD,PPSTART,T,UH,SIL,
 	0	
 };
-
-signed char predic[] = 
-{
-	6,'i','n',EOS,US_IX,US_N,SIL,
-	6,'i','m','m',-1,EOS,US_IX,SIL,
-	6,'i','m',EOS,US_IX,US_M,SIL,
-	7,'i','r','r','e',-2,EOS,US_IX,SIL,
-
-	//9,'f','o','r',EOS,SPECIALWORD,PPSTART,F,OR,SIL,
-	//10,'a','n','d',EOS,SPECIALWORD,PPSTART,EH,N,D,SIL,
-	//12,'m','w','i','z','i',EOS,PPSTART,K,AO,P,IY,SIL,
-	//8,'t','o',EOS,SPECIALWORD,PPSTART,T,UH,SIL,
-	0	
-};
-
-
 
 unsigned char whdic[] = 
 {
@@ -1204,54 +1181,54 @@ unsigned char whdic[] =
 
 #ifndef ACNA
 unsigned char	preftab[] = {
-	2,				US_AA,	US_B,
-	4+PCONT+P2SYL,	US_AH,	US_N,	US_D,	US_RR,
-	2+PCONT,		US_AX,	US_N,
-	3,				US_B,	US_AY,	US_D,
-	3,				US_B,	US_AY,	US_F,
-	3,				US_B,	US_AY,	US_K,
-	3,				US_B,	US_AY,	US_LL,
-	3,				US_B,	US_AY,	US_N,
-	3,				US_B,	US_AY,	US_P,
-	3,				US_B,	US_AY,	US_R,
-	3,				US_B,	US_AY,	US_S,
-	2+PRCON,		US_B,	US_EH,
-	2+PRCON,		US_B,	US_IY,
-	2+PRCON,		US_D,	US_EH,
+	2,				AA,	B,
+	4+PCONT+P2SYL,	AH,	N,	D,	RR,
+	2+PCONT,		AX,	N,
+	3,				B,	AY,	D,
+	3,				B,	AY,	F,
+	3,				B,	AY,	K,
+	3,				B,	AY,	LL,
+	3,				B,	AY,	N,
+	3,				B,	AY,	P,
+	3,				B,	AY,	R,
+	3,				B,	AY,	S,
+	2+PRCON,		B,	EH,
+	2+PRCON,		B,	IY,
+	2+PRCON,		D,	EH,
 
 	/* GL 03/14/1997 for BATS#294, add this rule to fix all
 	   disa- word stress problem */
-	4+PCONT+P2SYL,	US_D,	US_IH,	US_S, US_AE,
+	4+PCONT+P2SYL,	D,	IH,	S, AE,
 
-	3+PCONT,		US_D,	US_IH,	US_S,
-	2+PRCON,		US_D,	US_IH,
-	4,				US_D,	US_IX,	US_M,	US_EH,
-	4,				US_D,	US_IX,	US_M,	US_IH,
-	3,				US_D,	US_IX,	US_P,
-	3,				US_D,	US_IX,	US_R,
-	3,				US_D,	US_IX,	US_V,
-	2+PRCON,		US_D,	US_IY,	
-	2,				US_EH,	US_K,
-	2,				US_EH,	US_M,
-	2,				US_EH,	US_N,
-	2,				US_EH,	US_R,
-	3,				US_F,	US_AO,	US_R,
-	3,				US_K,	US_AA,	US_LL,
-	3,				US_K,	US_AA,	US_M,
-	3,				US_K,	US_AA,	US_N,
-	3,				US_K,	US_AO,	US_R,
-	4+PCONT+P2SYL,	US_IH,	US_N,	US_T,	US_RR,
-	2+PCONT,		US_IH,	US_N,
-	3+PCONT,		US_M,	US_IH,	US_S,
-	3+PCONT,		US_N,	US_AA,	US_N,
-	3+PCONT+P2SYL,	US_OW,	US_V,	US_RR,
-	3,				US_P,	US_R,	US_AA,
-	3,				US_P,	US_R,	US_IY,
-	2+PCONT+PRCON,	US_R,	US_EH,
-	3,				US_S,	US_AH,	US_P,
-	3,				US_S,	US_AH,	US_S,
-	5,				US_T,	US_R,	US_AE,	US_N,	US_S,
-	3,				US_W,	US_IH,	US_TH,
+	3+PCONT,		D,	IH,	S,
+	2+PRCON,		D,	IH,
+	4,				D,	IX,	M,	EH,
+	4,				D,	IX,	M,	IH,
+	3,				D,	IX,	P,
+	3,				D,	IX,	R,
+	3,				D,	IX,	V,
+	2+PRCON,		D,	IY,	
+	2,				EH,	K,
+	2,				EH,	M,
+	2,				EH,	N,
+	2,				EH,	R,
+	3,				F,	AO,	R,
+	3,				K,	AA,	LL,
+	3,				K,	AA,	M,
+	3,				K,	AA,	N,
+	3,				K,	AO,	R,
+	4+PCONT+P2SYL,	IH,	N,	T,	RR,
+	2+PCONT,		IH,	N,
+	3+PCONT,		M,	IH,	S,
+	3+PCONT,		N,	AA,	N,
+	3+PCONT+P2SYL,	OW,	V,	RR,
+	3,				P,	R,	AA,
+	3,				P,	R,	IY,
+	2+PCONT+PRCON,	R,	EH,
+	3,				S,	AH,	P,
+	3,				S,	AH,	S,
+	5,				T,	R,	AE,	N,	S,
+	3,				W,	IH,	TH,
 	0
 };                              
 

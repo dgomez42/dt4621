@@ -1,117 +1,103 @@
 /**********************************************************************/
-/*                                                                    
-*                DECtalk Vocal Tract Model                           
-*                                                                    
-* 	Copyright (c)        1984                    by Dennis H. Klatt    
-* 	Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.   
-* 	Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
-*
-*
-*   Restricted Rights: Use, duplication, or disclosure by the U.S.
-*   Government is subject to restrictions as set forth in subparagraph
-*   (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
-*   52.227-14 Alt. III, as applicable.
-*
-* 	This software is proprietary to and embodies the confidential
-* 	technology of Force Computers Incorporated and other parties.
-* 	Possession, use, or copying of this software and media is authorized
-* 	only pursuant to a valid written license from Force or an
-* 	authorized sublicensor.
-*
-* ************************************************************************ */
-/* ***************************************************************    */
+/*                                                                    */
+/*                DECtalk Vocal Tract Model                           */
+/*                                                                    */
+/* Copyright (c)        1984                    by Dennis H. Klatt    */
+/* Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.   */
+/*                                                                    */
 /* Edit history:                                                      */
-* 001 1-Sep-84 	DK  Initial creation                                                                                                 */
-* 002 17-Jan-85		DK  Add "multi-pulse" excitation                    
-*                    		(currently disabled).                           
-* 003 19-Feb-85		DK  New Code: Change meaning of TILT to             
-*                    		"spread glottis".                               
-* 004 10-Mar-85 	DK  Reorganize to look more like code used on chip.
-*                                                                    
-* 005 16-Apr-85 	DK  Set R6PB = -3728, R6PC = -851                   
-*                    		( F = 4900, BW = 2500 )                         
-* 006 30-Apr-85 	DK  Boost gain in cascade F1 to better avoid limit  
-*                    		cycles. Try new random number generator.                                                 
-* 007 13-Jul-85 	DK  Do not modulate breathiness noise, make glottal 
-*                    		closure occur at end of a period, --> T0        
-*                    		continuous when NOPEN changes, fix lptilt()     
-*                    		(MAJOR ERROR), also delete spdef par TILToff.                                                                       
-* 008 15-Jul-85 	DK  	TEMPORARY CHANGES FOR FIGURE GENERATION.        
-*                    			see SHOW_VOICING.                                                                                                 
-* 009 22-Jul-85 	DK  	Add print statements for comparison with SPC    
-*                    			code.                                                                  
-* 010 24-Jul-85 	DK  	Add small constant to output to avoid sign-bit  
-*                    		noise. Use new variable "AVlind" to delay       
-*                    		change in AV.                                                                                                       
-* 011 29-Jul-85 	DK  	Make sure R1ca does not overflow alotted bits.                                                                      
-* 012 10-Oct-92 	BH  	Clearly separated comments from code and        
-*                    		added a consistent indentation style.           
-*                    		Removed the changes added in 8 (SHOW_VOICING).  
-*                    		Added in-line functions for filtering. The new  
-*                    		functions are:                                  
-*                    		two_zero_filter, two_zero_filter_2 and          
-*                    		two_pole_filter.
-*                    		Set f6p and b6p to get the correct values for
-*                    		r6pb and r6pc.
-* 013 14-JUL-92 	BH  	Made VTM work at sample rates 8K, 10K, and 11K. 
-* 014 08-OCT-96 	EAB 	Fixed three problems							  
-*							1. initialize lacking the initialization of   
-*						   	   filter param one_minus_decay				  
-*							2. Intialiaze variables when a spdef is loaded
-*						       otherwise filters can overload.			  
-*							3. One packet from last frame stuck so set	  
-*						       vocal tract gains to zero for the first	  
-*						       frame following a speaker def			  
-*						       to make this logiclly a silence packet	  
-* 015 01-MAY-97 	tek 	Licensing changes								  
-* 016 26-MAY-97 	EAB 	Fixed "poping problem see note in code		  
-* 017 04-dec-97 	EAB 	ADDED MANUAL TUNE ROUTINE if MANUAL_TUNE is defined
-* 018 01-28/98 		EAB 	Added fix for bats 491 and 554
-* 019 23mar98  		tek 	modified for FP_VTM integration	
-* 020 04/03/98 		EAB 	Added in new functionality with NEW_VTM (sync glotal noise,
-							more genrealized fnp freq setttings. fnp as a frame data parameter. glot_speed
-							to make more sinusoidal vocal vibrations for german
-* 021 4/27/98 		EAB		Cleaned up code improved it's operation and put everything under the label
-							of NEW_VTM and removed NEW_NASAL
-* 022 05/22/1998 	MGS 	Moved #endif for FP_VTM lower down
-* 023 7/31/98 		EAB		BATS 731   Glotnoise needs to be initalized-doesn't self reset properly otherwise suspect it came up
-							negative.
-* 024 10/12/98 		EAB 	Modified code for Tom to use much less computes 
-							The ifds to be adjusted for lowcompute as well,it was breaking voices 
-							having nf >0. 
-* 026 10/13/98 		EAB  	added new tilt filter and noise source with improved characterisitics
-* 027 10/23/98 		EAB 	Move NEW_NOISE TO DECTALKF.H
-* 028  						Modified manual tune ala getmax to look at both values off filter also
-							Ifdef out getmax call
-* 029 28oct98		tek  	change getmax to be switched on the fly; add COMPRESSION
-* 030 1/17/99     			BATS852 There was an error in the way nopen was calculated and the
-							boiler plate code was holding back the flood.
-* 031 1/20/99 				BATS 858 There was an error in the B0 table where certain values 
-	     					of nopen resluted in arithmetic overflow.
-* 032 2/18/99 		EAB	 	Modifed back found that another mathematical
-		 					error had really caused the problem. Also added in new code for female voice
-		 					In order to use glot_speed it affects the gains so much we'll have to adjust for it
-		 					(UGH!) This change is to let starteam let me check this in because
-		 					it crashed during checkin and I'm a coward
-* 033 02/22/99 		EAB 	Added code to support Wang's closing time work you get this
-							if you dont define new_tilt and define closing_time
-* 034 03/26/99 		EAB 	Added code to support Yubing's closing time method
-							also I moved the tilt filter to after avlind contorl because it seems
-							more logical to have it go through large excursions with av low or off
-* 035 6/9/99 				Noticed that when Bill Hallahan changed the vocal tract he forgot to scale the fnp frequency
-							that got supplied at speaker def time making fnp not equal to fnz(bug)
-* 036 6/10/99 				Modified behavior of purev and location of avlind being applied because
-							otherwise the gain inherent in the rom database doesn't get normalized
-							and can result in running out of dynamic range at cascade 1.
-* 037 6/11/99 				Modified overload calculation to check at the end of 
-							the parallel tract as well as the cascade otherwise we don't 
-							really know if we've overloaded(bug)
-* 038  						When I relocated voice gain I had to if(avlind) the inclusion of 
-							noise into the voicing source....
-* 039 /30/99 		EAB 	Fixed setabc declaration -ifdef ou until and if we use the function
-* 040 4/7/99 		eab		Modified SP_ for universal phonemes
-* 041 10/16/00		CAB		Changed copyright info
-*/
+/*                                                                    */
+/*   1.  1-Sep-84 DK  Initial creation                                */
+/*                                                                    */
+/*   2. 17-Jan-85 DK  Add "multi-pulse" excitation                    */
+/*                    (currently disabled).                           */
+/*                                                                    */
+/*   3. 19-Feb-85 DK  New Code: Change meaning of TILT to             */
+/*                    "spread glottis".                               */
+/*                                                                    */
+/*   4. 10-Mar-85 DK  Reorganize to look more like code used on chip. */
+/*                                                                    */
+/*   5. 16-Apr-85 DK  Set R6PB = -3728, R6PC = -851                   */
+/*                    ( F = 4900, BW = 2500 )                         */
+/*                                                                    */
+/*   6. 30-Apr-85 DK  Boost gain in cascade F1 to better avoid limit  */
+/*                    cycles. Try new random number generator.        */
+/*                                                                    */
+/*   7. 13-Jul-85 DK  Do not modulate breathiness noise, make glottal */
+/*                    closure occur at end of a period, --> T0        */
+/*                    continuous when NOPEN changes, fix lptilt()     */
+/*                    (MAJOR ERROR), also delete spdef par TILToff.   */
+/*                                                                    */
+/*   8. 15-Jul-85 DK  TEMPORARY CHANGES FOR FIGURE GENERATION.        */
+/*                    see SHOW_VOICING.                               */
+/*                                                                    */
+/*   9. 22-Jul-85 DK  Add print statements for comparison with SPC    */
+/*                    code.                                           */
+/*                                                                    */
+/*  10. 24-Jul-85 DK  Add small constant to output to avoid sign-bit  */
+/*                    noise. Use new variable "AVlind" to delay       */
+/*                    change in AV.                                   */
+/*                                                                    */
+/*  11. 29-Jul-85 DK  Make sure R1ca does not overflow alotted bits.  */
+/*                                                                    */
+/*  12. 10-Oct-92 BH  Clearly separated comments from code and        */
+/*                    added a consistent indentation style.           */
+/*                    Removed the changes added in 8 (SHOW_VOICING).  */
+/*                    Added in-line functions for filtering. The new  */
+/*                    functions are:                                  */
+/*                    two_zero_filter, two_zero_filter_2 and          */
+/*                    two_pole_filter.                                */
+/*                    Set f6p and b6p to get the correct values for   */
+/*                    r6pb and r6pc.                                  */
+/*                                                                    */
+/*  13. 14-JUL-92 BH  Made VTM work at sample rates 8K, 10K, and 11K. */
+/*  14. 08-OCT-96 EAB Fixed three problems							  */ 
+/*						1. initialize lacking the initialization of   */
+/*						   filter param one_minus_decay				  */
+/*						2. Intialiaze variables when a spdef is loaded*/
+/*						   otherwise filters can overload.			  */
+/*						3. One packet from last frame stuck so set	  */
+/*						   vocal tract gains to zero for the first	  */
+/*						   frame following a speaker def			  */
+/*						   to make this logiclly a silence packet	  */
+/*  15. 01-MAY-97 tek Licensing changes								  */
+/*  16. 26-MAY-97 EAB Fixed "poping problem see note in code		  
+    17  04-dec-97 EAB ADDED MANUAL TUNE ROUTINE if MANUAL_TUNE is defined
+	18  01-28/98 EAB Added fix for bats 491 and 554
+	19 23mar98  tek modified for FP_VTM integration	
+	20  04/03/98 EAB Added in new functionality with NEW_VTM (sync glotal noise,
+		more genrealized fnp freq setttings. fnp as a frame data parameter. glot_speed
+		to make more sinusoidal vocal vibrations for german
+	21  EAB 4/27/98 Cleaned up code improved it's operation and put everything under the label
+		of NEW_VTM and removed NEW_NASAL
+	22  MGS 05/22/1998 Moved #endif for FP_VTM lower down
+	23  BATS 731 EAB 7/31/98 Glotnoise needs to be initalized-doesn't self reset properly otherwise suspect it came up
+		negative.
+	24  EAB Modified code for Tom to use much less computes eab 10/12/98
+		The ifds to be adjusted for lowcompute as well,it was breaking voices 
+		having nf >0. 
+	26	10/13/98 EAB  added new tilt filter and noise source with improved characterisitics
+	27  10/23/98 EAB Move NEW_NOISE TO DECTALKF.H
+	28  Modified manual tune ala getmax to look at both values off filter also
+	Ifdef out getmax call
+	29	tek 28oct98 change getmax to be switched on the fly; add COMPRESSION
+	30  1/17/99     BATS852 There was an error in the way nopen was calculated and the
+		boiler plate code was holding back the flood.
+	31  1/20/99 BATS 858 There was an error in the B0 table where certain values 
+	     of nopen resluted in arithmetic overflow.
+	32 2/18/99 EAB	 Modifed back found that another mathematical
+		 error had really caused the problem. Also added in new code for female voice
+		 In order to use glot_speed it affects the gains so much we'll have to adjust for it
+		 (UGH!) This change is to let starteam let me check this in because
+		 it crashed during checkin and I'm a coward
+	33 02/22/99 EAB Added code to support Wang's closing time work you get this
+		if you dont define new_tilt and define closing_time
+	34 03/26/99 EAB Added code to support Yubing's closing time method
+		also I moved the tilt filter to after avlind contorl because it seems
+		more logical to have it go through large excursions with av low or off
+
+
+
 
       Klatt synthesizer as implimented on the TI SPC                  
       Modified version of synthesizer described in                    
@@ -228,7 +214,7 @@ S16 CompGainIncrement = 5; // per-sample gain increase
 
 
 
-#define MAX_TRIGGER         16000
+#define MAX_TRIGGER         17000
 
 /**********************************************************************/
 /*  Function prototypes                                               */
@@ -242,9 +228,7 @@ void InitializeVTM(LPTTS_HANDLE_T phTTS);
 void getmax(S16 value,S16 *maxval);		// KSB - Added for testing of max value
 
 void setzeroabc(int f, int bw, int rnpg, short *sacoef,short *sbcoef,short *sccoef);//EAB 3/298 new coef for rnz
-#ifdef POSS_FUTURE_FUNCTION
-void setabc(int f, int bw, short *acoef,short *bcoef,short *ccoef);
-#endif //POSS_FUTURE_FUNCTION
+void setabc(int f, int bw, short *acoef,short *bcoef,short *ccoef,short gain);
 
 /**********************************************************************/
 /**********************************************************************/
@@ -268,8 +252,9 @@ void speech_waveform_generator(LPTTS_HANDLE_T phTTS)
   S16 ABlin;     /*  AB linear ampl. control                            */
   S16 APlin;     /*  AP linear ampl. control                            */
   S16 voice;     /*  Current sample of voicing waveform                 */ 
+  S16 nasalvoice;
   S16 noise;     /*  Output of random number generator                  */
-  S16 input;
+
 #ifdef NEW_NOISE
   S16 noiseb;	//eab 10/12/98 New noise variable
   S16 noisef;
@@ -282,6 +267,7 @@ void speech_waveform_generator(LPTTS_HANDLE_T phTTS)
   S16 FNPinHZ;   /*Frequency of moveable nasal formant*/
   S16 Glot_step;	/*step for voicing source to make almost sinusoidal for nasal variants*/
 //23  BATS 731 EAB 7/31/98 Init glotnoise
+  S16 glotnoise=0; /* eab new way of injecting noise pitch synchronously*/
   S16 noiseac;
 #endif
 
@@ -319,13 +305,13 @@ void speech_waveform_generator(LPTTS_HANDLE_T phTTS)
   S16 r4pa;      /*  "a" coef for parallel 4th formant                  */
   S16 r5pa;      /*  "a" coef for parallel 5th formant                  */
   S16 r6pa;      /*  "a" coef for parallel 6th formant                  */
-  S16 r6pb = -5702; /*MVP :According to me it is a constant BILL       /*  "b" coefficient */
-  S16 r6pc = -1995; /*MVP :According to me it is a constant BILL       /*  "c" coefficient */
+  S16 r6pb = -5702; /*MVP : According to me it is a constant BILL       /*  "b" coefficient */
+  S16 r6pc = -1995; /*MVP : According to me it is a constant BILL       /*  "c" coefficient */
 
 
 #ifdef NEW_VTM
   S16 achink;
-  //S16 DiP;
+  S16 DiP;
   S16 abreth;
   S16 logf1;
 #endif
@@ -335,7 +321,7 @@ void speech_waveform_generator(LPTTS_HANDLE_T phTTS)
 	S16 ampsum;
     S16 OPENQ;		/* Open quotient */
 	S16 abrethoff;
-	//* dynamic breathiness related to open quoient */
+	///* dynamic breathiness related to open quoient */
  		
 #endif
   
@@ -371,7 +357,7 @@ a speaker definition back into being real silence frames(which they are suppose 
 overhead fixing it here is just as functional as in PH but a lot safer and easier */
 
 
-  if(pVtm_t->ldspdef >= 1 )
+  if(pVtm_t->ldspdef == 1 )
   {
    pVtm_t->ldspdef++;
    variabpars[OUT_AV]=0;
@@ -386,7 +372,7 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
   }
 
    if(pVtm_t->ldspdef >= 3)
-	   pVtm_t->ldspdef =-1;
+	   pVtm_t->ldspdef -0;
   /********************************************************************/
   /********************************************************************/
   /*                                                                  */
@@ -485,7 +471,7 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
 
 
   TILTDB = variabpars[OUT_TLT] - 12;  /* Tilt in dB at 3 kHz */
-  
+
 
 
 
@@ -503,27 +489,6 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
   OPENQ = variabpars[OUT_OQ];		/* Open quotient */
   FNPinHZ= variabpars[OUT_FNP];
 
-
-  switch( pVtm_t->uiSampleRateChange )
-  {
-  case SAMPLE_RATE_INCREASE:
-
-    FNPinHZ = frac1mul( pVtm_t->inv_rate_scale, FNPinHZ );
-    break;
-
-  case SAMPLE_RATE_DECREASE:
-
-    FNPinHZ = frac1mul( pVtm_t->inv_rate_scale, FNPinHZ ) << 1;
-    break;
-
-  case NO_SAMPLE_RATE_CHANGE:
-
-    break;
-
-  default:
-
-    break;
-  }
 
 
   Glot_step = 0;//variabpars[OUT_GS];
@@ -691,36 +656,18 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
       {
 		 
 		(pVtm_t->a) -= pVtm_t->b;             /*  Fixed waveshape at**2 - bt**3         */
+#ifdef LOWCOMPUTE
 		(pVtm_t->voice0) += pVtm_t->a>>4;       /*  Differentiated glottal flow.          */
-
-#ifdef LOW_COST_VERSION
-
-		//notes t1 is with +=20 and >>4
-		//t2 is with +=10 and >>5
-		//t3 is with +=30 and >>3 modified so that it goes from 1600 to -1 and stays there until
-		//it's reset to zero elsewhere
-		//t4 I eliminated hat rise falls.
-		// t5 t3 setting with no rise-fall
-		//low2 insert this
-		  //low3 had hs 40 and ap 120
-#ifdef out
-		  if(pVtm_t->voice0 != -1)
-		{
-
-		pVtm_t->voice0 +=200;
-		pVtm_t->voice0 += pVtm_t->voice0>>5;
-		if(pVtm_t->voice0 >= 16000)
-			//pVtm_t->voice0 = 16000;
-				pVtm_t->voice0=-1;
-		}
-		
+#else
+		(pVtm_t->voice0) += pVtm_t->a>>4;       /*  Differentiated glottal flow.          */
 #endif
-		//pVtm_t->voice0 = 16000;
-#endif
-		
-		
 		pVtm_t->avlind = pVtm_t->avlin;     /*  Delay action of "avlin" change.       */
-
+#ifdef NEW_VTM
+		if(pVtm_t->avlind > 40 && glotnoise == 0)
+		 {
+			//glotnoise = frac1mul( pVtm_t->aturb1, 16000 );
+		 }
+#endif
       }
       else
       {
@@ -772,16 +719,10 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
       /*  Scale the glottal waveform using the speaker dependant      */
       /*  parameter "avgain".                                         */
       /****************************************************************/
-	  /* EAB 6/9/99 It was necessary to move things because otherwise the 
-	  average level of the phrom base is not properly normalized while tuning
-	  and tuning it later causes overload problems. */
 
-	  voice = frac4mul( pVtm_t->avlind, pVtm_t->voice0 );
+      voice = frac4mul( pVtm_t->voice0, pVtm_t->avgain );
+	  //pVtm_t->iwave[ns] = voice;
 
-      voice = frac4mul( voice, pVtm_t->avgain );
-	  //voice += (frac4mul( pVtm_t->voice0, pVtm_t->avgain )>>4);
-	  
-	  
       /****************************************************************/
       /*  SOME PARAMETERS ARE UPDATED PITCH SYNCHRONOUSLY             */
       /*  (at sample before glottal close time)                       */
@@ -809,7 +750,7 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
 #else
 	pVtm_t->T0 = T0inS4;
 	      /*  more than 1 period in cur frame.    */
-	//pVtm_t->T0 += frac4mul( pVtm_t->t0jitr, pVtm_t->T0 ); /*  Add jitter, if any.        */
+	pVtm_t->T0 += frac4mul( pVtm_t->t0jitr, pVtm_t->T0 ); /*  Add jitter, if any.        */
 	
 #endif
 			
@@ -868,7 +809,6 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
 	  pVtm_t->nmod = pVtm_t->T0 >> 1;
 #ifdef LOWCOMPUTE
 	pVtm_t->nopen = frac1mul( pVtm_t->k1, pVtm_t->T0 ) + (pVtm_t->k2>>1);   /*  in open part of period */
-
 #else
 #ifdef UPGRADES1999
 	/*spdef pars k1 & k2 NOT USED ANYMORE 
@@ -932,9 +872,7 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
 	if ( pVtm_t->nopen >= (( pVtm_t->T0 * 3 ) >> 2 ))
 	  pVtm_t->nopen = (( pVtm_t->T0 * 3 ) >> 2 );    /*  or 3/4 T0                */
 #endif
-		/*low4 hs 140 ap 120*/
-		//low 5 from >>1 to  >>2
-	//pVtm_t->nopen = pVtm_t->T0 >> 2;	
+	
 
 
 	/**************************************************************/
@@ -1031,9 +969,8 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
 			
 
 #endif /*NEW_VTM*/
-	//	pVtm_t->iwave[ns] = voice;
-		
-   
+		//pVtm_t->iwave[ns] = voice;
+
 #ifndef LOWCOMPUTE
 		
       /****************************************************************/
@@ -1061,24 +998,10 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
     /*  Tilt spectrum down by TILTDB dB at 3 kHz,                     */
     /*  use 1-pole iir filter.                                        */
     /******************************************************************/
-
- 
 #else	//ACI_LICENSE
 
 		doit();
 #endif
-
-   /******************************************************************/
-    /*  Tilt spectrum down by TILTDB dB at 3 kHz,                     */
-    /*  use 1-pole iir filter.                                        */
-    /******************************************************************/
-
-    
-
-	voice = frac1mul( pVtm_t->one_minus_decay, voice )
-		  + frac1mul( pVtm_t->decay, pVtm_t->vlast );
-	pVtm_t->vlast = voice;
-
 
     /******************************************************************/
     /*  Add breathiness to voicing. Increase noise if Aspiration.     */
@@ -1087,12 +1010,23 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
 //    pVtm_t->iwave[ns] = voice ;
     
 #ifdef NEW_VTM
-	if(	 pVtm_t->avlind) //EAB Don't add breathiness unless voicing...
-	{
-		noiseac = frac1mul(abreth,noise);
-		voice += noiseac;
-		voice += frac1mul( pVtm_t->aturb1, noise );
-	}
+	/* eab 4/14/98 glotnoise nissing clear to zero to reset*/
+	 if(glotnoise > 300)
+		 glotnoise -= 300;
+	else if(glotnoise > 0)/* eab 4/16/98 for debug kater can be just else*/
+		glotnoise = 0;
+	noiseac = frac1mul( (glotnoise ), noise  );
+	voice += noiseac;
+
+
+
+
+
+
+
+
+
+	voice += frac1mul( pVtm_t->aturb1, noise );
 
 #endif	
 
@@ -1101,11 +1035,8 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
     /*  24-Jul-85  "avlin" moved to "avlind" after half a period.     */
     /******************************************************************/
 	
-//    voice = frac4mul( pVtm_t->avlind, voice );
-//	pVtm_t->purev = voice; //eab This captures the true voice level 
-	  //but may have other problems see edit trail this may reuire further modification
-	  //pVtm_t->iwave[ns] = voice;
-	
+    voice = frac4mul( pVtm_t->avlind, voice );
+
 
     /******************************************************************/
     /*  Add aspiration to voicing.                                    */
@@ -1130,9 +1061,9 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
     /*  Nasal Antiresonator of Cascade Vocal Tract:                   */
     /*  rnzout = (rnza * voice) + (rnzb * rnzd1) + (rnzc * rnzd2)     */
     /******************************************************************/
-	//pVtm_t->iwave[ns] = voice;
+
 	two_zero_filter( voice, rnzout, pVtm_t->rnzd1, pVtm_t->rnzd2, pVtm_t->rnza, pVtm_t->rnzb, pVtm_t->rnzc );
-	//pVtm_t->iwave[ns] = rnzout;
+
     /******************************************************************/
     /*  Nasal Resonator of Cascade Vocal Tract                        */
     /*  output is rnpd1.                                              */
@@ -1170,7 +1101,7 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
     /*  Fourth Formant                                                */
     /*  output is r4cd1.                                              */
     /******************************************************************/
-	
+
     two_pole_filter( pVtm_t->r5cd1, pVtm_t->r4cd1, pVtm_t->r4cd2, pVtm_t->R4ca, pVtm_t->R4cb, pVtm_t->R4cc );
 
 
@@ -1179,7 +1110,7 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
     /*  Third Formant                                                 */
     /*  output is r3cd1.                                              */
     /******************************************************************/
-	
+
     two_pole_filter( pVtm_t->r4cd1, pVtm_t->r3cd1, pVtm_t->r3cd2, pVtm_t->R3ca, pVtm_t->r3cb, pVtm_t->r3cc );
 
 	//pVtm_t->iwave[ns] =  pVtm_t->r4cd1;
@@ -1188,23 +1119,17 @@ overhead fixing it here is just as functional as in PH but a lot safer and easie
     /*  output is r2cd1.                                              */
     /******************************************************************/
 
-#ifdef LOW_COST_VERSION
-
-    two_pole_filter( (pVtm_t->rnpd1>>4), pVtm_t->r2cd1, pVtm_t->r2cd2, pVtm_t->R2ca, pVtm_t->r2cb, pVtm_t->r2cc );
+    two_pole_filter( pVtm_t->r3cd1, pVtm_t->r2cd1, pVtm_t->r2cd2, pVtm_t->R2ca, pVtm_t->r2cb, pVtm_t->r2cc );
 	//pVtm_t->iwave[ns] = pVtm_t->r2cd1; 
-#else
-	
-	two_pole_filter( pVtm_t->r3cd1, pVtm_t->r2cd1, pVtm_t->r2cd2, pVtm_t->R2ca, pVtm_t->r2cb, pVtm_t->r2cc );
-#endif
-	
+	 
 
-	/******************************************************************/
+	  /******************************************************************/
     /*  First Formant of Cascade Vocal Tract                          */
     /*  output is r1cd1.                                              */
     /******************************************************************/
-	
+
     two_pole_filter( pVtm_t->r2cd1, pVtm_t->r1cd1, pVtm_t->r1cd2, pVtm_t->R1ca, pVtm_t->r1cb, pVtm_t->r1cc );
-	
+	//pVtm_t->iwave[ns] =  pVtm_t->r1cd1; 
 	
      out = pVtm_t->r1cd1;
     /******************************************************************/
@@ -1365,9 +1290,7 @@ by 3 db by simply limiting peak excursions whwen they occur */
 		getmax(pVtm_t->r2pd1,&pVtm_t->vtdTuneResults.r2pd1);
 		getmax(pVtm_t->r3pd1,&pVtm_t->vtdTuneResults.r3pd1);
 		getmax(pVtm_t->r4pd1,&pVtm_t->vtdTuneResults.r4pd1);
-		//getmax(pVtm_t->r5pd1,&pVtm_t->vtdTuneResults.r5pd1);
-		getmax( pVtm_t->iwave[ns],&pVtm_t->vtdTuneResults.r5pd1);
-		
+		getmax(pVtm_t->r5pd1,&pVtm_t->vtdTuneResults.r5pd1);
 
 		if (  (pVtm_t->vtdTuneResults.purevmax > MAX_TRIGGER)
 			||(pVtm_t->vtdTuneResults.rnzmax > MAX_TRIGGER)
@@ -1377,9 +1300,6 @@ by 3 db by simply limiting peak excursions whwen they occur */
 			||(pVtm_t->vtdTuneResults.c3max > MAX_TRIGGER)
 			||(pVtm_t->vtdTuneResults.c2max > MAX_TRIGGER)
 			||(pVtm_t->vtdTuneResults.c1max > MAX_TRIGGER)
-			//eab 6/11/99 Also check output at end of parallel tract
-			//becuase we really don't want any overloads......
-			||(pVtm_t->vtdTuneResults.r5pd1 > 28000)
 			)
 		{
 			bOverloaded=TRUE;
@@ -1565,29 +1485,6 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   fnp = 290;
 
   bnp = 70;
-  
-  
-
-  switch( pVtm_t->uiSampleRateChange )
-  {
-  case SAMPLE_RATE_INCREASE:
-
-    fnp = frac1mul( pVtm_t->inv_rate_scale, fnp );
-    break;
-
-  case SAMPLE_RATE_DECREASE:
-
-    fnp = frac1mul( pVtm_t->inv_rate_scale, fnp ) << 1;
-    break;
-
-  case NO_SAMPLE_RATE_CHANGE:
-
-    break;
-
-  default:
-
-    break;
-  }
   d2pole_pf( pVtm_t,&pVtm_t->rnpb, &pVtm_t->rnpc, fnp, bnp, 0 );
 
   /********************************************************************/
@@ -1629,8 +1526,8 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Cascade fourth formant                                          */
   /********************************************************************/
 
-  f4c = ((SPD_CHIP *)spdeftochip)->r4cb;   /*  1                       */
-  b4c = ((SPD_CHIP *)spdeftochip)->r4cc;   /*  2                       */
+  f4c = ((SP_CHIP *)spdeftochip)->r4cb;   /*  1                       */
+  b4c = ((SP_CHIP *)spdeftochip)->r4cc;   /*  2                       */
 
   d2pole_cf45( pVtm_t,&pVtm_t->R4cb, &pVtm_t->R4cc, f4c, b4c, 0 );
 
@@ -1638,8 +1535,8 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Cascade fifth formant                                           */
   /********************************************************************/
 
-  f5c = ((SPD_CHIP *)spdeftochip)->r5cb;   /*  3                       */
-  b5c = ((SPD_CHIP *)spdeftochip)->r5cc;   /*  4                       */
+  f5c = ((SP_CHIP *)spdeftochip)->r5cb;   /*  3                       */
+  b5c = ((SP_CHIP *)spdeftochip)->r5cc;   /*  4                       */
 
   d2pole_cf45(pVtm_t,&pVtm_t->R5cb, &pVtm_t->R5cc, f5c, b5c, 0 );
 
@@ -1647,7 +1544,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Parallel fourth formant                                         */
   /********************************************************************/
 
-  f4p = ((SPD_CHIP *)spdeftochip)->r4pb;   /*  5                       */
+  f4p = ((SP_CHIP *)spdeftochip)->r4pb;   /*  5                       */
   b4p = 400;
 
   d2pole_pf( pVtm_t,&pVtm_t->R4pb, &pVtm_t->r4pc, f4p, b4p, 0 );
@@ -1656,7 +1553,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Parallel fifth formant                                          */
   /********************************************************************/
 
-  f5p = ((SPD_CHIP *)spdeftochip)->r5pb;    /*  6                      */
+  f5p = ((SP_CHIP *)spdeftochip)->r5pb;    /*  6                      */
   b5p = 500;
 
   d2pole_pf( pVtm_t,&pVtm_t->R5pb, &pVtm_t->r5pc, f5p, b5p, 0 );
@@ -1668,7 +1565,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
 
   /********************************************************************/
   /*  The following parameter deleted 12-JUL-85                       */
-  /*  TLToff = ((SPD_CHIP *)spdeftochip)->tltoff;      7               */
+  /*  TLToff = ((SP_CHIP *)spdeftochip)->tltoff;      7               */
   /********************************************************************/
 
   /********************************************************************/
@@ -1677,9 +1574,9 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /********************************************************************/
 
   if ( pVtm_t->t0jitr < 0 )
-    pVtm_t->t0jitr = -((SPD_CHIP *)spdeftochip)->t0jit;    /*  8               */
+    pVtm_t->t0jitr = -((SP_CHIP *)spdeftochip)->t0jit;    /*  8               */
   else
-    pVtm_t->t0jitr = ((SPD_CHIP *)spdeftochip)->t0jit;
+    pVtm_t->t0jitr = ((SP_CHIP *)spdeftochip)->t0jit;
 
   switch( pVtm_t->uiSampleRateChange )
   {
@@ -1707,19 +1604,15 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  bits).                                                          */
   /********************************************************************/
 
-  a5gain = ((SPD_CHIP *)spdeftochip)->r5ca;    /*  9                   */
+  a5gain = ((SP_CHIP *)spdeftochip)->r5ca;    /*  9                   */
   pVtm_t->R5ca = amptable[a5gain];
-  a4gain = ((SPD_CHIP *)spdeftochip)->r4ca;    /*  10                  */
+  a4gain = ((SP_CHIP *)spdeftochip)->r4ca;    /*  10                  */
   pVtm_t->R4ca = amptable[a4gain];
-  a3gain = ((SPD_CHIP *)spdeftochip)->r3ca;    /*  11                  */
+  a3gain = ((SP_CHIP *)spdeftochip)->r3ca;    /*  11                  */
   pVtm_t->r3cg = amptable[a3gain];
-  a2gain = ((SPD_CHIP *)spdeftochip)->r2ca;    /*  12                  */
-#ifdef LOW_COST_VERSION
-  pVtm_t->r2cg = amptable[a2gain-10];
-#else
-	pVtm_t->r2cg = amptable[a2gain];
-#endif
-  a1gain = ((SPD_CHIP *)spdeftochip)->r1ca;    /*  13                  */
+  a2gain = ((SP_CHIP *)spdeftochip)->r2ca;    /*  12                  */
+  pVtm_t->r2cg = amptable[a2gain];
+  a1gain = ((SP_CHIP *)spdeftochip)->r1ca;    /*  13                  */
   pVtm_t->r1cg = amptable[a1gain];
 
   /********************************************************************/
@@ -1727,33 +1620,33 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  glottal period.                                                 */
   /********************************************************************/
 
-  pVtm_t->k1 = ((SPD_CHIP *)spdeftochip)->nopen1;      /* 14                   */
-  pVtm_t->k2 = ((SPD_CHIP *)spdeftochip)->nopen2;      /* 15                   */
+  pVtm_t->k1 = ((SP_CHIP *)spdeftochip)->nopen1;      /* 14                   */
+  pVtm_t->k2 = ((SP_CHIP *)spdeftochip)->nopen2;      /* 15                   */
 
   /********************************************************************/
   /*  Breathiness coefficient.                                        */
   /********************************************************************/
 
-  pVtm_t->Aturb = ((SPD_CHIP *)spdeftochip)->aturb;    /*  16                  */
+  pVtm_t->Aturb = ((SP_CHIP *)spdeftochip)->aturb;    /*  16                  */
 #ifndef UPGRADES1999
   pVtm_t->Aturb = amptable[pVtm_t->Aturb+12];
 #endif
 
  /********************************************************************/
- /*  T0range = ((SPD_CHIP *)spdeftochip)->f0scale;  17  (Not used)    */
+ /*  T0range = ((SP_CHIP *)spdeftochip)->f0scale;  17  (Not used)    */
  /********************************************************************/
 
   /********************************************************************/
   /*  Scale factor for variable formants F1inHZ, F2inHZ, and F3inHZ.  */
   /********************************************************************/
 
-  pVtm_t->fnscal = ((SPD_CHIP *)spdeftochip)->fnscale;     /*  18              */
+  pVtm_t->fnscal = ((SP_CHIP *)spdeftochip)->fnscale;     /*  18              */
 
   /********************************************************************/
   /*  Overall gain of frication source re other sources               */
   /********************************************************************/
 
-  afg = ((SPD_CHIP *)spdeftochip)->afgain;     /*  19                  */
+  afg = ((SP_CHIP *)spdeftochip)->afgain;     /*  19                  */
 
   pVtm_t->AFgain = amptable[afg ];
 
@@ -1762,7 +1655,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Gain of the nasal pole resonator of cascade filter section.     */
   /********************************************************************/
 
-  rnpg = ((SPD_CHIP *)spdeftochip)->rnpgain;   /*  20                  */
+  rnpg = ((SP_CHIP *)spdeftochip)->rnpgain;   /*  20                  */
   pVtm_t->rnpa = amptable[rnpg];
   
 
@@ -1770,17 +1663,17 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Overall gain of voicing source relative to other sources        */
   /********************************************************************/
 
-  avg = ((SPD_CHIP *)spdeftochip)->azgain;     /*  21                  */
+  avg = ((SP_CHIP *)spdeftochip)->azgain;     /*  21                  */
   pVtm_t->avgain = amptable[avg];
 
   /********************************************************************/
   /*  Overall gain of aspiration source relative to other sources     */
   /********************************************************************/
 
-  apg = ((SPD_CHIP *)spdeftochip)->apgain;     /*  22                  */
+  apg = ((SP_CHIP *)spdeftochip)->apgain;     /*  22                  */
   pVtm_t->APgain = amptable[apg];
 
-  phTTS->pKernelShareData->uiCurrentSpeaker = (DWORD)((SPD_CHIP *)spdeftochip)->speaker;
+  phTTS->pKernelShareData->uiCurrentSpeaker = (DWORD)((SP_CHIP *)spdeftochip)->speaker;
 #ifdef COMPRESSION
   // set the initial gain fairly low, it will quickly set itself.
   pVtm_t->sGain = CompGainTable[COMPRESSION_GAIN_TABLE_SIZE/2];
@@ -2001,7 +1894,6 @@ int r;
 	  f, bw, *acoef, *bcoef, *ccoef);
 */
 }
-#ifdef POSS_FUTURE_FUNCTION
 void setabc(int f,int bw,  short *acoef,short *bcoef,short *ccoef)
 {
 
@@ -2033,7 +1925,7 @@ double exp(),cos();
 
 	 *acoef = 4096 - *bcoef -*ccoef;
 }
-#endif //POSS_FUTURE_FUNCTION
+
 /* moved #endif to here as setzeroabc and setabc are not used by the fvtm */ 
 #endif //FP_VTM
 

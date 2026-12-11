@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997 All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -36,21 +35,15 @@
  *  006 GL		09/18/1996  Add WIN95 logging handler.
  *  007	GL		04/21/1997	BATS#357  Add the code for __osf__ build 
  *  008	GL		04/21/1997	BATS#360  remove spaces before "#define" or "#if" 
- *  009 DR		09/30/1997	UK BUILD: added UK STUFF
- *  010	MFG		05/04/1998	added dbglog.txt logging for debug switch[:debug 2004]
- *  011 MFG		05/19/1998	excluded dbglog logging when build 16-bit code (MSDOS)	 
- *  012 ETT		10/05/1998  Added Linux code.
- *  013	MGS		12/17/1999	Fixed Printing of syllablesso that the last ones would actually print.
- *  014	MGS		04/13/2000	Changes for integrated phoneme set 
- *  015 CHJ		07/20/2000	French added
- *  016	MGS		10/05/2000	Redhat 6.2 and linux warning removal
- *  017 CAB		10/16/2000	Changed copyright info
- *  018	MGS		11/16/2000	Fixed sylable logging for single language
+ *  009 DR		09/30/1997		UK BUILD: added UK STUFF
+ *  010	MFG		05/04/98	added dbglog.txt logging for debug switch[:debug 2004]
+ *  011 MFG		05/19/98	excluded dbglog logging when build 16-bit code (MSDOS)	 
+ *  012  ETT		10/05/1998      Added Linux code.
  */
 
 #include   "ph_def.h" 
 
-#if defined (ENGLISH) || defined (SPANISH) || defined (FRENCH)
+#if defined (ENGLISH) || defined (SPANISH)
 
 #ifdef ENGLISH_US
 #include "usa_def.h"
@@ -61,9 +54,7 @@
 #ifdef SPANISH
 #include "spa_def.h"
 #endif
-#ifdef FRENCH
-#include "fr_def.h"
-#endif
+
 
 /***************************************************************************/
 /* MVP: The following extern variables are now become elements of instance */
@@ -108,38 +99,29 @@ short syl_find_vowel (short *ph)
 #ifdef SPANISH
 	int	vc, hit = 0;
 #endif
-#if defined ENGLISH_US || defined ENGLISH_UK// NAL warning removal
-	int l;
-#endif
-#ifndef FRENCH
-	int j;
-#endif
-	int i, off;
-#ifdef ENGLISH
-	int k=0;
-#endif
+        int i, j, k=0, l, off;
 
 	off = 1;
 	for (i = 0; ph[i] != WBOUND; i--)
 	{
-		if (ascky_check[ph[i] & PVALUE])
+		if (ascky_check[ph[i]])
 		{
 #ifdef ENGLISH_US
 			for (j = 0; syl_vowels[j] != 0; j++)
 			{
-				if (ascky_check[ph[i] & PVALUE] == syl_vowels[j])
+				if (ascky_check[ph[i]] == syl_vowels[j])
 				{
-					for (k = 1; ascky_check[ph[i - k] & PVALUE] == 0 && ph[i - k] != WBOUND; k++);
-					if (ph[i - k] != US_YU)
+					for (k = 1; ascky_check[ph[i - k]] == 0 && ph[i - k] != WBOUND; k++);
+					if (ph[i - k] != YU)
 						return (off);
-					for (l = k + 1; ascky_check[ph[i - l] & PVALUE] == 0 && ph[i - l] != WBOUND; l++);
+					for (l = k + 1; ascky_check[ph[i - l]] == 0 && ph[i - l] != WBOUND; l++);
 					if (ph[i - l] != WBOUND)
 						return (off);
 					return (off);
 				}
-				if (ph[i] == US_YU)
+				if (ph[i] == YU)
 				{
-					for (k += 1; ascky_check[ph[i - k] & PVALUE] == 0 && ph[i - k] != WBOUND; k++);
+					for (k += 1; ascky_check[ph[i - k]] == 0 && ph[i - k] != WBOUND; k++);
 					if (ph[i - k] != WBOUND)
 						return (off);
 					else
@@ -150,19 +132,19 @@ short syl_find_vowel (short *ph)
 #ifdef ENGLISH_UK
 			for (j = 0; syl_vowels[j] != 0; j++)
 			{
-				if (ascky_check[ph[i] & PVALUE] == syl_vowels[j])
+				if (ascky_check[ph[i]] == syl_vowels[j])
 				{
-					for (k = 1; ascky_check[ph[i - k] & PVALUE] == 0 && ph[i - k] != WBOUND; k++);
-					if (ph[i - k] != UKP_YU)
+					for (k = 1; ascky_check[ph[i - k]] == 0 && ph[i - k] != WBOUND; k++);
+					if (ph[i - k] != YU)
 						return (off);
-					for (l = k + 1; ascky_check[ph[i - l] & PVALUE] == 0 && ph[i - l] != WBOUND; l++);
+					for (l = k + 1; ascky_check[ph[i - l]] == 0 && ph[i - l] != WBOUND; l++);
 					if (ph[i - l] != WBOUND)
 						return (off);
 					return (off);
 				}
-				if (ph[i] == UKP_YU)
+				if (ph[i] == YU)
 				{
-					for (k += 1; ascky_check[ph[i - k] & PVALUE] == 0 && ph[i - k] != WBOUND; k++);
+					for (k += 1; ascky_check[ph[i - k]] == 0 && ph[i - k] != WBOUND; k++);
 					if (ph[i - k] != WBOUND)
 						return (off);
 					else
@@ -173,7 +155,7 @@ short syl_find_vowel (short *ph)
 #ifdef SPANISH
 			for (j = 0; syl_vowels[j] != 0; j++)
 			{
-				if (ascky_check[ph[i] & PVALUE] == syl_vowels[j])
+				if (ascky_check[ph[i]] == syl_vowels[j])
 				{
 					/* 
 					 * any vowel before i and u or Y and W become one.
@@ -183,7 +165,7 @@ short syl_find_vowel (short *ph)
 					vc = i;
 					if (ph[i] == 3 || (ph[i] >= 5 && ph[i] <= 7))
 					{
-						if (ascky_check[ph[i - 1] & PVALUE] == syl_vowels[j])
+						if (ascky_check[ph[i - 1]] == syl_vowels[j])
 							hit = 1;
 						vc--;
 					}
@@ -229,11 +211,11 @@ short syl_find_cons (short *ph)
 
 #ifdef ENGLISH_US
 	tp = ph;
-	if (*tp-- == 26+ (PFUSA<<PSFONT))
+	if (*tp-- == 26)
 	{
 		for (j = 0; syl_vowels[j] != 0; j++)
 		{
-			if (ascky_check[(*tp) & PVALUE] == syl_vowels[j])
+			if (ascky_check[*tp] == syl_vowels[j])
 			{
 				return (0);
 			}
@@ -242,24 +224,11 @@ short syl_find_cons (short *ph)
 #endif
 #ifdef ENGLISH_UK
 	tp = ph;
-	if (*tp-- == 26 + (PFUK << PSFONT))
+	if (*tp-- == 26)
 	{
 		for (j = 0; syl_vowels[j] != 0; j++)
 		{
-			if (ascky_check[(*tp) & PVALUE] == syl_vowels[j])
-			{
-				return (0);
-			}
-		}
-	}
-#endif
-#ifdef FRENCH
-	tp = ph;
-	if (*tp-- == 26 + (PFFR<<PSFONT))
-	{
-		for (j = 0; syl_vowels[j] != 0; j++)
-		{
-			if (ascky_check[(*tp) & PVALUE] == syl_vowels[j])
+			if (ascky_check[*tp] == syl_vowels[j])
 			{
 				return (0);
 			}
@@ -274,7 +243,7 @@ short syl_find_cons (short *ph)
 		tp = ph;
 		while (true)
 		{
-			if (ascky_check[(*tp) & PVALUE] == 0)
+			if (ascky_check[*tp] == 0)
 			{
 #ifdef ENGLISH_US
 				tp++;
@@ -285,9 +254,6 @@ short syl_find_cons (short *ph)
 #ifdef SPANISH
 				tp--;
 #endif
-#ifdef FRENCH
-				tp++;
-#endif 
 				len += 1;
 
 			}
@@ -298,13 +264,8 @@ short syl_find_cons (short *ph)
  * 
  * printf("look at   %d %c \n",ascky_check[*tp],ascky_check[*tp]); 
  */
-				--i;
-				if (syl_cons[j][i] != ascky_check[(*tp) & PVALUE])
-				{
-					tp--;
+				if (syl_cons[j][--i] != ascky_check[*tp--])
 					break;
-				}
-				tp--;
 			}
 			if (i == 0)
 				return (len);
@@ -337,7 +298,7 @@ static short syl_find_affix (PDPH_T pDph_t, short *ph)
 		tp = ph;
 		while (true)
 		{
-			if (ascky_check[(*tp) & PVALUE] == 0)
+			if (ascky_check[*tp] == 0)
 			{
 #ifdef ENGLISH_US
 				tp++;
@@ -348,21 +309,10 @@ static short syl_find_affix (PDPH_T pDph_t, short *ph)
 #ifdef SPANISH
 				tp--;
 #endif
-#ifdef FRENCH
-				tp++;
-#endif
 				len += 1;
 			}
-			else
-			{
-				--i;
-				if ((common_affixes[j][i]) != (ascky_check[(*tp) & PVALUE]))
-				{
-					tp--;
-					break;
-				}
-				tp--;
-			}
+			else if (common_affixes[j][--i] != ascky_check[*tp--])
+				break;
 			if (i == 0)
 				return (len);
 		}
@@ -443,20 +393,20 @@ void logsyllable (LPTTS_HANDLE_T phTTS)
 		k = ph_syllab (pDph_t, j);
 #ifdef MSDOS
 		WAIT_PRINT;
-		printf ("[:syll ");
+		printf ("\n[:syll ");
 #else
 #ifdef PRINTFDEBUG
-		printf ("[:syll ");
+		printf ("\n[:syll ");
 #endif
 		
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-			fprintf(pKsd_t->dbglog,"[:syll ");
+			fprintf(pKsd_t->dbglog,"\n[:syll ");
 #endif
 		
 		if (pKsd_t->logflag & LOG_SYLLABLES)
 		{
-			if (fprintf (phTTS->pLogFile, "[:syll ") < 0)
+			if (fprintf (phTTS->pLogFile, "\n[:syll ") < 0)
 			{
 				TextToSpeechErrorHandler (phTTS,
 										  ERROR_WRITING_FILE,
@@ -475,49 +425,49 @@ void logsyllable (LPTTS_HANDLE_T phTTS)
 		{
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-			fprintf(pKsd_t->dbglog, pKsd_t->ascky[pDph_t->phone_struct[j] & PVALUE]);
-#endif // #ifndef MSDOS
-		printf ("%c", pKsd_t->ascky[pDph_t->phone_struct[j] & PVALUE]);	
+			fprintf(pKsd_t->dbglog, pKsd_t->ascky[pDph_t->phone_struct[j]]);
+#endif
+		printf ("%c", pKsd_t->ascky[pDph_t->phone_struct[j]]);	
 		}
 
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
 			fprintf(pKsd_t->dbglog," --> ");
-#endif // #ifndef MSDOS
+#endif
 		printf (" --> ");
 
 		while (--k)
 		{
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-			fprintf(pKsd_t->dbglog,"%c", pKsd_t->ascky[pDph_t->syllable_struct[k] & PVALUE]);
-#endif // #ifndef MSDOS
-		printf ("%c", pKsd_t->ascky[pDph_t->syllable_struct[k] & PVALUE]);
+			fprintf(pKsd_t->dbglog,"%c", pKsd_t->ascky[pDph_t->syllable_struct[k]]);
+#endif		
+		printf ("%c", pKsd_t->ascky[pDph_t->syllable_struct[k]]);
 		}
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-			fprintf(pKsd_t->dbglog,"%c","]\n");
-#endif // #ifndef MSDOS
-		printf ("]\n");
+			fprintf(pKsd_t->dbglog,"%c","]");
+#endif
+		printf ("]");
 		SIGNAL_PRINT;
-#else //#ifdef MSDOS
+#else
 
 		for (j = 0; pDph_t->phone_struct[j]; j++)
 		{
 #ifdef PRINTFDEBUG
-			printf ("%c", pKsd_t->ascky[pDph_t->phone_struct[j] & PVALUE]);
+			printf ("%c", pKsd_t->ascky[pDph_t->phone_struct[j]]);
 #endif
 #ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-				fprintf(pKsd_t->dbglog,"%c", pKsd_t->ascky[pDph_t->phone_struct[j] & PVALUE]);
-#endif // #ifndef MSDOS
+				fprintf(pKsd_t->dbglog,"%c", pKsd_t->ascky[pDph_t->phone_struct[j]]);
+#endif
 
 			if (pKsd_t->logflag & LOG_SYLLABLES)
 			{
 
 
 				if (fprintf (phTTS->pLogFile,
-							 "%c", pKsd_t->ascky[pDph_t->phone_struct[j] & PVALUE]) < 0)
+							 "%c", pKsd_t->ascky[pDph_t->phone_struct[j]]) < 0)
 				{
 					TextToSpeechErrorHandler (phTTS,
 											  ERROR_WRITING_FILE,
@@ -532,7 +482,7 @@ void logsyllable (LPTTS_HANDLE_T phTTS)
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
 				fprintf(pKsd_t->dbglog, " --> ");
-#endif// #ifndef MSDOS
+#endif
 		if (pKsd_t->logflag & LOG_SYLLABLES)
 		{
 
@@ -547,16 +497,16 @@ void logsyllable (LPTTS_HANDLE_T phTTS)
 		while (--k)
 		{
 #ifdef PRINTFDEBUG
-			printf ("%c", pKsd_t->ascky[pDph_t->syllable_struct[k] & PVALUE]);
+			printf ("%c", pKsd_t->ascky[pDph_t->syllable_struct[k]]);
 #endif
 #ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-				fprintf(pKsd_t->dbglog,"%c", pKsd_t->ascky[pDph_t->syllable_struct[k] & PVALUE]);
-#endif// #ifndef MSDOS
+				fprintf(pKsd_t->dbglog,"%c", pKsd_t->ascky[pDph_t->syllable_struct[k]]);
+#endif
 			if (pKsd_t->logflag & LOG_SYLLABLES)
 			{
 				if (fprintf (phTTS->pLogFile,
-							 "%c", pKsd_t->ascky[pDph_t->syllable_struct[k] & PVALUE]) < 0)
+							 "%c", pKsd_t->ascky[pDph_t->syllable_struct[k]]) < 0)
 				{
 					TextToSpeechErrorHandler (phTTS,
 											  ERROR_WRITING_FILE,
@@ -566,22 +516,22 @@ void logsyllable (LPTTS_HANDLE_T phTTS)
 		}
 
 #ifdef PRINTFDEBUG
-		printf ("]\n");
+		printf ("]");
 #endif
 #ifndef MSDOS
 		if (pKsd_t->dbglog)		/* mfg added for dbglog.txt logging support*/
-			fprintf(pKsd_t->dbglog,"]\n");
-#endif// #ifndef MSDOS
+			fprintf(pKsd_t->dbglog,"]");
+#endif
 		if (pKsd_t->logflag & LOG_SYLLABLES)
 		{
-			if (fprintf (phTTS->pLogFile, "]\n") < 0)
+			if (fprintf (phTTS->pLogFile, "]") < 0)
 			{
 				TextToSpeechErrorHandler (phTTS,
 										  ERROR_WRITING_FILE,
 										  0L);
 			}
 		}
-#endif // #ifdef MSDOS
+#endif
 
 	}
 #ifdef WIN32
@@ -624,7 +574,7 @@ static int ph_syllab (PDPH_T pDph_t, int j)
 #ifdef __linux__
 		len = syl_find_affix (pDph_t, (short int *)&(pDph_t->phone_struct[j]));
 #else
-                len = syl_find_affix (pDph_t, (short *)&(pDph_t->phone_struct[j])); // NAL warning removal
+                len = syl_find_affix (pDph_t, &(pDph_t->phone_struct[j]));
 #endif
 		if (len == 0)
 			break;
@@ -632,7 +582,7 @@ static int ph_syllab (PDPH_T pDph_t, int j)
 			pDph_t->syllable_struct[k++] = pDph_t->phone_struct[j--];
 		if (j == 0)
 			break;
-		while (j && ascky_check[pDph_t->phone_struct[j] & PVALUE] == 0)
+		while (j && ascky_check[pDph_t->phone_struct[j]] == 0)
 			pDph_t->syllable_struct[k++] = pDph_t->phone_struct[j--];
 		if (pDph_t->syllable_struct[k-1] != SBOUND)		/* fix duplicated syllable boundries */
 			pDph_t->syllable_struct[k++] = SBOUND;
@@ -651,7 +601,7 @@ static int ph_syllab (PDPH_T pDph_t, int j)
 #ifdef __linux__
 			len = syl_find_vowel ((short int *)&(pDph_t->phone_struct[j]));
 #else
-                        len = syl_find_vowel ((short *) &(pDph_t->phone_struct[j])); // NAL warning removal
+                        len = syl_find_vowel (&(pDph_t->phone_struct[j]));
 #endif
 			if (len)
 			{
@@ -661,7 +611,7 @@ static int ph_syllab (PDPH_T pDph_t, int j)
 				}
 				if (j == 0)
 					break;
-				while (j && ascky_check[pDph_t->phone_struct[j] & PVALUE] == 0)
+				while (j && ascky_check[pDph_t->phone_struct[j]] == 0)
 					pDph_t->syllable_struct[k++] = pDph_t->phone_struct[j--];
 			}
 			else
@@ -676,7 +626,7 @@ static int ph_syllab (PDPH_T pDph_t, int j)
 #ifdef __linux__
 			len = syl_find_cons ((short int *) &(pDph_t->phone_struct[j]));
 #else
-                        len = syl_find_cons ((short *) &(pDph_t->phone_struct[j])); // NAL warning removal
+                        len = syl_find_cons (&(pDph_t->phone_struct[j]));
 #endif
 			if (len)
 			{
@@ -688,7 +638,7 @@ static int ph_syllab (PDPH_T pDph_t, int j)
 			/* 
 			 *  syllable break must be here ... if we are not word initial ...
 			 */
-			while (j && ascky_check[pDph_t->phone_struct[j] & PVALUE] == 0)
+			while (j && ascky_check[pDph_t->phone_struct[j]] == 0)
 				pDph_t->syllable_struct[k++] = pDph_t->phone_struct[j--];
 			if (j == 0)
 			{

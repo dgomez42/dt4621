@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                       
- *                           Copyright ©                              
- *	  Copyright © 2000-2001 Force Computers, a Solectron Company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.    
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,11 +9,11 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:        l_us_pr1.c
@@ -41,22 +40,17 @@
  * 008	MGS		07/22/1997		BATS#412  fixed ½ and ¼ problem
  * 009  EAB     10/19/1997      set off numbers with a glotal stop
  *                              while in NWSNOAA mode.
- * 010  EAB     11/21/1997      EAB BATS 266 remove "19xx" expansion 
- * 011  GL		10/21/1998		BATS#770 support eurpose date reading under mode_europe 
+ * 010  EAB     11/21/97        EAB BATS 266 remove "19xx" expansion 
+ * 011  GL		10/21/98		BATS#770 support eurpose date reading under mode_europe 
  * 012	MGS		11/23/1998		BATS #329 fixed 02-apr-2001 
- * 013  EAB 	2/2/1999 		Fixed BATS 863 which corrected the number before 
-								a quatitiy (hudred thousand ect ) from stressed to unstressed
-								Plus Made NWSNOAA->NWS_US
-								change to support more than nwsnooa for english only
- * 014	MGS		04/13/2000		Changes for integrated phoneme set 
- * 015	NAL		05/24/2000		Fuction def change, warning removal
- * 016	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 017 	CAB		10/16/2000		Added copyright info
- * 018  CAB		01/22/2001 		Fixed copyright info
+ * 013  EAB 2/2/99 Fixed BATS 863 which corrected the number before 
+				a quatitiy (hudred thousand ect ) from stressed to unstressed
+				Plus Made NWSNOAA->NWS_US
+				change to support more than nwsnooa for english only
  */
 
 
- 
+ 
 /*
  *      Function Name: ls_proc_do_sign()      
  *
@@ -96,12 +90,12 @@ void ls_proc_do_sign(LPTTS_HANDLE_T phTTS,int sign)
 	 		if (sign != 0)
 			{		/* Dictionary case.	*/
 				lbuf[0].l_ch = ' ';
-//				lbuf[0].l_ip = NULL;
+				lbuf[0].l_ip = NULL;
 				lbuf[1].l_ch = sign;
-//				lbuf[1].l_ip = NULL;
+				lbuf[1].l_ip = NULL;
 
                                 if (ls_util_lookup(phTTS,&lbuf[0], &lbuf[2], FIRST) == MISS)
-					ls_util_send_phone(phTTS,US_EY);
+					ls_util_send_phone(phTTS,EY);
 
 				ls_util_send_phone(phTTS,WBOUND);
 			}
@@ -127,7 +121,7 @@ void ls_proc_do_sign(LPTTS_HANDLE_T phTTS,int sign)
  * option, controlled by a new bit in the modeflag
  * option word.
  */
- 
+ 
 /*
  *      Function Name: ls_proc_do_part_number()      
  *
@@ -251,7 +245,7 @@ void ls_proc_do_part_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp)
 	}
 }
 
- 
+ 
 /*
  *      Function Name: ls_proc_is_a_part()      
  *
@@ -274,7 +268,7 @@ int ls_proc_is_a_part(int c)
 	return (TRUE);
 }
 
- 
+ 
 /*
  *      Function Name:       
  *
@@ -313,7 +307,7 @@ void ls_proc_do_2_digits(LPTTS_HANDLE_T phTTS,LETTER *lp)
 /*
  * 
  */
-
+ 
 /*
  *      Function Name: ls_proc_do_3_digits()      
  *
@@ -346,7 +340,7 @@ void ls_proc_do_3_digits(LPTTS_HANDLE_T phTTS,LETTER *lp)
 	}
 }
 
- 
+ 
 /*
  *      Function Name: ls_proc_do_4_digits()      
  *
@@ -357,12 +351,12 @@ void ls_proc_do_3_digits(LPTTS_HANDLE_T phTTS,LETTER *lp)
  *
  *      Arguments: LPTTS_HANDLE_T phTTS,LETTER *lp
  *
- *      Return Value: void
+ *      Return Value: int
  *
  *      Comments:
  *
  */                   
-void ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS,LETTER *lp) // NAL warning removal
+int ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS,LETTER *lp)
 {
 	if (lp->l_ch == '0')
 		ls_spel_spell(phTTS,lp, lp+4);
@@ -394,10 +388,11 @@ void ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS,LETTER *lp) // NAL warning removal
 			ls_proc_do_2_digits(phTTS,lp+2); 
 		}
 	}
-	return;
+	return 0; /* return value never used, BUT left in to keep 
+	             consistent prototype with Spanish! */
 }
 
- 
+ 
 /*
  *      Function Name: ls_proc_do_digit_group()
  *
@@ -432,7 +427,7 @@ void ls_proc_do_digit_group(LPTTS_HANDLE_T phTTS,unsigned char buf[3], int oflag
 		{
 			if (oflag != FALSE)
 			{
-				ls_util_send_phone(phTTS,US_TH);
+				ls_util_send_phone(phTTS,TH);
 			}
 			return;
 		}
@@ -444,7 +439,7 @@ void ls_proc_do_digit_group(LPTTS_HANDLE_T phTTS,unsigned char buf[3], int oflag
 
 		if (oflag != FALSE)
 		{
-			ls_util_send_phone(phTTS,US_TH);
+			ls_util_send_phone(phTTS,TH);
 		}
 		return;
 	}
@@ -457,8 +452,8 @@ void ls_proc_do_digit_group(LPTTS_HANDLE_T phTTS,unsigned char buf[3], int oflag
 		{
 			if (oflag != FALSE) 
 			{
-				ls_util_send_phone(phTTS,US_IX);
-				ls_util_send_phone(phTTS,US_TH);
+				ls_util_send_phone(phTTS,IX);
+				ls_util_send_phone(phTTS,TH);
 			}
 			return;
 		}
@@ -471,7 +466,7 @@ void ls_proc_do_digit_group(LPTTS_HANDLE_T phTTS,unsigned char buf[3], int oflag
 		ls_util_send_phone_list(phTTS,punits[buf[2]-'0']);
 }
 
- 
+ 
 /*
  *      Function Name: ls_proc_do_number()
  *
@@ -512,7 +507,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 	pLts_t = phTTS->pLTSThreadData;
 #ifdef NWS_US
 /* eab 10/97 set off numbers with a glotal stop*/
-	ls_util_send_phone(phTTS,US_Q);
+	ls_util_send_phone(phTTS,Q);
 #endif
 
 
@@ -624,7 +619,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 
 						if (oflag != FALSE)
 						{
-							ls_util_send_phone(phTTS,US_TH);
+							ls_util_send_phone(phTTS,TH);
 						}
 						goto out;
 					}
@@ -645,7 +640,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 
 						if (oflag != FALSE)
 						{
-                                                    ls_util_send_phone(phTTS,US_TH);
+                                                    ls_util_send_phone(phTTS,TH);
 						}
 						goto out;
 					}
@@ -667,7 +662,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 
 						if (oflag != FALSE)
 						{
-							ls_util_send_phone(phTTS,US_TH);
+							ls_util_send_phone(phTTS,TH);
 						}
 						goto out;
 					}
@@ -689,7 +684,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 
 						if (oflag != FALSE)
 						{
-							ls_util_send_phone(phTTS,US_TH);
+							ls_util_send_phone(phTTS,TH);
 						}
 						goto out;
 					}
@@ -712,7 +707,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 					{
 						if (oflag != FALSE)
 						{
-							ls_util_send_phone(phTTS,US_TH);
+							ls_util_send_phone(phTTS,TH);
 						}
 						goto out;
 					}
@@ -777,7 +772,7 @@ int ls_proc_do_number(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int oflag)
 	return (pflag);
 }
 
- 
+ 
 /*
  *      Function Name: ls_proc_non_zero()      
  *
@@ -1070,7 +1065,7 @@ void ls_proc_do_frac(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp)
 			ud = (tlp2-1)->l_ch;
 			if (tlp2>tlp1+1 && (tlp2-2)->l_ch=='1')
 				ud = '0';
-			ls_util_send_phone(phTTS,ud=='2'||ud=='3' ? US_Z : US_S);
+			ls_util_send_phone(phTTS,ud=='2'||ud=='3' ? Z : S);
 		}
 	}
 	if (tlp2 != rlp) 
@@ -1194,10 +1189,10 @@ void ls_proc_do_time(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp)
 /*  LETTER	*llp; */
 /*  LETTER	*rlp; */
 {
-	//int flag= 0;
+	int flag= 0;
 #ifdef NWS_US
 	/* eab 10/97 set off numbers with a glotal stop*/
-	ls_util_send_phone(phTTS,US_Q);
+	ls_util_send_phone(phTTS,Q);
 #endif
 	
 	if ((llp+1)->l_ch == ':')
@@ -1213,7 +1208,7 @@ void ls_proc_do_time(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp)
 	}
 #ifdef NWS_US
 /* eab 10/97 set off numbers with a glotal stop*/
-	ls_util_send_phone(phTTS,US_Q);
+	ls_util_send_phone(phTTS,Q);
 #endif	
 	ls_util_send_phone(phTTS,VPSTART);			/* Middle.		*/
 	if ( !( llp->l_ch == '0' && (llp+1)->l_ch == '0'))

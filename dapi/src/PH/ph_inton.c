@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -28,18 +27,23 @@
  *    Revision History:
  *	Rev	Who		Date		Description
  *	---	-----	-----------	--------------------------------------------
- *	001  EAB	03/11/1998	Initial creation, at the moment the only new prosodic files are ph_inton and ph_draw
- *  002  CAB	10/18/2000	Changed copyright info and formatted comments
- *  003  CAB	01/15/2001	Merged changes for Michel Divay for French.
+ *	001  EAB	03-11-98	Initial creation, at the moment the only new prosodic files are ph_inton and ph_draw
  */
 
+
+
+
+ 
 #include "dectalkf.h"
 
-#ifdef FRENCH
-// really too different to be merged  Michel
-#include "ph_fr_inton2.c"
-#else
+
+#if defined(DT499) && !defined(I460)
+#include "ph_inton40.c"	/* 4.99 restoration: 4.0 intonation */
+#elif defined(NEW_INTONATION)
 #include "ph_inton2.c"
+#else
+#include "ph_inton1.c"
 #endif
+
 
 

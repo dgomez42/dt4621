@@ -1,7 +1,6 @@
 /************************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -28,15 +27,12 @@
  *
  *  Rev Name    Date        Description
  *  --- -----   ----------- --------------------------------------------
- *  001	GL		04/21/1997	BATS#357  Add the code for __osf__ build 
- *  002 MGS		09/08/1997	Made change for osf build
- *				11/13/1997	bats423: correct LP_AUDIO_HANDLE_T (aug97)
- *  003 GL 		05/04/1998	Add dectalkf.h here to make sure every file catch
+ *  00?	GL		04/21/1997	BATS#357  Add the code for __osf__ build 
+ *  00?+1 MGS	09/08/1997	Made change for osf build
+ *				13nov97		bats423: correct LP_AUDIO_HANDLE_T (aug97)
+ *  00?+2 GL 	05/04/1998	Add dectalkf.h here to make sure every file catch
  *                          the setup.
- *  004 ETT		10/05/1998  Added Linux code.
- *  005	MGS		07/14/2000	Sapi 5 additions
- *  006	CAB		01/19/2001	Fixed copyright
- *  007	MGS		02/28/2001	Merged in base changes needed for ACCESS32 merge
+ *  004  ETT    10/05/1998      Added Linux code.
  *************************************************************************/
 
 #ifndef _PORT_H
@@ -129,13 +125,6 @@ typedef unsigned short U16;
 typedef signed char S8;
 typedef unsigned char U8;
 
-#ifdef __osf__
-typedef unsigned long QWORD;
-#endif
-#ifdef __linux__
-typedef unsigned long long QWORD;
-#endif
-
 /* GL 04/21/1997  add this for OSF build */
 #ifndef _DWORD
 #define _DWORD
@@ -211,7 +200,7 @@ typedef signed char S8;
 typedef unsigned char U8;
 typedef unsigned _int64 QWORD, * PQWORD; //tek 04aug97 sapi fixes
 
-#if !(defined OLEDECTALK) && !(defined SAPI5DECTALK)
+#ifndef OLEDECTALK
 #include "playaudd.h"
 typedef PLAY_AUDIO_T * 	LPAUDIO_HANDLE_T;
 #endif //OLEDECTALK

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -30,8 +29,6 @@
  *	Rev	Who		Date			Description                    
  *	---	-----	-----------		---------------------------------------
  *  001	DR		07/21/1997		Copied from usa_def.h and added PUK definition 
- *  002	MGS		04/13/2000		Changes for integrated phoneme set 
- *	003	CAB		01/19/2001		Fixed copyright info
  *
  *
  */
@@ -42,7 +39,7 @@
 #include	"defs.h"
 #include	"kernel.h"
 #include	"iso_char.h"
-#include    "l_all_ph.h"
+#include    "l_uk_ph.h"
 #include	"cmd.h"
 
 //#define NULL    0

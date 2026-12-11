@@ -1,19 +1,18 @@
 /* 
  ***********************************************************************
  *                                                                      
- *                           Copyright (c)                              
- *    Copyright © 2000 Force Computers, Inc., a Solectron company. All rights reserved.                                                                 
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
- *
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
  *    This software is proprietary to and embodies the confidential     
- *    technology of Force Computers Incorporated and other parties.    
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an        
+ *    only pursuant to a valid written license from Digital or an        
  *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
@@ -30,9 +29,8 @@
  *	---	-----	-----------		---------------------------------------
  *  001	MGS		02/08/1996		Moved eng_phon.h to l_us_ph.h    
  *  002 EAB		03/24/1997		Unify phonemic codes dx fx d_dentalized
- *								BATS# 302
- *  003	MGS		06/17/1998		Added code for PHEDIT2
- *  004	CAB		10/16/2000		Changed copyright info
+ *										BATS# 302
+ *  001	MGS		06/17/1998		Added code for PHEDIT2
  * 
  */
 
@@ -113,7 +111,7 @@
 
 #ifndef PHEDIT2
 #ifndef TOT_ALLOPHONES
-#define US_TOT_ALLOPHONES	57
+#define TOT_ALLOPHONES	57
 #endif
 #else
 extern short TOT_ALLOPHONES;

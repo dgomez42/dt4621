@@ -1,20 +1,19 @@
 /*
  ***********************************************************************
  *                                                                       
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.                                                                
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.    
- *
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:        l_gr_pr1.c
@@ -48,10 +47,6 @@
  *                              use ptsexr[] to replace ptsexr[]
  * 012	GL		06/10/1998		BATS#693  support 1. to 99. ordinal number only
  * 013	GL		08/04/1998		BATS#735  add Q between day and month for 1/1/1998 date format
- * 014	MGS		04/13/2000		Changes for integrated phoneme set 
- * 015	NAL		05/23/2000		Changed return type of ls_proc_do_4_digits to void
- *						    	(warning removal)
- * 016 	CAB		10/18/00		Changed copyright info
  *
  */
 
@@ -95,9 +90,9 @@ void ls_proc_do_sign(LPTTS_HANDLE_T phTTS,int sign)
 	 		if (sign != 0)
 			{		/* Dictionary case.	*/
 				lbuf[0].l_ch = ' ';
-//				lbuf[0].l_ip = NULL;
+				lbuf[0].l_ip = NULL;
 				lbuf[1].l_ch = sign;
-//				lbuf[1].l_ip = NULL;
+				lbuf[1].l_ip = NULL;
 				ls_util_send_phone(phTTS,WBOUND);
 			}
 		}
@@ -338,12 +333,12 @@ printf("pflag is %d\n",pLts_t->pflag);
  *
  *      Arguments: LPTTS_HANDLE_T phTTS,LETTER *lp
  *
- *      Return Value: void
+ *      Return Value: int
  *
  *      Comments:
  *
  */                   
-void ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS,LETTER *lp) // NAL warning removal
+int ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS,LETTER *lp)
 {
     PLTS_T pLts_t = phTTS->pLTSThreadData;
 /*
@@ -373,7 +368,7 @@ printf("pflag is %d\n",pLts_t->pflag);
 
 		/* GL 04/10/1998  BATS#651 if number is xy00  then  no more work needed */
 		if ((lp+2)->l_ch == '0' && (lp+3)->l_ch == '0')
-			return; // 0; NAL warning removal
+			return 0;
 
 		if ((lp+2)->l_ch == '0') 
 		{
@@ -409,7 +404,8 @@ printf("pflag is %d\n",pLts_t->pflag);
 	if (ls_util_is_dot(pLts_t))
 	   ls_util_send_phone(phTTS,PERIOD);
 
-	return;
+	return 0; /* return value never used, BUT left in to keep 
+	             consistent prototype with Spanish! */
 }
 
 
@@ -1001,7 +997,7 @@ void ls_proc_do_date(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp)
 	else
 		ls_proc_do_number(phTTS,llp, lp1, TRUE);
 	/* GL 8/04/1998, BATS#735 add Q after days */
-	ls_util_send_phone(phTTS,GR_Q);
+	ls_util_send_phone(phTTS,Q);
 	ls_util_send_phone(phTTS,WBOUND);
 
 
@@ -1130,7 +1126,7 @@ void ls_proc_do_frac(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp)
 			ud = (tlp2-1)->l_ch;
 			if (tlp2>tlp1+1 && (tlp2-2)->l_ch=='1')
 				ud = '0';
-			ls_util_send_phone(phTTS,ud=='2'||ud=='3' ? GR_Z : GR_S);
+			ls_util_send_phone(phTTS,ud=='2'||ud=='3' ? Z : S);
 		}
 	}
 	if (tlp2 != rlp) 

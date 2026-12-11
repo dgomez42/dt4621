@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, a Solectron Company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.  
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,11 +9,11 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:	ls_homo.c
@@ -26,30 +25,24 @@
  *                                                                             
  ***********************************************************************       
  *                                                                             
- * Rev	Who      Date            Description                    
+ * Rev	Who		Date		Description                    
  * ---	-----	-----------	---------------------------------------
- * 001	MGS     03/18/1996      Finished WIN32 code merge, function headers need updating
- * 002  GL      05/12/1996      move the pronunce (primary and secondary)
- *                              flag checking before formclass checking.
- *                              also fix the bug of "to lead"
- * 003	GL      10/01/1996      fix the bug while hitting the DEP.fc with HTAB.h_select.
- * 004	GL      11/04/1996      force to use the primary for first word.
- * 005  GL      01/31/1997      force 004 apply to "wind" only
- * 006  GL      03/03/1997      fix BATS#276 problem "have alread read"
- *                              check the word before "adv" to apply the rule.
- * 007  GL      10/22/1997      disable the "first word, verb" rule for NWS.
- * 008	MFG     04/28/1998      added dbglog.txt logging for [:debug 4020]
- * 009  MFG     05/19/1998      excluded dbglog logging when build 16-bit code (MSDOS)	 
- * 010  GL      07/08/1998      For BATS#705 don't set formclass to noun for words with unknown
- *                              formclass for PH, but use "noun" here for homograph processing
- * 011  GL      09/29/1998      remove FC_CHARACTER from primary entry form class data
- * 012  EAB     02/02/1999      Made NWSNOAA->NWS_US change to support more than nwsnooa for english only
- * 013  EAB     03/21/2000      Homographs broken since 1996 ginger didn't 
- *                              undersand how they were suppose to work.
- * 014	NAL     06/12/2000      Warning removal
- * 015	NAL		07/25/2000		Added ls_homo_sapi_homo for homophone resolution in SAPI5 lexicons
- * 016	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 017 	CAB		10/16/2000		Added copyright info
+ * 001	MGS		3/18/96		Finished WIN32 code merge, function headers need updating
+ * 002  GL      5/12/96     move the pronunce (primary and secondary)
+ *                          flag checking before formclass checking.
+ *                          also fix the bug of "to lead"
+ * 003	GL		10/01/96	fix the bug while hitting the DEP.fc with HTAB.h_select.
+ * 004	GL		11/04/96	force to use the primary for first word.
+ * 005  GL		01/31/97    force 004 apply to "wind" only
+ * 006  GL		03/03/97    fix BATS#276 problem "have alread read"
+ *                          check the word before "adv" to apply the rule.
+ * 007  GL		10/22/97    disable the "first word, verb" rule for NWS.
+ * 008	MFG		04/28/98	added dbglog.txt logging for [:debug 4020]
+ * 009  MFG		05/19/98	excluded dbglog logging when build 16-bit code (MSDOS)	 
+ * 010  GL      07/08/1998  For BATS#705 don't set formclass to noun for words with unknown
+ *                          formclass for PH, but use "noun" here for homograph processing
+ * 011  GL      09/29/1998  remove FC_CHARACTER from primary entry form class data
+ * 012  EAB    2/2/99 Made NWSNOAA->NWS_US change to support more than nwsnooa for english only
  */
 
 #include "ls_def.h"
@@ -61,7 +54,7 @@
 #define	HTAB	homo_table[i]
 
 
-/*
+/*
  *	Function Name:
  *		ls_homo_homo	
  *
@@ -88,16 +81,16 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 	PLTS_T	pLts_t;
 	PKSD_T	pKsd_t;
 
-
 	pLts_t = phTTS->pLTSThreadData;
 	pKsd_t = phTTS->pKernelShareData;   
+
 
 	/*
 	 *  homograph is either right before this or right after ...
 	 */
 
-	entry_primary = DICT_ACCESS(index-1);
-	entry_secondary = DICT_ACCESS(index);
+	entry_primary = DICT_HEAD[index-1];
+	entry_secondary = DICT_HEAD[index];
 	try_other = true;
 
 	if(DES.fc & FC_HOMOGRAPH)
@@ -125,8 +118,8 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 	if(try_other)
 	{
 		index++;
-		entry_primary = DICT_ACCESS(index-1);
-		entry_secondary = DICT_ACCESS(index);
+		entry_primary = DICT_HEAD[index-1];
+		entry_secondary = DICT_HEAD[index];
 		if(DES.fc & FC_HOMOGRAPH)
 		{
 
@@ -151,7 +144,7 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 				{
 
 					entry_primary = entry_secondary;
-					entry_secondary = DICT_ACCESS(index);
+					entry_secondary = DICT_HEAD[index];
 #ifdef HDEBUG
 
 		printf("rever again");
@@ -164,13 +157,11 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 	}
 
 	/* GL 09/29/98, remove the FC_CHARACTER which is used as primary homo indicator */
-#if 0 //This code is dumb. MGS 07/14/00
 	if(DEP.fc & FC_CHARACTER)
 	{
 
 	    DEP.fc = DEP.fc & ~FC_CHARACTER;
 	}
-#endif
 	
 	if(try_other)
 	{
@@ -195,53 +186,6 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
         {
                 pKsd_t->pronflag &= (~PRON_DIC_ALTERNATE);
                 return(entry_secondary);
-		}
-
-
-		if(pKsd_t->pronflag & PRON_DIC_NOUN)
-        {
-			pKsd_t->pronflag &= (~PRON_DIC_NOUN);
-			if(DEP.fc & FC_NOUN)
-				return(entry_primary);
-			if(DES.fc & FC_NOUN)
-				return(entry_secondary);
-			return(entry_primary);
-        }
-		if(pKsd_t->pronflag & PRON_DIC_VERB)
-        {
-			pKsd_t->pronflag &= (~PRON_DIC_VERB);
-			if(DEP.fc & FC_VERB)
-				return(entry_primary);
-			if(DES.fc & FC_VERB)
-				return(entry_secondary);
-			return(entry_primary);
-        }
-		if(pKsd_t->pronflag & PRON_DIC_ADJECTIVE)
-        {
-			pKsd_t->pronflag &= (~PRON_DIC_ADJECTIVE);
-			if(DEP.fc & FC_ADJ)
-				return(entry_primary);
-			if(DES.fc & FC_ADJ)
-				return(entry_secondary);
-			return(entry_primary);
-        }
-		if(pKsd_t->pronflag & PRON_DIC_FUNCTION)
-        {
-			pKsd_t->pronflag &= (~PRON_DIC_FUNCTION);
-			if(DEP.fc & FC_FUNC)			/*?? NAL I don't think FUNC (for functor?) is the same as SAPI's "function" */
-				return(entry_primary);
-			if(DES.fc & FC_FUNC)
-				return(entry_secondary);
-			return(entry_primary);
-        }
-		if(pKsd_t->pronflag & PRON_DIC_INTERJECTION)
-        {
-			pKsd_t->pronflag &= (~PRON_DIC_INTERJECTION);
-			if(DEP.fc & FC_INTER)
-				return(entry_primary);
-			if(DES.fc & FC_INTER)
-				return(entry_secondary);
-			return(entry_primary);
         }
 
         /*
@@ -255,14 +199,15 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 		   can't use strnicmp() in DECtalk kernel
            GL 10/22/1997, wind is set to primary in dictionary, so first word always
 		   is primary as the way V42C work(for NWS only)
-		   EAB 3/21/0000 This is an incorrect assumption in fact tony tried to code it so that the primary
-		   entry was the best default.
 		*/
         if(pLts_t->fc_index == 1)
         {
-
+#ifdef NWS_US
            		return(entry_primary);
-
+#else
+				if (DEP.fc & FC_VERB) return(entry_primary);
+           		if (DES.fc & FC_VERB) return(entry_secondary);
+#endif
 
 
         }
@@ -290,7 +235,7 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 		 *  First, if there is no suffix for this rule or the suffix matches a
 		 *  stripped suffix ...
 		 */
-		if(HTAB.h_suffix == 0 || ((HTAB.h_suffix & pLts_t->fc_struct[pLts_t->fc_index]) == (unsigned int)HTAB.h_suffix)) // NAL warning removal
+		if(HTAB.h_suffix == 0 || ((HTAB.h_suffix & pLts_t->fc_struct[pLts_t->fc_index]) == HTAB.h_suffix))
 		{
 		    /* GL 3/3/1997 check the word before previous word if
 		       previous word is a Adv. */
@@ -305,14 +250,13 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 				{
 #ifndef MSDOS
 					if (pKsd_t->dbglog)			/*mfg 04/28/98 added debug support*/
-					fprintf((FILE *)pKsd_t->dbglog,"\nHOMO:(%d)",i);
+					fprintf(pKsd_t->dbglog,"\nHOMO:(%d)",i);
 #endif    
 			   		printf("\nHOMO:(%d)",i);
 				}
 #ifdef HDEBUG
 				printf(" got context at %d \n",i);
 #endif
-
 				if(HTAB.h_select)
 				{
 /*					if( (HTAB.h_select & DEP.fc) == 0)
@@ -367,94 +311,5 @@ struct dic_entry far *ls_homo_homo(LPTTS_HANDLE_T phTTS,long index)
 	return(entry_primary);
 
 }
-
-
-#ifdef __osf__
-int ls_homo_sapi_homo(LPTTS_HANDLE_T phTTS, unsigned  int fc1, unsigned  int fc2)
-{
-	unsigned  int TEMPfc;
-#else
-int ls_homo_sapi_homo(LPTTS_HANDLE_T phTTS, unsigned long fc1, unsigned long fc2)
-{
-	unsigned long TEMPfc;
-#endif
-	int i=0;
-
-	PLTS_T	pLts_t;
-	PKSD_T	pKsd_t;
-
-	pLts_t = phTTS->pLTSThreadData;
-	pKsd_t = phTTS->pKernelShareData;   
-
-	for(i=0;i<MAX_HOMO_RULE;i++)
-	{
-		/*
-		 *  First, if there is no suffix for this rule or the suffix matches a
-		 *  stripped suffix ...
-		 */
-		if(HTAB.h_suffix == 0 || ((HTAB.h_suffix & pLts_t->fc_struct[pLts_t->fc_index]) == (unsigned int)HTAB.h_suffix)) // NAL warning removal
-		{
-		    /* GL 3/3/1997 check the word before previous word if
-		       previous word is a Adv. */
-			if(HTAB.h_context == 0 ||
-			  (HTAB.h_context & pLts_t->fc_struct[pLts_t->fc_index-1]) ||
-			  ((pLts_t->fc_index >= 3) &&
-			   (FC_ADV & pLts_t->fc_struct[pLts_t->fc_index-1]) &&
-			   (HTAB.h_context & pLts_t->fc_struct[pLts_t->fc_index-2])))
-			{
-				/* debug switch */
-				if (DT_DBG(LTS_DBG,0x020))
-				{
-#ifndef MSDOS
-					if (pKsd_t->dbglog)			/*mfg 04/28/98 added debug support*/
-					fprintf((FILE *)pKsd_t->dbglog,"\nHOMO:(%d)",i);
-#endif    
-			   		printf("\nHOMO:(%d)",i);
-				}
-#ifdef HDEBUG
-				printf(" got context at %d \n",i);
-#endif
-
-				if(HTAB.h_select)
-				{
-					if (HTAB.h_select & fc1)
-					{
-						break;
-					}						
-					if(HTAB.h_select & fc2)
-					{
-						TEMPfc = fc1;
-						fc1 = fc2;
-						fc2 = TEMPfc;
-						break;
-					}
-				}
-				if(HTAB.h_elim)
-				{
-					if(HTAB.h_elim & fc2)
-						break;
-					if(HTAB.h_elim & fc1)
-					{
-						TEMPfc = fc1;
-						fc1 = fc2;
-						fc2 = fc1;
-						break;
-					}
-				}
-			}
-		}
-	}
-
-	if((i < MAX_HOMO_RULE) && HTAB.h_suffix)
-	{
-		pLts_t->fc_struct[pLts_t->fc_index] = fc1;
-	}
-
-	return(fc1);
-
-}
-
-
-
 
 

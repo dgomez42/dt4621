@@ -1,20 +1,19 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.   
- *                                                                     
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                  
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:    ls_def.h
@@ -43,9 +42,6 @@
  *  011 DR		07/21/1997	 UK BUILD: Changed ENGLISH_US to ENGLISH or added ENGLISH_UK
  *  012	MFG		06/18/1998	 SPANISH_SP & SPANISH_LA support added
  *  013 ETT		10/05/1998   Added Linux code.
- *  014 MGS		04/13/2000 	 Changes for integrated phoneme set
- *  014 CHJ		07/20/2000	 FRENCH support added
- *  015 CAB		10/18/2000	 Changed copyright info
  */
 
 #ifndef LS_DEFH
@@ -74,10 +70,6 @@
 #include "ls_defs.h"
 #include "ls_data.h"
 
-
-#include "l_all_ph.h"
-
-#if 0
 #ifdef ENGLISH_US                 
 #include "l_us_ph.h"   /* english language phonemes */
 #endif
@@ -97,11 +89,6 @@
 #ifdef GERMAN
 #include "l_gr_ph.h"
 #endif
-
-#ifdef FRENCH
-#include "l_fr_ph.h"	/* french language phonemes */
-#endif
-#endif // 0
 
 #include "ls_prot.h"
 

@@ -1,8 +1,7 @@
 #ifndef VOCAL
 /************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -102,23 +101,12 @@
  * 053  MFG		05/19/1998	excluded dbglog logging when build 16-bit code (MSDOS)	 
  * 054	GL		06/16/1998	BATS #697 fix "Chrysler" spelling problem.  It is a logical error
  *                          in #676 fix
- * 055  ETT     10/05/1998  added linux code
- * 056	GL		11/20/1998	BATS#828 use CMD_DEBUG to replace _DEBUG
- * 057  MFG		01/08/1998	WINprintf not supported under Windows CE
- * 058  GL		03/03/1999	BATS#676,697 and 744 fix the coding error
+ * 055  ETT     05oct98     added linux code
+ * 056	GL		20nov98		BATS#828 use CMD_DEBUG to replace _DEBUG
+ * 057  MFG		08jan98		WINprintf not supported under Windows CE
+ * 058  GL		03Mar1999	BATS#676,697 and 744 fix the coding error
  * 059	MGS		10/14/1999	BATS#900 Fixed indexing in spanish phone numbers
  * 060	MGS		10/14/1999	BATS#876 fix for UK phone numbers (part of it) 
- * 061  NAL		05/23/2000	Fixed a bunch of warnings
- * 062  CAB		05/23/2000	Added comment for sh4 debug fix
- * 063	MGS		07/14/2000	indexing fix found by sapi 5 work
- * 064	MGS		10/05/2000	Redhat 6.2 and linux warning removal
- * 065	MGS		11/10/2000	fix for another lucent/octel/avaya crash
- * 066	MGS		12/13/2000	added protection code to the parser buffers so they are null terminated.
- * 067	MGS		12/13/2000	Added code to change ae oe ue to umlated in german
- * 068	MGS		12/18/2000	add for german ae oe ue processing to umlated vowels after dic search
- * 069	MGS		01/04/2000	Made the german vowels thing recogmize case of the first letter
- * 070	CAB		01/19/2001	Fixed copyright info
-	EAB		3/8/2001 	Added fix for german neue problem
  */
 
 /* #define DEBUG_PARSER  */ 
@@ -133,43 +121,12 @@
 
 extern unsigned short parser_char_types[];
 extern unsigned char *par_illegal_cluster[];
-extern unsigned char par_lower[];
 
 #ifdef __linux__
 // MGS		10/14/1999		BATS#876 fix for UK phone numbers (part of it) 
 extern int _far par_dict_lookup(PKSD_T, char *, int);
 #endif
 
-#ifdef WIN32
-#ifdef NEW_BINARY_PARSER
-#ifndef DEBUG
-__inline void par_copy_index_list(pindex_data_t dest_index,
-								  int		    dest_pos,
-								  pindex_data_t src_index,
-								  int		    src_pos,
-								  int		    length)
-{
-	memcpy(dest_index[dest_pos].index,src_index[src_pos].index,length*sizeof(index_data_t));
-}
-__inline void par_copy_index(pindex_data_t dest_index,
-							 int		   dest_pos,
-							 pindex_data_t src_index,
-							 int		   src_pos)
-{
-	memcpy(dest_index[dest_pos].index,src_index[src_pos].index,sizeof(index_data_t));
-}
-__inline int par_is_index_set(pindex_data_t indexes,
-								int pos)
-{
-	if (indexes[pos].index[0]!=0 || indexes[pos].index[1]!=0 || indexes[pos].index[2]!=0)
-	{
-		return(1);
-	}
-	return(0);
-}
-#endif
-#endif
-#endif
 
 /*
  *  Function Name: cm_text_get_word()  
@@ -234,7 +191,7 @@ unsigned char *cm_text_get_word(unsigned char *clausebuf,unsigned char *buf,int 
 	return(buf);
 }
 
-/*
+/*
  *  Function Name: cm_text_getclause()  
  *
  *  Description:
@@ -263,14 +220,11 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 	short int pipe_value;
 	PCMD_T pCmd_t;
 	PKSD_T  pKsd_t; 
-	int i,j, mode,didit,relook;
-	unsigned int k;	// NAL warning removal
+	int i,j,k, mode;
 	U32 temp_mode=0;
 	U16 parser_flag;
 
-#ifdef CMD_DEBUG // NAL warning removal
         U32 ulStartTime,ulEndTime;
-#endif
 
 	pCmd_t=phTTS->pCMDThreadData;
 	pKsd_t=phTTS->pKernelShareData;
@@ -356,14 +310,6 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 		cm_util_write_pipe(pKsd_t,pKsd_t->lts_pipe,&pipe_value,1);
 		return;
 	}	
-	// add for double line breaking MGS
-	if(	(pCmd_t->last_char == 0x0a && pCmd_t->ParseChar == 0x0a )|| 
-		(pCmd_t->last_char == 0x0d && pCmd_t->ParseChar == 0x0d )|| 
-		(pCmd_t->last_char == 0x0a && pCmd_t->ParseChar == 0x0d ))
-	{
-		pCmd_t->done=1;
-		pCmd_t->ParseChar= 0xb;
-	}
     /* GL 9/30/96  remove all TYPE_quot character for PUNCT_some mode */
 	/* GL 11/22/96 can not check 0x0fff */
 	if (pCmd_t->ParseChar <= 0xff && (parser_char_types[pCmd_t->ParseChar] & TYPE_quot) && (pCmd_t->punct_mode == PUNCT_some))
@@ -431,7 +377,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 			pCmd_t->clausebuf[pCmd_t->input_counter++] = ' ';
 		}
 	}
-	pCmd_t->clausebuf[pCmd_t->input_counter++] = (unsigned char)pCmd_t->ParseChar; // NAL warning removal
+	pCmd_t->clausebuf[pCmd_t->input_counter++] = pCmd_t->ParseChar;		
 #ifdef DEBUG_PARSER2
     	printf("at getc ,%c,%d\n",pCmd_t->ParseChar,pCmd_t->ParseChar);
 #endif
@@ -457,9 +403,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 		{
 //printf("*C %x\n",pCmd_t->ParseChar);
 			pCmd_t->done=1;
-			// fix for another lucent/octel/avaya crash
-			pCmd_t->clausebuf[pCmd_t->input_counter]='\0';
-			/* GL 02/01/1997, check for space instead of 0x0fff */
+		/* GL 02/01/1997, check for space instead of 0x0fff */
 		// MGS		10/14/1999		BATS#876 fix for UK phone numbers (part of it) 
 
 //			if ((pCmd_t->clausebuf[pCmd_t->input_counter-2] == '.') && (pCmd_t->ParseChar== 0x0fff) &&
@@ -491,7 +435,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 				pCmd_t->clausebuf[i] != 0x82)
 				header_buff[j++] = pCmd_t->clausebuf[i];
 		}
-		header_buff[j] = '\0'; // NAL warning removal
+		header_buff[j] == '\0';
 
 		/* catch the empty line as 0xd 0xa or 0xa for OSF */
 		/* this empty line will mark the end of header section */
@@ -614,7 +558,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 			  printf("\nInput to Email:(%d)(%x)",pCmd_t->input_counter,temp_mode);
 #ifndef MSDOS
 			  if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-			    fprintf((FILE *)pKsd_t->dbglog,"\nInput to Email:(%d)(%x)",pCmd_t->input_counter,temp_mode);
+			    fprintf(pKsd_t->dbglog,"\nInput to Email:(%d)(%x)",pCmd_t->input_counter,temp_mode);
 #endif
 			  
 			  printf("\nInput to Email:(%d)(%x)",pCmd_t->input_counter,temp_mode);
@@ -622,7 +566,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 			    {
 #ifndef MSDOS
 					if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-						fprintf((FILE *)pKsd_t->dbglog,"\n%c(%x)",pCmd_t->clausebuf[k],pCmd_t->clausebuf[k]);
+						fprintf(pKsd_t->dbglog,"\n%c(%x)",pCmd_t->clausebuf[k],pCmd_t->clausebuf[k]);
 #endif
 					printf("\n%c(%x)",pCmd_t->clausebuf[k],pCmd_t->clausebuf[k]);
 					}
@@ -653,7 +597,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 				{   
 #ifndef MSDOS
 				if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-					fprintf((FILE *)pKsd_t->dbglog,"\nEmail output:");
+					fprintf(pKsd_t->dbglog,"\nEmail output:");
 #endif
 
 				printf("\nEmail output:");
@@ -662,7 +606,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					{
 #ifndef MSDOS
 					if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-						fprintf((FILE *)pKsd_t->dbglog,"\n%c(%x)",pCmd_t->output_buf[k],pCmd_t->output_buf[k]);
+						fprintf(pKsd_t->dbglog,"\n%c(%x)",pCmd_t->output_buf[k],pCmd_t->output_buf[k]);
 #endif
 					printf("\n%c(%x)",pCmd_t->output_buf[k],pCmd_t->output_buf[k]);
 					}				
@@ -694,12 +638,10 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 #ifdef DEBUG_PARSER
 				printf("the input to punct.%s.\n",pCmd_t->clausebuf);		
 #endif
-				// add protection code for buffer overflows MGS
-				pCmd_t->clausebuf[PAR_MAX_INPUT_ARRAY-1]='\0';
+
 				/* GL 03/20/1998 BATS#631  add hit/miss setting before puncturation processing */
 				/* do the dictionary search here for the entire input */
 	        	pCmd_t->input_counter=strlen(pCmd_t->clausebuf);
-				didit=0;
 				for (i=0;i<pCmd_t->input_counter;i++)
 				{
 					/* GL 04/03/1997 for BATS#334 fix the DM mode problem in high light mode */
@@ -709,71 +651,6 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					{
 						// MGS		10/14/1999		BATS#876 fix for UK phone numbers (part of it) 
 						pCmd_t->dict_hit_buf[i]=par_dict_lookup(pKsd_t,cm_text_get_word(&(pCmd_t->clausebuf[i]),pCmd_t->wordbuf,0),1);
-						// MGS add this for german ae oe ue processing to umlated vowels
-						// MGS added code for qu exception to ue rulw and eab added neue 
-						if (pCmd_t->dict_hit_buf[i]==0)
-						{
-							if (pKsd_t->lang_curr==LANG_german)
-							{
-								relook=0;
-								for (j=i;!(char_types[pCmd_t->clausebuf[j]] & MARK_space);j++)
-								{
-									if (par_lower[pCmd_t->clausebuf[j]] == 'q' && par_lower[pCmd_t->clausebuf[j+1]]=='u')
-									{
-										j++;
-										continue;
-									}
-									if (par_lower[pCmd_t->clausebuf[j]] == 'e' && par_lower[pCmd_t->clausebuf[j+1]]=='u')
-									{
-										j++;
-										continue;
-									}
-									if (par_lower[pCmd_t->clausebuf[j+1]]=='e')
-									{
-										switch(pCmd_t->clausebuf[j])
-										{
-										case 'a':
-											pCmd_t->clausebuf[j]=(unsigned char)'ä';
-											didit=1;
-											break;
-										case 'A':
-											pCmd_t->clausebuf[j]=(unsigned char)'Ä';
-											didit=1;
-											break;
-										case 'o':
-											pCmd_t->clausebuf[j]=(unsigned char)'ö';
-											didit=1;
-											break;
-										case 'O':
-											pCmd_t->clausebuf[j]=(unsigned char)'Ö';
-											didit=1;
-											break;
-										case 'u':
-											pCmd_t->clausebuf[j]=(unsigned char)'ü';
-											didit=1;
-											break;
-										case 'U':
-											pCmd_t->clausebuf[j]=(unsigned char)'Ü';
-											didit=1;
-											break;
-										}
-										if (didit)
-										{
-											for (k=j+1;!(char_types[pCmd_t->clausebuf[k]] & MARK_space);k++)
-											{
-												pCmd_t->clausebuf[k]=pCmd_t->clausebuf[k+1];
-											}
-											didit=0;
-											relook=1;
-										}
-									}
-								}
-								if (relook)
-								{
-									pCmd_t->dict_hit_buf[i]=par_dict_lookup(pKsd_t,cm_text_get_word(&(pCmd_t->clausebuf[i]),pCmd_t->wordbuf,0),1);
-								}
-							}
-						}
 						i+=strlen(pCmd_t->wordbuf);
 					}
 				}
@@ -794,7 +671,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 				{
 #ifndef MSDOS
 					if (pKsd_t->dbglog)		/* mfg added for debuglog.txt suport*/
-						fprintf((FILE *)pKsd_t->dbglog,"\nInput to Punct:(%d)(%x)",pCmd_t->input_counter,temp_mode);
+						fprintf(pKsd_t->dbglog,"\nInput to Punct:(%d)(%x)",pCmd_t->input_counter,temp_mode);
 #endif					
 					printf("\nInput to Punct:(%d)(%x)",pCmd_t->input_counter,temp_mode);
 					for (k=0; k < strlen(pCmd_t->clausebuf); k++)
@@ -802,7 +679,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					{
 #ifndef MSDOS
 						if (pKsd_t->dbglog)		/* mfg added for debuglog.txt suport*/
-							fprintf((FILE *)pKsd_t->dbglog,"\n%c(%x)",pCmd_t->clausebuf[k],pCmd_t->clausebuf[k]);
+							fprintf(pKsd_t->dbglog,"\n%c(%x)",pCmd_t->clausebuf[k],pCmd_t->clausebuf[k]);
 #endif
 						printf("\n%c(%x)",pCmd_t->clausebuf[k],pCmd_t->clausebuf[k]);
 					}
@@ -833,7 +710,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 				{   
 #ifndef MSDOS
 					if (pKsd_t->dbglog)		/* mfg added for debuglog.txt suport*/
-						fprintf((FILE *)pKsd_t->dbglog,"\nPunct output:");
+						fprintf(pKsd_t->dbglog,"\nPunct output:");
 #endif
 					printf("\nPunct output:");
 					for (k=0; k < strlen(pCmd_t->output_buf); k++)
@@ -873,8 +750,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					cm_util_flush_init(phTTS);
 					return;
 				}
-				// add protection code for buffer overflows MGS
-				pCmd_t->clausebuf[PAR_MAX_INPUT_ARRAY-1]='\0';			              
+			              
 				/* GL 03/20/1998 BATS#631  initialize hit/miss arrary */
 				/* do the dictionary search here for the entire input */
 				memset(pCmd_t->dict_hit_buf,0,PAR_MAX_INPUT_ARRAY);
@@ -961,7 +837,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 
 #ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-				fprintf((FILE *)pKsd_t->dbglog,"\nget_clause_parse at %ld. ms %s\n", ulEndTime-ulStartTime,pCmd_t->output_buf);
+				fprintf(pKsd_t->dbglog,"\nget_clause_parse at %ld. ms %s\n", ulEndTime-ulStartTime,pCmd_t->output_buf);
 #endif
 		}
 #endif //CMD_DEBUG
@@ -1015,7 +891,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					{
 #ifndef MSDOS
 						if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-							fprintf((FILE *)pKsd_t->dbglog,"\n%c(%x)",pCmd_t->output_buf[i],pCmd_t->output_buf[i]);
+							fprintf(pKsd_t->dbglog,"\n%c(%x)",pCmd_t->output_buf[i],pCmd_t->output_buf[i]);
 #endif						
 						printf("\n%c(%x)",pCmd_t->output_buf[i],pCmd_t->output_buf[i]);
 					}
@@ -1024,6 +900,30 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 #endif
 					pipe_value = (PFASCII<<PSFONT)+pCmd_t->output_buf[i];
 					cm_util_write_pipe(pKsd_t,pKsd_t->lts_pipe,&pipe_value,1);
+#if 0
+					/* GL add 10/10/1996, add code here before DTparser can handle from rule */
+					/* output a extra "-" for illegal cluster */
+					/* only do it for ENGLISH and dictionary miss words */
+					/* do linear search while the table is still small */
+					/* need to check throughtly all the possible words and ACNA related words */
+					if ((pKsd_t->lang_curr == LANG_english)  && (pCmd_t->dict_hit_buf[i] == 0))
+					{
+					   short index,hit=0;
+					   for (index=0;par_illegal_cluster[index][0] != '-';++index)
+					   {
+					       if ((pCmd_t->output_buf[i] == par_illegal_cluster[index][0]) &&
+					          (pCmd_t->output_buf[i+1] == par_illegal_cluster[index][1]))
+					       {
+					         hit = 1; break;
+					       }
+					   }
+					   if (hit == 1)
+					   {
+					      pipe_value = (PFASCII<<PSFONT) + '-';
+					      cm_util_write_pipe(pKsd_t,pKsd_t->lts_pipe,&pipe_value,1);					   
+					   }
+					}
+#endif
 				}
 				if (mode==PAR_OUTPUT_PHONES)
 				{
@@ -1037,7 +937,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					{
 #ifndef MSDOS
 						if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-							fprintf((FILE *)pKsd_t->dbglog,"\n%c[%x]",pCmd_t->output_buf[i],pCmd_t->output_buf[i]);
+							fprintf(pKsd_t->dbglog,"\n%c[%x]",pCmd_t->output_buf[i],pCmd_t->output_buf[i]);
 #endif
 						printf("\n%c[%x]",pCmd_t->output_buf[i],pCmd_t->output_buf[i]);
 					}
@@ -1058,7 +958,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 					{
 #ifndef MSDOS
 						if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-							fprintf((FILE *)pKsd_t->dbglog,"\n%c(%x)",' ',' ');
+							fprintf(pKsd_t->dbglog,"\n%c(%x)",' ',' ');
 #endif						
 						printf("\n%c(%x)",' ',' ');
 					}
@@ -1069,7 +969,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 				printf("\n*%c[%x]",pCmd_t->output_indexes[i].index[1],pCmd_t->output_indexes[i].index[1]);
 			      }
 				// MGS 10/14/1999 BATS#900 fixed indexing with spanish phone nubmer rules
-				if (i > 0 && pCmd_t->output_buf[i-1] !=' ' && !par_is_index_set(pCmd_t->output_indexes,i-1))
+				if (i > 0 && pCmd_t->output_buf[i-1] !=' ')
 				{
 					pipe_value = (PFASCII<<PSFONT)+' ';
 					cm_util_write_pipe(pKsd_t,pKsd_t->lts_pipe,&pipe_value,1);
@@ -1095,7 +995,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 			{
 #ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-					fprintf((FILE *)pKsd_t->dbglog,"\n%c(*%x)",pCmd_t->ParseChar,pCmd_t->ParseChar);
+					fprintf(pKsd_t->dbglog,"\n%c(*%x)",pCmd_t->ParseChar,pCmd_t->ParseChar);
 #endif
 				printf("\n%c(*%x)",pCmd_t->ParseChar,pCmd_t->ParseChar);
 			}
@@ -1107,7 +1007,7 @@ void cm_text_getclause(LPTTS_HANDLE_T phTTS)
 		{
 #ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt support*/
-					fprintf((FILE *)pKsd_t->dbglog,"\n");
+					fprintf(pKsd_t->dbglog,"\n");
 #endif
 			printf("\n");
 		}

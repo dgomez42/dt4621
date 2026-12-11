@@ -1,10 +1,14 @@
 /*
- * 							@DEC_COPYRIGHT@
- *    Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
- *    © SMART Modular Technologies 1999. All rights reserved.    
+ * @DEC_COPYRIGHT@
  */
 /*
  * HISTORY
+ * $Log: 
+	4	11/12/98	leeber	Build 109 V4.60.04 R003 04/22/99; Freeze Mark; No matching AD Mark. 04/27/99 cjl
+	3	11/12/98	leeber	Build 109 V4.60.03 R003 03/31/99 Freeze Mark 04/02/99 cjl
+	2	11/12/98	leeber	Build 108 V4.60.02 B002 01/29/99, Freeze Mark, 02/25/99 cjl
+	1	11/12/98	leeber	Initial Version
+$
  * Revision 1.1.2.7  1997/04/28  17:00:00  Ginger Lin
  *      change phinst.h to ph_def.h
  *      change WIN32_OR_OSF to (WIN32) || (__osf__)
@@ -32,15 +36,8 @@
  * 	Created from V4.3 NT code
  * 	[1996/09/26  11:13:41  Cathy_Page]
  * 
+ * $EndLog$
  */
- 
-/*    Revision History:
- *
- *	Rev  Who     Date           Description
-   	---  -----   -----------    --------------------------------------------  
- 	001  CAB	03/01/2001		Created new comment section
-*/
-	
 /**********************************************************************/
 /*                                                                    */
 /*  DECtalk Vocal Tract Model I/O for Windows/NT                      */
@@ -119,7 +116,7 @@ U32 uiNumberOfSamplesPerFrame  = 71;
 
 void SetSampleRate( LPTTS_HANDLE_T ,unsigned int );
 
-#else //ASM_FVM
+#else
 
 /**********************************************************************/
 /*  External variables declared by FVTM in C.                         */
@@ -401,6 +398,7 @@ OP_THREAD_ROUTINE(vtm_main, LPTTS_HANDLE_T phTTS)
 	/******************************************************************/
 
 	case SPC_type_speaker:
+
 	  read_pipe( pKsd_t->vtm_pipe, &(pVtm_t->parambuff[1]), SPDEF_PARS );
 
 #ifdef ASM_FVTM
@@ -458,6 +456,8 @@ OP_THREAD_ROUTINE(vtm_main, LPTTS_HANDLE_T phTTS)
 		  break;
 		}
 	  }
+
+
 	  break;
 
 	/******************************************************************/
@@ -490,6 +490,7 @@ OP_THREAD_ROUTINE(vtm_main, LPTTS_HANDLE_T phTTS)
 	  dwSyncParams[3] = dwSampleNumber;
 
 	  write_pipe( pKsd_t->sync_pipe, dwSyncParams, 4 );
+
 	  break;
 
 	/**************************************************************/
@@ -595,7 +596,7 @@ OP_THREAD_ROUTINE(vtm_main, LPTTS_HANDLE_T phTTS)
 /*                                                                    */
 /*  Output:                                                           */
 /*                                                                    */
-/*    This function does not return a value.                           */
+/*    This function does no return a value.                           */
 /*                                                                    */
 /**********************************************************************/
 /**********************************************************************/
@@ -610,10 +611,6 @@ void OutputData( LPTTS_HANDLE_T phTTS,
   MMRESULT mmStatus;
   /* MVP MI Added PKSD_T element */
   PKSD_T pKsd_t = phTTS->pKernelShareData;
-#ifdef __ipaq__
-  short *newbuffer;
-  int i;
-#endif
 
   /********************************************************************/
   /*  Output the audio samples to the appropriate place.              */
@@ -626,21 +623,6 @@ void OutputData( LPTTS_HANDLE_T phTTS,
       /********************************************************************/
       
     case STATE_OUTPUT_AUDIO:
-#ifdef __ipaq__
-       /* HACK ALERT */
-       /* this code is her to convert from 11025 Hz mono to
-          22050 Hz Stereo for the ipaq.  This code will probably
-          have to be removed when the ipaq linux kernel is fixed. */
-       newbuffer=malloc(sizeof(short)*(uiSamplesToOutput*4+1));
-       for (i=0;i<uiSamplesToOutput;i++)
-       {
-               newbuffer[i<<2]=pBuffer[i];
-               newbuffer[(i<<2)+1]=pBuffer[i];
-               newbuffer[(i<<2)+2]=pBuffer[i];
-               newbuffer[(i<<2)+3]=pBuffer[i];
-       }
-       uiSamplesToOutput<<=2;
-#endif
       
       // tek 13oct98 let the audio system know if we're done
       if (pipe_count( pKsd_t->vtm_pipe ) > 0)
@@ -652,23 +634,15 @@ void OutputData( LPTTS_HANDLE_T phTTS,
 	  phTTS->pAudioHandle->bPipesNotEmpty = FALSE;
 	}
       
-#ifdef __ipaq__
       PA_Queue( phTTS->pAudioHandle,
-               (LPAUDIO_T)newbuffer,
-               uiSamplesToOutput << 1 );
-#else
-     PA_Queue( phTTS->pAudioHandle,
-                (LPAUDIO_T)pBuffer,
-                uiSamplesToOutput << 1 );
-#endif
+		(LPAUDIO_T)pBuffer,
+		uiSamplesToOutput << 1 );
       
       OP_LockMutex( phTTS->pcsQueuedSampleCount );
       phTTS->dwQueuedSampleCount += (DWORD)uiSamplesToOutput << 1;
       OP_UnlockMutex( phTTS->pcsQueuedSampleCount );
-#ifdef __ipaq__
-     free(newbuffer);
-#endif
-       break;
+      
+      break;
       
       /********************************************************************/
       /*  Queue the audio samples to shared memory.                       */
@@ -698,7 +672,7 @@ void OutputData( LPTTS_HANDLE_T phTTS,
 		  pKsd_t->dwLastPhoneme = dwPhoneme;
 
 		  PutPhonemeInBuffer( phTTS,
-			  dwPhoneme & 0x00ff, // mask this for now
+				  dwPhoneme,
 				  dwDuration,
 				  dwSampleNumber );
 		}

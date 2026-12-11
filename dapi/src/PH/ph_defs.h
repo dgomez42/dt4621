@@ -1,21 +1,21 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
- *    U.S. Government Rights: Consistent with FAR 12.211 and 12.212, 
- *    Commercial Computer Software, Computer Software Documentation, 
- *    and Technical Data for Commercial Items are licensed to the U.S. 
- *    Government under vendor's standard commercial license.
- *
+ *    Restricted Rights: Use, duplication, or disclosure by the U.S.
+ *    Government is subject to restrictions as set forth in subparagraph
+ *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
+ *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.  
+ *
+ *
  *
  ***********************************************************************
  *    File Name:        ph_defs.h
@@ -50,7 +50,6 @@
  * 0008 MM		04/10/1986	    Removed English specific stuff -- error prone.
  * 0009 CJL		02/08/1995	    Add include excusion pre-processor code, FMEDIALSYL,
  *                              and FFINALSYL.
- * 0010 EAB		02/16/1999		Removed out_cb until and if we decide to model vocal chinks
 #endif                  
 #ifdef GERMAN
  * 0008 BK 		07/21/1986	   	Add tertiary and lowest stress flag and move
@@ -69,42 +68,29 @@
  * 0018 EAB		09/08/1997		Temporary hack fix NSAMP for now.
  * 0019 DR		09/30/1997		UK BUILD: added UK STUFF
  * 0020 EAB		10/22/1997		use sample rate 71 for 11 Khz build(win32 and osf).
- * 0021 EAB     03/20/1998		Added new definitons for new_vtm and expanded definitions
+ * 0021 EAB      3/20/1998		Added new definitons for new_vtm and expanded definitions
  *								for languages and removed ifdef'ed stuff for NWSNOAA that aren't
  *								needed any more and caused problems and added new include for dectalk.f
- * 0022 EAB		04/7/1998		Cleaned up phinton defines for languages
- * 0023 GL		04/15/1998		For BATS#492 convert get_phone() to macro
- * 0024 EAB     04/27/1998      Many tuning changes for German
- * 0025 EAB		07/13/1998		Changes for BATS 711 to allow for the use of form class and
+ * 0022 EAB		4/7/98			Cleaned up phinton defines for languages
+ * 0023 GL		4/15/1998		For BATS#492 convert get_phone() to macro
+ * 0024 EAB     4/27/98         Many tuning changes for German
+ * 0025 EAB		7/13/98			Changes for BATS 711 to allow for the use of form class and
  *								expanded feature bits size to allow for more features
  * 0026	MFG		06/18/1998		SPANISH_SP & SPANISH_LA support added
- * 0027 EAB		07/16/1998		Found Fmaximum redefinition warning- deleted old German entry
+ * 0027 EAB		7/16/98			Found Fmaximum redefinition warning- deleted old German entry
  *								a result of BATS 711 German enhancement
- * 0028 EAB		09/11/1998		Improved Spanish intonation
- * 0029 EAB		09/29/1998 		Tuned intonation values(shuld these be moved to ph_inton??? 
- * 0030 ETT		10/05/1998		added linux code.
- * 0031 EAB		10/15/1998 		More intonation gesture tuning
- * 0031 EAB		11/4/1998		Final glotalization gestures values needed tuning (F0_GLOTTALIZE)
-								BATS796 Also made other languages very small value but in the correct direction
- * 054  EAB		02/03/1999		Added change from NWSNOAA->NWS_US for multi language NOA plus new code for Evan Blalban
-								and tuning of some values for new intonation
- * 055  eab     04/17/2000 		New_vocal_tract_nasal changes for 4.6 relelase
- * 055  EAB		04/15/2000		SPD_CHIP change
- * 055  EAB 	02/23/1999 		Added new time define; updated copright and gov reg notice and  stop using asterixs on comments
- * 056  EAB 	03/26/1999 		Added masks to support BATS 878 in p_us_st1
- * 057  EAB 	05/26/2000		Added GEN_SIL for integrated phonemes
- * 058  CHJ 	07/20/2000		French added					
- * 059  EAB 	07/28/2000		Added ouput of phone+1 for SAPI
- * 060  CHJ 	07/28/2000		Major changes to the French feature bits
- * 061 	CAB		10/18/2000		Changed copyright info
- * 062	CAB		01/16/2001		Merged Michel Divay changes for French
- * 063  EAB 	02/28/01 		Reduce question gest for german
- * 064  EAB	03/02/01 		Add ifdef to force 8khz
- * 065	MGS	04/03/2001		Fixed ZAPF and ZAPB for french
+ * 0028 EAB		9/11/98			Improved Spanish intonation
+ * 0029 EAB		9/29/98 	Tuned intonation values(shuld these be moved to ph_inton??? 
+ * 0030 ETT		10/05/98		added linux code.
+ * 0031 EAB		10/15/98 	More intonation gesture tuning
+ * 0031 EAB		11/4/98		Final glotalization gestures values needed tuning (F0_GLOTTALIZE)
+							BATS796 Also made other languages very small value but in the correct direction
+							
  ***************************************************************************************************/
 
 #ifndef PHDEFSH
 #define PHDEFSH
+
 #include "dectalkf.h"
 #include "fc_def.tab"    //feature bit definitions  eab 7/15/98
 #define NEW_SPANISH
@@ -114,13 +100,6 @@
 #include "dectalk.h"
 #include "esc.h"
 #include "cmd.h"
-
-#define GEN_SIL 0x01E00
-
-
-#ifdef NEW_PHONES
-#include "p_all_ph.h"
-#else
 #ifdef ENGLISH_US
 #include "l_us_ph.h"
 #endif
@@ -136,49 +115,29 @@
 #ifdef GERMAN
 #include "l_gr_ph.h"
 #endif
-#ifdef FRENCH
-#include "l_fr_ph.h"
-#endif
-#endif
-//#define FASTTALK
-//#define PH_SWAPDATA //Special code for Evan Balaban
+
+
 
 #define QUESTION 3
 #define EXCLAIMCLAUSE 2
 #define COMMACLAUSE 1
 #define DECLARATIVE 0
-//#ifndef HLSYN
-#ifdef NEW_VOCAL_TRACT_NASAL
-#define NON_NASAL_ZERO 500
-#define NASAL_ZERO_BOUNDARY 550
-#define NASAL_ZERO_CONS   1800
-#else
-#define NON_NASAL_ZERO 290
-#define NASAL_ZERO_BOUNDARY 370
-#define NASAL_ZERO_CONS 400
-#endif //new_vocal_tract_nasal
-//#else//else hlsyn
-//#define NON_NASAL_ZERO  0
-//#define NASAL_ZERO_BOUNDARY 25
-//#define NASAL_ZERO_CONS 45
-//#define NASAL_ZERO_VOWEL 25
-//#endif //hlsyn
-//#define TUNE_8KHZ_VOICE
+
 /* eab added explicit command types rather than this odd even >2000 garbage*/
 
 #define  USER		0
 #define	 IMPULSE	1
 #define  STEP		2
 #define	 F0_RESET	3
-#define  GLOTTAL		4
+#define  GLOTAL		4
 #define	 GLIDE		5
 #define  SHORTIMPULSE   6
 
 
 /* The following stuff is all unique to modules named ph*.c */
  
-#ifdef  SPANISH
-#define NEVEREVER   1   /*...compile this code eab 3/23/95 eab*/ 
+#ifdef SPANISH
+#define NEVEREVER   1 /*...compile this code eab 3/23/95 eab*/ 
 #define PRBOUND         1024		   /* PRPARAM, but for one segment only    */
 /* 
  * These values must track the phoneme printout tables in phalloph.c
@@ -191,9 +150,30 @@
 #define NULL    ((void *)0)
 #endif
  
+#ifdef GERMAN
+/* add tertiary and lowest stress for german DECtalk        */
+/* lowest stress can be used for unstressed vowels and consonants   */
+/* as wells as prevocalic phonemes                  */
+/* IMPORTANT!!! FSTRESS doesn't cover all stress bits       */
+/* this compensates the fact, that many rules af DECtalk 3 do not   */
+/* apply for tertiary stress                    */
+
+#define FSTRESS		  06			   /* original stress feature bits			*/
+#define	FIFSTRESS	  07			   /* mask all stress bits           		*/
+#define FNOSTRESS	   0			   /* Value of FSTRESS if not stressed   	*/
+#define FSTRESS_1	  04			   /* Value of FSTRESS for primary stress   */
+#define FSTRESS_2	  02			   /* Value of FSTRESS for secondary stres 	*/
+#define FSTRESS_3	  03			   /* Value of FSTRESS for tert. stress  	*/
+#define FEMPHASIS	  06			   /* Value of FSTRESS for emphasis  		*/
+#define FSTRESS_4	  01			   /* Value of FSTRESS for lowest stress 	*/
+#define	POSTVOC_UNSTR	FNOSTRESS
+#define	UNSTR_V_OR_PREVOC_UNSTR_C	F_STRESS_4
+
+#endif
 
 //EAB		7/13/98			Changes for BATS 711
 #define WORDFEAT		0xffff0000
+#if defined ENGLISH ||  defined SPANISH
          
 #define FSTRESS           03		   /* Stress feature bits                  	*/
 
@@ -204,8 +184,10 @@
 #define FEMPHASIS         03		   /* Value of FSTRESS for emphasis       	*/
 #endif
 
-
+#ifdef ENGLISH
 #define FWINITC           04		   /* Word-initial consonant               	*/
+#endif
+
 
 
 #ifdef SPANISH
@@ -220,7 +202,7 @@
 #define FSYBNEXT        0040		   /* Value of FBOUNDARY if syllable bound 	*/
 #endif
 
-#if defined ENGLISH || defined GERMAN || defined FRENCH
+#if defined ENGLISH || defined GERMAN
 #define FFIRSTSYL        010		   /* Value of FSYL_STRUC for first syll  	*/
 #define FMONOSYL           0		   /* Value of FSYL_STRUC for monosyll    	*/
 #define FSYBNEXT        0040		   /* Value of FBOUNDARY if syllable bound 	*/
@@ -264,33 +246,29 @@
 
 #define FDUMMY_VOWEL    004000		   /* Do not count this plosive release gesture */
 
+#if defined ENGLISH || defined GERMAN /* ENGLISH_US or GERMAN */
 
+#define FHYPHENATED     010000
 
-//#define FHYPHENATED     010000 Not USed
-
-#define FBLOCK          020000 
+#define FBLOCK          020000
 
 //EAB		7/13/98			Changes for BATS 711
 #define FDOUBLECONS		0x40000
-
-#define FOTHER          (FSBOUND | FCODA | FBLOCK | FWINITC)
-#define FOTHER_SHIFT    12
-#define FISBOUND        03000000		   /* Value of FBOUNDARY if syllable bound */
-#define FSBOUND			01000000
-#define FCODA           02000000
-
+#ifdef ENGLISH
+/* EAB 6/29/98 Comment out prior to delete I don't believe this as ever used
+#define PHO_FEA_MAX     14	  # of features in struc[] structure   		*/
 //#define FMAXIMUM        037777		   /* Any feature > this is illegal        		*/
 
+#endif
 
 
-#define F_TIME_RISE		000001000000
 #define F_NOUN			000002000000	/* added noun and adjective of types to stress*/
 #define F_ADJ			000004000000
 #define F_VERB			000010000000
 #define F_FUNC			000020000000
 
 #define FMAXIMUM        010000000000
-#ifdef GERMAN_out
+#ifdef GERMAN
 /* put word initial consonent here to make room for 								*/
 /* tertiary stress in german DECtalk.               								*/
 /* introduce feature bits for hat-roof.             								*/
@@ -300,24 +278,14 @@
 #define	FHAT_ROOF	0100000			   /* hat roof marker, dangerous!!!!			*/
 #define	FWBEND		010000			   /* last phone of word 						*/
 
-#define	FCADENCE	( FHAT_ROOF | FHAT_BEGINS | FHAT_ENDS )
+#define	FCADENCE	(FHAT_ROOF | FHAT_BEGINS | FHAT_ENDS)
 /* EAB 6/29/98 Comment out prior to delete I don't believe this as ever used
 #define PHO_FEA_MAX	16	*/			   /* # of features in struc[] structure 		*/
 /* Faeture BITS expaded EAB 7/14/98 */
 //#define FMAXIMUM	0177777			   /* Any feature > this is illegal  			*/
 #endif
-
-#define	FWBEND		010000			   /* last phone of word 						*/
-#define	FHAT_ROOF	0100000			   /* hat roof marker, dangerous!!!!			*/
-
+#ifndef SPANISH /* in inlcude l_sp_ph.h but differently */
 /* 4.  Phonetic feature values allowed in featb[]          							*/
-
-/*
- * Phonetic feature values allowed in featb[]
- */
-//eab 6/13/00 Combined featb definitions
-
-
 
 #define FSYLL   0000001				   /* Syllabic: vowels + /el/, /em/, /en/       */
 #define FVOICD  0000002				   /* Regular, except /tq/ is [+voicd]          */
@@ -331,11 +299,9 @@
 #define FSONCON 0001000				   /* Voiced liq. and glides: w, y, r, l, rx, lx*/
 #define FSON2   0002000				   /* /w, y, r, l, yu/, /m, n, ng, em, en/      */
 #define FBURST  0004000				   /* plosives and affricates                   */
-//#define FSTMARK 0010000				   /* [', `, !]                                 */
+#define FSTMARK 0010000				   /* [', `, !]                                 */
 #define FSTOP   0020000				   /* Plosives, affricates, and nasals          */
-#define FSEMIV  0040000 /* Semivowels (Y, W, YX, WX)                    */
-#define FDIPTH  0100000 /* [i], [u], [yx], [wx]                         */
-
+#endif
 /* 4.  Phonetic feature values allowed in place[]          							*/
 
 #define FLABIAL 0000001				   /* p, b, m, f, v                        */
@@ -343,14 +309,35 @@
 #define FPALATL 0000004				   /* sh, zh, ch, jh                       */
 #define FALVEL  0000010				   /* t, d, n, en, s, z, tx (not l,r,dx)   */
 #define FVELAR  0000020				   /* k, g, nx                             */
-#define FGLOTTAL 0000040				   /* h, q, tq                             */
+#define FGLOTAL 0000040				   /* h, q, tq                             */
 #define F2BACKI 0000100				   /* iy, y, yu                            */
 #define F2BACKF 0000200				   /* iy, y, ey (not ay,oy)                */
+#endif /* #if defined ENGLISH_US || defined GERMAN */
+ 
+#ifdef SPANISH
+#if 0
+/* 
+ * Removed (possibly temporary) to make room in the structure
+ * for the FDUMMY_VOWEL bit.
+ */
+#define FFUNWORD        004000		   /* Unstressed (function) word           		*/
+#define FFUNWORD_SHIFT      11
+#else
+#define FDUMMY_VOWEL    004000		   /* Do not count this plosive release gesture */
+#define FDUMMY_SHIFT        11
+#endif
 
+#define FOTHER          (FSBOUND | FCODA | FBLOCK | FWINITC)
+#define FOTHER_SHIFT    12
+#define FISBOUND        030000		   /* Value of FBOUNDARY if syllable bound */
+#define FSBOUND 010000
+#define FCODA           020000
+#define FBLOCK          040000
+#define FWINITC 0100000				   /* The dreaded 16th bit                 */
+/* EAB 6/29/98 Comment out prior to delete I don't believe this as ever used
+#define PHO_FEA_MAX     16	*/		   /* # of features in struc[] structure   */
 
-
-#define MASKFRONT	0000017
-
+#endif /* #ifdef SPANISH */
  
 #define IS_PLUS !=0					   /* If feature value is plus, some bit is set    */
 #define IS_MINUS ==0
@@ -360,11 +347,11 @@
 #if defined (__osf__) || defined (__linux__)
 #define NSAMP_FRAME     71			/* # of samples per output frame 11 KHz. */
 #ifdef NEW_VTM
-#define VOICE_PARS	26			   /* EAB found looking for BAT3 667 this should
+#define VOICE_PARS	25			   /* EAB found looking for BAT3 667 this should
 				                      not really cause a problem
 						      at the moment BUT IT COULD BE NASTY LATER!*/
 #else //!NEW_VTM
-#define VOICE_PARS      21			   /* # of words in a voice block.         */
+#define VOICE_PARS      20			   /* # of words in a voice block.         */
 #endif //NEW_VTM
 #define SPDEF_PARS      24			   /* # of words in a speaker definition.  */
 #define SYNC_PARS        0			   /* There are no sync parameters. */
@@ -379,11 +366,11 @@
 #else  // !msdos !osf !linux
 #define NSAMP_FRAME     71 			   /* # of samples per output frame 11 KHz. */
 #ifdef NEW_VTM
-#define VOICE_PARS	26			   /* EAB found looking for BAT3 667 this should
+#define VOICE_PARS	25			   /* EAB found looking for BAT3 667 this should
 				                      not really cause a problem
 						      at the moment BUT IT COULD BE NASTY LATER!*/
 #else //!NEW_VTM
-#define VOICE_PARS      21			   /* # of words in a voice block.         */
+#define VOICE_PARS      20			   /* # of words in a voice block.         */
 #endif //NEW_VTM
 #define SPDEF_PARS      24			   /* # of words in a speaker definition.  */
 #define SYNC_PARS        0			   /* There are no sync parameters. */
@@ -392,32 +379,26 @@
 
 #endif // 6. Various Constants
 
-#ifdef ENGLISH_US
+#ifdef ENGLISH
 #define NPHON_MAX       300			   /* Size of phone[] and struc[] arrays.  */
+#define SIZTARTAB       57			   /* # eab-fix this with sizeof later entries/param in maltar[], phrom.c    */
 #define MALLINE 9					   /* # of parameters in a line of locus code(phrom.c)     */
 #endif 
 
-#ifdef ENGLISH_UK
-#define NPHON_MAX       300			   /* Size of phone[] and struc[] arrays.  */
-#define MALLINE 9					   /* # of parameters in a line of locus code(phrom.c)     */
-#endif 
 #ifdef SPANISH
 #define NPHON_MAX       250			   /* Size of phone[] and struc[] arrays.  */
-//#define SPC_MSG_MAX     SPDEF_PARS	   /* Size of spc message          */
+#define SPC_MSG_MAX     SPDEF_PARS	   /* Size of spc message          */
 //EAB		7/13/98			Wrong value(english value) breaks when locus theory added
  //i.e NEW_SPANISH otherwise it's unused(old code)
-//#if SPC_MSG_MAX < VOICE_PARS
-//#define SPC_MSG_MAX     VOICE_PARS
-//#endif
+#define SIZTARTAB		39
+#if SPC_MSG_MAX < VOICE_PARS
+#define SPC_MSG_MAX     VOICE_PARS
 #endif
-         
-#ifdef FRENCH
-#define NPHON_MAX       300			   /* Size of phone[] and struc[] arrays.  */
-#define MALLINE 9					   /* # of parameters in a line of locus code(phrom.c)     */
-#endif 
+#endif
          
 #ifdef GERMAN
 #define NPHON_MAX       250			   /* Size of phone[] and struc[] arrays.  */
+#define SIZTARTAB	56				   /* # entries/param in maltar[], phrom.c   */
 #define MAXSPA	NPHON_MAX			   /* size of sentence parameter structure */
 #endif
          
@@ -459,7 +440,6 @@
 #define NF70MS  11
 #define NF75MS  12
 #define NF80MS  13
-#define NF90MS  14
 #define NF100MS 16
 #define NF115MS 18
 #define NF130MS 20
@@ -471,14 +451,14 @@
 /* (see also compause and perpause variables settable by user)             */
 
 #ifdef GERMAN
-#define NF_COMMA	47  //eab 10/17 300,600 per corine
-#define NF_PERIOD	94
+#define NF_COMMA	34
+#define NF_PERIOD	150
 #endif
-#ifdef NWS_US
+#ifdef NWSNOAA
 #define NF_COMMA        60
 #define NF_PERIOD       120
 #else
-#if (defined ENGLISH_US) || (defined SPANISH) || (defined FRENCH)
+#if (defined ENGLISH_US) || (defined SPANISH)
 #define NF_COMMA        16
 #define NF_PERIOD       75
 #endif
@@ -486,7 +466,7 @@
 #define NF_COMMA        14
 #define NF_PERIOD       70
 #endif
-#endif /*NWS_US*/
+#endif /*NWSNOAA*/
 /* Fraction corresponding to xx percent of (1.0 = 16384) */
 
 #define	N5PRCNT		  	  819 		   /* 1.0 * 0.05        */
@@ -501,7 +481,6 @@
 #define N47PRCNT   		 7700 		   /* 1.0 * 0.47		*/
 #define N50PRCNT         8192		   /* 1.0 * 0.50    	*/
 #define N55PRCNT		 9011
-#define N58PRCNT         9502		   /* 1.0 * 0.58        */
 #define N60PRCNT         9831		   /* 1.0 * 0.60        */	
 #define N65PRCNT		10650
 #define N67PRCNT		10977
@@ -528,7 +507,6 @@
 #define N125PRCNT   	20480
 #define	N130PRCNT		21298		   /* 1.0 * 1.30        */
 #define N132PRCNT   	21626
-#define N135PRCNT       22118		   /* 1.0 * 1.35        */
 #define	N140PRCNT		22936	       /* 1.0 * 1.40        */
 #define	N145PRCNT		23755		   /* 1.0 * 1.45        */
 #define N150PRCNT       24576		   /* 1.0 * 1.50        */
@@ -590,26 +568,19 @@
 #define OUT_B1  14
 #define OUT_B2  15
 #define OUT_B3  16
+
 #define OUT_PH  17
 #define OUT_DU  18
-#define OUT_PH2 19
-
 #ifdef NEW_VTM
-
-#define OUT_FNP 20 
-
-#define OUT_GS	21 
- 
- /* GS controls the glotal step making a much more sinusoidal       
- type excitation initially for nasals (especially German ones) */   
-
-#define OUT_OQ  22
-#define OUT_BR	23
-#define OUT_DP  25
-
-#endif //NEW_VTM
-
-
+#define OUT_FNP 19
+#define OUT_GS	20 /* GS controls the glotalstep making a much more sinusoidal type excitation initially for
+					nasals (especially German ones) */
+#define OUT_OQ  21
+#define OUT_BR	22
+#define OUT_CB  23 /*Breathiness due to a chink in the vocal folds is more predominant when folds are closed
+					and gives a constant background then*/
+#define OUT_DP  24
+#endif
 
 /* 
  * The parameter structure contains all information needed to compute
@@ -705,7 +676,7 @@ typedef struct
 	short                   osgain;
 	short                   speaker;
 }
-SPD_CHIP;
+SP_CHIP;
 
 #ifdef  MSDOS
 #define ZAPF    2500				   /* Magic f  value to zap b constant of diff eqn  */
@@ -810,9 +781,7 @@ typedef struct Sentence_Intonation
 	unsigned                Top:1;	   				/* Flag for top in final cadence */
 }
 SENTENCE_INTONATION;
-#endif
 
-#ifdef GERMAN
 #define EMPH_FALL	1				   /* stress reduce shift for emph. stress 	*/
 #define DELTAEMPH_SPEC  505			   /* special value for fast emphatic str 	*/
 #define DELTAEMPH	501				   /* normal value for emphatic stress 		*/
@@ -841,25 +810,24 @@ SENT_PARS;
 
 #ifdef GERMAN
 
-/* eab 2/26/97 EAB Group hardcoded items into one file to be 
-handled differently later */
-/* Note F0_Final _fall is the number of hertz *10 that it
-   will try to fall below the baseline on a declarative stressed final syllable.
-*/
+/*eab 2/26/97 EAB Group hardcoded items into one file to be 
+handled differently later*/
+/*Note F0_Final _fall is the number of hertz *10 that it
+will try to fall below the baseline on a declarative stressed final syllable.*/
 
-#define SCHWA1 GRP_EX
-#define SCHWA2 GRP_EX
-#define F0_QGesture1 281
-#define F0_QGesture2 351
-#define F0_CGesture1  160
-#define F0_CGesture2  140
+#define SCHWA1 4
+#define SCHWA2 4
+#define F0_QGesture1 181
+#define F0_QGesture2 251
+#define F0_CGesture1  100
+#define F0_CGesture2  380
 #define GEST_SHIFT 1
-#define   MAX_NRISES  6
-#define   F0_FINAL_FALL 80
-#define   F0_NON_FINAL_FALL  120
-#define	  F0_QSYLL_FALL	80
-#define   F0_GLOTTALIZE  -100
-#define Reduce_last 50
+#define   MAX_NRISES      	6
+#define   F0_FINAL_FALL   	160
+#define   F0_NON_FINAL_FALL  100
+#define	  F0_QSYLL_FALL		80
+#define   F0_GLOTTALIZE    -20 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
+#define Reduce_last 100
 
 #endif
  
@@ -867,16 +835,16 @@ handled differently later */
 #define   F0_MORE_FALL     150
 #define   F0_QBOUND_PULSE   1000
 #define   F0_CBOUND_PULSE   700
-#define   F0_GLOTTALIZE    -60 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
-#define SCHWA1 LAP_IX
-#define SCHWA2 LAP_IX
+#define   F0_GLOTTALIZE    -2 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
+#define SCHWA1 36
+#define SCHWA2 36
 #define F0_QGesture1 381
 #define F0_QGesture2 551
 #define F0_CGesture1 -81
-#define F0_CGesture2  171
+#define F0_CGesture2  151
 #define GEST_SHIFT 2
 #define   MAX_NRISES      	6
-#define   F0_FINAL_FALL   	80
+#define   F0_FINAL_FALL   	212
 #define   F0_NON_FINAL_FALL  	150
 #define	  F0_QSYLL_FALL		80
 #define Reduce_last 70
@@ -887,69 +855,53 @@ handled differently later */
 #define   F0_MORE_FALL     150
 #define   F0_QBOUND_PULSE   1000
 #define   F0_CBOUND_PULSE   700
-#define   F0_GLOTTALIZE     -60 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
-#define SCHWA1 SPP_IX
-#define SCHWA2 SPP_IX
+#define   F0_GLOTTALIZE     -2 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
+#define SCHWA1 36
+#define SCHWA2 36
 #define F0_QGesture1 381
 #define F0_QGesture2 551
-#define F0_CGesture1 -81
+#define F0_CGesture1 -90
 #define F0_CGesture2  171
 #define GEST_SHIFT 2
 #define   MAX_NRISES      	6
-#define   F0_FINAL_FALL   	80
+#define   F0_FINAL_FALL   	212
 #define   F0_NON_FINAL_FALL  	150
 #define	  F0_QSYLL_FALL		80
-#define Reduce_last 70
+#define Reduce_last 150
 
 #endif
 
 
 #ifdef ENGLISH_US
-#define SCHWA1 USP_AX
-#define SCHWA2 USP_IX
+#define SCHWA1 17
+#define SCHWA2 18
 #define F0_QGesture1 351
 #define F0_QGesture2 451
-#define F0_CGesture1 171
-#define F0_CGesture2 250
+#define F0_CGesture1 -101
+#define F0_CGesture2 271
 #define GEST_SHIFT 1
-#define   MAX_NRISES   7   	
-#define   F0_FINAL_FALL   	80
+#define   MAX_NRISES   5   	
+#define   F0_FINAL_FALL   	212
 #define   F0_NON_FINAL_FALL  	150
-#define	  F0_COMMA_FALL		60
 #define	  F0_QSYLL_FALL		80
-#define   F0_GLOTTALIZE    -60 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
-#define   Reduce_last 50
+#define   F0_GLOTTALIZE    -20 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
+#define Reduce_last 50
 
-#endif
 
-#ifdef FRENCH
-#define SCHWA1 FP_AP
-#define SCHWA2 FP_E
-#define F0_QGesture1 351
-#define F0_QGesture2 451
-#define F0_CGesture1 171
-#define F0_CGesture2 250
-#define GEST_SHIFT 1
-#define   MAX_NRISES   7   	
-#define   F0_FINAL_FALL   	80
-#define   F0_NON_FINAL_FALL  	150
-#define	  F0_COMMA_FALL		60
-#define	  F0_QSYLL_FALL		80
-#define   F0_GLOTTALIZE    -410 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
-#define   Reduce_last 50
+
 
 #endif
 
 #ifdef ENGLISH_UK
-#define SCHWA1 UKP_AX
-#define SCHWA2 UKP_IX
+#define SCHWA1 17
+#define SCHWA2 18
 #define F0_QGesture1 351
 #define F0_QGesture2 451
 #define F0_CGesture1 -50
-#define F0_CGesture2  220
+#define F0_CGesture2  +100
 #define GEST_SHIFT 1
 #define   MAX_NRISES      	6
-#define   F0_FINAL_FALL   	80
+#define   F0_FINAL_FALL   	212
 #define   F0_NON_FINAL_FALL  	150
 #define	  F0_QSYLL_FALL		80
 #define   F0_GLOTTALIZE    -10 //New method that drops per cycle rather than impulse BATS 796 EAB 11/4/98
@@ -960,292 +912,7 @@ handled differently later */
 
 
 /* GL 04/15/98, BATS#492  create get_phone() macro */
-#define get_phone(X, Y)   ( (((Y) >= 0) && ((Y) < X->nallotot)) ? (X->allophons[(Y)]) : (GEN_SIL) )
-
-/*french stuff starts*/
-/* features for French phonemes : featb array in phrom.c */
-#define TSyllabique          FSYLL
-#define TVoisee              FVOICD
-#define TVoyelle             FVOWEL
-
-#define TSonore              FSONOR
-#define TFricative           0000010
-#define TPlosive             FPLOSV
-#define TNasale              FNASAL
-
-#define TOcclusive           0000400
-#define TArrondie            0001000
-#define TFermee              0002000
-#define TOuverte             0040000
-//#define TSchwa               0010000
-#define TGlide               0020000
-
-//#define TLiquide             0040000
-#define TLiqGli              0010000
-#define TLaterale            0000040
-#define N_PARAM              17  /* de 0 a 16 */
-
-/* chj - these were never used anywhere */
-/*
-#define TAffriquee           0x00000100
-#define TRelachee            0x00004000 
-#define TFrontale            0x00008000
-#define TF2Arriere           0x00010000
-#define TAspiration          0x00100000
-*/
-
-/* chj - if these are needed most are in fr_place */
-/*
-#define TLabiale             0x00000200 //FLABIAL
-#define TDentale             0x00000400 //FDENTAL
-#define TAlveolaire          0x00000800 //FALVEL
-#define TPalatale            0x00001000 //FPALATL
-#define TPalatoAlveolaire    0x00002000
-#define TVelaire             0x00004000 //FVELAR
-#define TGlottale            0x00008000 //FGLOTTAL
-*/
-
-
-#ifdef FRENCH
-//#define FMOT       0000004
-//#define FGROU      0000010
-//#define DERACC     0000040
-//#define RAISE      0000400
-//#define FSYNT      0004000
-//#define ACCEN      0010000
-//#define FPROP      0020000
-//#define WBON       0x0100		//chj - never used
-
-#define FMOT       0x0001
-#define FSYNT      0x0002
-#define FPROP      0x0004
-#define ACCEN      0x0008
-#define FGROU      0x0010
-#define DERACC     0x0020
-#define RAISE      0x0040
-//#define FEMPHASIS  0x0080
-
-
-#ifdef NEVERNEVER
-#define FEMPHASIS  0x0080
-
-/* for intonation */
-#define AT_BOTTOM_OF_HAT          1
-#define AT_TOP_OF_HAT             2
-#define NORMAL                    1
-#define HAT_LOCATIONS_SPECIFIED   2
-#define HAT_F0_SIZES_SPECIFIED    3
-#define SINGING                   4
-#define PHONE_TARGETS_SPECIFIED   5
-
-
-//#define FSTMARK              0x10000000
-
-/* place of articulation : array place in phrom.c; used in phsettar.c */
-
-#define VOICE_PARS           18  /* array parstochip */
-#define SPDEF_PARS           22  /* nb of sp par. for the synthesizer */
-#define NPHON_MAX            250 /* arrays allophons, ... */
-#define SAFETY               32
-
-#define DIV_BY8              >> 3 /* phdraw.c */
-
-#define NSAMP_FRAME          64
-#define MSTOFR(msec)         (((msec+4)*10)/NSAMP_FRAME)
-
-#define IS_AV_OR_AH          ==0 /* phsettar.c */
-#define IS_NASAL_ZERO_FREQ   ==1
-#define IS_PARALLEL_FORM_AMP ==2
-#define IS_FORM_FREQ         ==3
-#define IS_FORM_BW           ==4
-#define IS_FORM_FREQ_OR_BW   >2
-
-
-#define FRAC_ONE             16384
-#define FRAC_HALF            8192
-#define FRAC_3_4THS          12288
-#define FRAC_3_HALVES        24567
-
-/*
-  Number of frames in xx milliseconds.  I.e., NF15MS is the number
-  of synthesizer frames in 15 msec.
-*/
-#define NF7MS                1  /* phsettar.c */
-#define NF15MS               2
-#define NF20MS               3
-#define NF25MS               4
-#define NF30MS               5
-#define NF40MS               6
-#define NF45MS               7
-#define NF50MS               8
-#define NF60MS               9
-#define NF64MS               10
-#define NF70MS               11
-#define NF75MS               12
-#define NF80MS               13
-#define NF100MS              16
-#define NF115MS              18
-#define NF130MS              20
-#define NF160MS              25
-#define NF480MS              75
-#define NF640MS              100
-
-#define NF_COMMA             3  /* nb frames : phtiming.c */
-#define NF_PERIOD            75
-
-
-
-#define R_PARAM              42  /* row number in tables */
-
-
-
-#ifdef DEBG
-  /* a framehas 17 entr‚es de 0 a 16  */
-  /* NOM is the name of the phoneme for debugging */
-#define NOM                17
-#endif
-
-
-typedef struct {
-  short  r4cb;
-  short  r4cc;
-  short  r5cb;
-  short  r5cc;
-  short  r4pb;
-  short  r5pb;
-  short  t0jit;
-  short  r5ca;
-  short  r4ca;
-  short  r3ca;
-  short  r2ca;
-  short  r1ca;
-  short  nopen1;
-  short  nopen2;
-  short  aturb;
-  short  fnscale;
-  short  afgain;
-  short  rnpgain;
-  short  azgain;
-  short  apgain;
-  short  tltoff;
-} SP_CHIP;
-
-#define ZAPF                 6000
-#define ZAPB                 6000
-#define F2max                2500
-#define F3max                3500
-
-#define MALE                 1
-#define FEMALE               0
-
-#endif //NEVERNEVER
-
-/* phtiming.c */
-#define PCent0               0
-#define PCent1               1
-#define PCent2               2
-#define PCent3               2
-#define PCent4               3
-#define PCent5               4
-#define PCent6               4
-#define PCent7               5
-#define PCent8               6
-#define PCent9               6
-#define PCent10              7
-#define PCent11              8
-#define PCent12              8
-#define PCent13              9
-#define PCent14              9
-#define PCent15              10
-#define PCent16              11
-#define PCent17              11
-#define PCent18              12
-#define PCent19              13
-#define PCent20              13
-#define PCent21              14
-#define PCent22              15
-#define PCent23              15
-#define PCent24              16
-#define PCent25              16
-#define PCent26              17
-#define PCent27              18
-#define PCent28              18
-#define PCent29              19
-#define PCent30              20
-#define PCent31              20
-#define PCent32              21
-#define PCent33              22
-#define PCent34              22
-#define PCent35              23
-#define PCent36              24
-#define PCent37              24
-#define PCent38              25
-#define PCent39              25
-#define PCent40              26
-#define PCent41              27
-#define PCent42              27
-#define PCent43              28
-#define PCent44              29
-#define PCent45              29
-#define PCent46              30
-#define PCent47              31
-#define PCent48              31
-#define PCent49              32
-#define PCent50              32
-#define PCent51              33
-#define PCent52              34
-#define PCent53              34
-#define PCent54              35
-#define PCent55              36
-#define PCent56              36
-#define PCent57              37
-#define PCent58              38
-#define PCent59              38
-#define PCent60              39
-#define PCent61              40
-#define PCent62              40
-#define PCent63              41
-#define PCent64              41
-#define PCent65              42
-#define PCent66              43
-#define PCent67              43
-#define PCent68              44
-#define PCent69              45
-#define PCent70              45
-#define PCent71              46
-#define PCent72              47
-#define PCent73              47
-#define PCent74              48
-#define PCent75              48
-#define PCent76              49
-#define PCent77              50
-#define PCent78              50
-#define PCent79              51
-#define PCent80              52
-#define PCent81              52
-#define PCent82              53
-#define PCent83              54
-#define PCent84              54
-#define PCent85              55
-#define PCent86              56
-#define PCent87              56
-#define PCent88              57
-#define PCent89              57
-#define PCent90              58
-#define PCent91              59
-#define PCent92              59
-#define PCent93              60
-#define PCent94              61
-#define PCent95              61
-#define PCent96              62
-#define PCent97              63
-#define PCent98              63
-#define PCent99              64
-#define PCent100             64
-
-#define Duree_Trame          6
-
-
+#define get_phone(X, Y)   ( (((Y) >= 0) && ((Y) < X->nallotot)) ? (X->allophons[(Y)]) : (SIL) )
 
 	
 #endif

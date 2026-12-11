@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Coyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,10 +9,10 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an        
  *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
@@ -98,20 +97,12 @@
  *  019	DR 		07/21/1997		UK BUILD: Changed ENGLISH_USs to ENGLISH
  *  020 GL      09/24/1997      BATS#470  Add LDS debug switch 
  *  021 GL      10/13/1997      For BATS#486 remove English only ACNA setting
- *  022	MGS		04/13/2000		Changes for integrated phoneme set 
- *  023 NAL		06/12/2000		Added function prototypes (Warning removal)
- *  024 CAB		10/18/2000		Changed copyright info
  */                                                 
 
 #include "ls_def.h"
 #include "ls_adju1.c"
 
 #if defined (ENGLISH) || defined (GERMAN)
-                 
-int ls_adju_suffixscan(PLTS_T, PHONE *, PHONE *); // NAL warning removal
-int ls_adju_prefixscan(LPTTS_HANDLE_T, PHONE *, PHONE *, int); // NAL warning removal
-int ls_adju_unstressed(PLTS_T, int); // NAL warning removal
-
                  
 /*
  *	Function Name:	
@@ -225,16 +216,7 @@ void ls_adju_sylables(PHONE *fpp, PHONE *lpp)
 		if (type == TRYS				/* If "s" or "S" good	*/
 		&& (pp1->p_flag&PFMORPH) == 0	/* check for it.	*/
 		&& pp1 != fpp
-#ifdef ENGLISH_US
-		&& ((pp2=pp1->p_bp)->p_sphone==US_S || pp2->p_sphone==US_SH)) 
-#endif
-#ifdef ENGLISH_UK
-		&& ((pp2=pp1->p_bp)->p_sphone==UK_S || pp2->p_sphone==UK_SH)) 
-#endif
-#ifdef GERMAN
-		&& ((pp2=pp1->p_bp)->p_sphone==GR_S || pp2->p_sphone==GR_SH)) 
-#endif
-
+		&& ((pp2=pp1->p_bp)->p_sphone==S || pp2->p_sphone==SH)) 
 		{
 			pp1 = pp2;					/* Include it.		*/
 			pp1->p_flag |= PFLEFTC;
@@ -252,7 +234,7 @@ void ls_adju_sylables(PHONE *fpp, PHONE *lpp)
 	}
 	return;
 }
-/*
+/*
  *	Function Name:
  *		ls_adju_is_cons	
  *
@@ -275,7 +257,7 @@ int ls_adju_is_cons(PHONE *pp)
 		return (TRUE);
 	return (FALSE);
 }                
-/*
+/*
  *	Function Name:	     
  *		ls_adju_is_voc
  *
@@ -533,7 +515,7 @@ void ls_adju_stress(LPTTS_HANDLE_T phTTS,PHONE *fpp, PHONE *lpp, int pstype,int 
 	}
 	ls_adju_final_fixes(pLts_t);
 }
-/*
+/*
  *	Function Name:
  *		ls_adju_unstressed	
  *
@@ -563,19 +545,16 @@ int ls_adju_unstressed(PLTS_T pLts_t,int n)
 	while (ls_adju_is_cons(pp) != FALSE)
 		pp = pp->p_fp;
 	sphone = pp->p_sphone;
-#ifdef ENGLISH_US
-	if (sphone ==US_EL)
-#endif
-#ifdef ENGLISH_UK
-	if (sphone ==UK_EL)
+#ifdef ENGLISH
+	if (sphone ==EL)
 #endif
 #ifdef GERMAN
-        if (sphone ==GR_L)
+        if (sphone ==L)
 #endif	
 		return (TRUE);
 	return (FALSE);
 }
-/*
+/*
  *	Function Name:
  *		ls_adju_suffixscan		
  *
@@ -629,7 +608,7 @@ int ls_adju_suffixscan(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 		pLts_t->rsyl = pLts_t->nsyl;
 	return (TRUE);
 }
-/*
+/*
  *	Function Name:
  *		ls_adju_prefixscan	
  *
@@ -825,14 +804,8 @@ void ls_adju_bestdefault(PLTS_T pLts_t)
 			 * for the second to last phoneme.  This is the only way to properly find out if
 			 * the word ends in "ia" (IYAX).
 			 */
-#ifdef ENGLISH_US
-			if ((pLts_t->sylp[pLts_t->rsyl-1])->p_bp->p_sphone == US_IY &&
-				pLts_t->sylp[pLts_t->rsyl-1]->p_sphone == US_AX)
-#endif
-#ifdef ENGLISH_UK
-			if ((pLts_t->sylp[pLts_t->rsyl-1])->p_bp->p_sphone == UK_IY &&
-				pLts_t->sylp[pLts_t->rsyl-1]->p_sphone == UK_AX)
-#endif
+			if ((pLts_t->sylp[pLts_t->rsyl-1])->p_bp->p_sphone == IY &&
+				pLts_t->sylp[pLts_t->rsyl-1]->p_sphone == AX)
 				pLts_t->psyl = pLts_t->rsyl-3;
 			else
 				pLts_t->psyl = pLts_t->rsyl-2;
@@ -871,15 +844,7 @@ void ls_adju_best2syl(PLTS_T pLts_t)
 	pp = pLts_t->sylp[0];
 	ph = pp->p_sphone;
 	/* Never stress [@] if initial sylable, like "abridge".		*/
-#ifdef ENGLISH_US
-	if (ph==US_AE && (pp->p_fp->p_flag&PFSYLAB)!=0) 
-#endif
-#ifdef ENGLISH_UK
-	if (ph==UK_AE && (pp->p_fp->p_flag&PFSYLAB)!=0) 
-#endif
-#ifdef GERMAN
-	if (ph==GR_AE && (pp->p_fp->p_flag&PFSYLAB)!=0) 
-#endif
+	if (ph==AE && (pp->p_fp->p_flag&PFSYLAB)!=0) 
 	{
 		pLts_t->psyl = 1;
 		return;
@@ -889,15 +854,7 @@ void ls_adju_best2syl(PLTS_T pLts_t)
 	&& ls_adju_is_cons(pp->p_fp) != FALSE
 	&& ls_adju_is_cons(pp->p_fp->p_fp) != FALSE) 
 	{
-#ifdef ENGLISH_US
-		if (ph==US_AE || ph==US_EH || ph==US_IH || ph==US_AH) 
-#endif
-#ifdef ENGLISH_UK
-		if (ph==UK_AE || ph==UK_EH || ph==UK_IH || ph==UK_AH) 
-#endif
-#ifdef GERMAN
-		if (ph==GR_AE || ph==GR_EH || ph==GR_IH || ph==GR_AH) 
-#endif
+		if (ph==AE || ph==EH || ph==IH || ph==AH) 
 		{
 			pLts_t->psyl = 1;
 			return;
@@ -906,8 +863,7 @@ void ls_adju_best2syl(PLTS_T pLts_t)
 	/* Best default is stress first sylable.			*/
 	pLts_t->psyl = 0;
 }
-
-/*
+/*
  *	Function Name:
  *		ls_adju_final_fixes	
  *
@@ -930,10 +886,7 @@ void ls_adju_best2syl(PLTS_T pLts_t)
  */
 void ls_adju_final_fixes(PLTS_T pLts_t)
 {
-
-#if defined ENGLISH_US || defined ENGLISH_UK // NAL warning removal
 	PHONE	*pp;
-#endif
 	int	last;
 
 	last = SPRI;
@@ -958,16 +911,16 @@ void ls_adju_final_fixes(PLTS_T pLts_t)
 		if (pLts_t->sylp[pLts_t->psyl]->p_stress == SNONE)
 			pLts_t->sylp[pLts_t->psyl]->p_stress = SUN;
 	}
-#ifdef ENGLISH_US
+#ifdef ENGLISH
 	pp = pLts_t->phead.p_fp;			/* [xn] => [^n].	*/
-	if (pp->p_sphone ==US_AX
+	if (pp->p_sphone ==AX
 	&& (pp=pp->p_fp) != &pLts_t->phead
-	&&  pp->p_sphone ==US_N
+	&&  pp->p_sphone ==N
 	&& (pp=pp->p_fp) != &pLts_t->phead
 	&& (pp->p_flag&PFSYLAB) != 0) 
 	{
 		pp = pLts_t->phead.p_fp;
-		pp->p_sphone = US_AH;
+		pp->p_sphone = AH;
 		pp->p_uphone = SIL;
 		pp->p_stress = SPRI;
 	}
@@ -976,46 +929,18 @@ void ls_adju_final_fixes(PLTS_T pLts_t)
 		pp = pLts_t->phead.p_bp;
 
 #ifdef DGC
-		if (pp->p_sphone ==US_Z)		/* "cameras".		*/
+		if (pp->p_sphone ==Z)		/* "cameras".		*/
 			pp = pp->p_bp;
-		if (pp!=&pLts_t->phead && pp->p_sphone==US_AA && pp->p_uphone==US_AX)
+		if (pp!=&pLts_t->phead && pp->p_sphone==AA && pp->p_uphone==AX)
 			pLts_t->sylp[2]->p_flag &= ~PFBLOCK;
 #else
-		if (pp->p_sphone==US_AA && pp->p_uphone==US_AX)
+		if (pp->p_sphone==AA && pp->p_uphone==AX)
 			pLts_t->sylp[2]->p_flag &= ~PFBLOCK;
 #endif
 	}       
-#endif //ENGLISH_US
-#ifdef ENGLISH_UK
-	pp = pLts_t->phead.p_fp;			/* [xn] => [^n].	*/
-	if (pp->p_sphone ==UK_AX
-	&& (pp=pp->p_fp) != &pLts_t->phead
-	&&  pp->p_sphone ==UK_N
-	&& (pp=pp->p_fp) != &pLts_t->phead
-	&& (pp->p_flag&PFSYLAB) != 0) 
-	{
-		pp = pLts_t->phead.p_fp;
-		pp->p_sphone = UK_AH;
-		pp->p_uphone = SIL;
-		pp->p_stress = SPRI;
-	}
-	if (pLts_t->nsyl == 3) 
-	{	/* "camera" rule.	*/
-		pp = pLts_t->phead.p_bp;
-
-#ifdef DGC
-		if (pp->p_sphone ==UK_Z)		/* "cameras".		*/
-			pp = pp->p_bp;
-		if (pp!=&pLts_t->phead && pp->p_sphone==UK_AA && pp->p_uphone==UK_AX)
-			pLts_t->sylp[2]->p_flag &= ~PFBLOCK;
-#else
-		if (pp->p_sphone==UK_AA && pp->p_uphone==UK_AX)
-			pLts_t->sylp[2]->p_flag &= ~PFBLOCK;
-#endif
-	}       
-#endif   //ENGLISH_UK
+#endif   
 }
-/*
+/*
  *	Function Name:
  *		ls_adju_allo1	
  *
@@ -1036,7 +961,7 @@ void ls_adju_final_fixes(PLTS_T pLts_t)
  *	Comments:
  *
  */
-#ifdef ENGLISH_US
+#ifdef ENGLISH
 void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 {
 	PHONE	*pp1;
@@ -1050,7 +975,7 @@ void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 		 * [z] > [|][z] / [+Cons,+Sib] + - #
 		 * [z] > [s]    / [+Cons,-Voice] + - #
 		 */
-		if (pp1->p_sphone == US_Z		/* Phoneme is "z"	*/
+		if (pp1->p_sphone == Z		/* Phoneme is "z"	*/
 		&& (pp1->p_flag&PFMORPH) != 0	/* at left end of morph	*/
 		&& pp1->p_fp == lpp		/* and right is "#"	*/
 		&& pp1 != fpp) 
@@ -1059,14 +984,14 @@ void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 			i = pfeat[pp2->p_sphone];
 			if ((i&(PCONS|PSIB)) == (PCONS|PSIB)) 
 			{
-				if (ls_adju_ins_phone(pLts_t,pp1, US_IX, SIL, SUN) == FALSE)
+				if (ls_adju_ins_phone(pLts_t,pp1, IX, SIL, SUN) == FALSE)
 					return;
 				pp1 = pp1->p_fp;
 				continue;
 			}
 			if ((i&(PCONS|PVOICE)) == PCONS) 
 			{
-				pp1->p_sphone = US_S;
+				pp1->p_sphone = S;
 				pp1 = pp1->p_fp;
 				continue;
 			}
@@ -1075,7 +1000,7 @@ void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 		 * [d] > [|][d] / {[t],[d]} + - #
 		 * [d] > [t]    / [+Cons,-Voice] + - #
 		 */
-		if (pp1->p_sphone == US_D			/* Phoneme is "d"	*/
+		if (pp1->p_sphone == D			/* Phoneme is "d"	*/
 		&& (pp1->p_flag&PFMORPH) != 0	/* at left end of morph	*/
 		&& pp1->p_fp == lpp				/* and right is "#"	*/
 		&& pp1 != fpp) 
@@ -1083,16 +1008,16 @@ void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 			/* and stuff on left.	*/
 			pp2 = pp1->p_bp;
 			i = pp2->p_sphone;
-			if (i==US_T || i==US_D) 
+			if (i==T || i==D) 
 			{
-				if (ls_adju_ins_phone(pLts_t,pp1, US_IX, SIL, SUN) == FALSE)
+				if (ls_adju_ins_phone(pLts_t,pp1, IX, SIL, SUN) == FALSE)
 					return;
 				pp1 = pp1->p_fp;
 				continue;
 			}
 			if ((pfeat[i]&(PCONS|PVOICE)) == PCONS) 
 			{
-				pp1->p_sphone = US_T;
+				pp1->p_sphone = T;
 				pp1 = pp1->p_fp;
 				continue;
 			}
@@ -1100,74 +1025,9 @@ void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
 		pp1 = pp1->p_fp;
 	}
 }
-#endif /* #ifdef ENGLISH_US */
-#ifdef ENGLISH_UK
-void ls_adju_allo1(PLTS_T pLts_t,PHONE *fpp, PHONE *lpp)
-{
-	PHONE	*pp1;
-	PHONE	*pp2;
-	int	i;
+#endif /* #ifdef ENGLISH */
 
-	pp1 = fpp;				/* Left end.		*/
-	while (pp1 != lpp) 
-	{			/* Until right end.	*/
-		/*
-		 * [z] > [|][z] / [+Cons,+Sib] + - #
-		 * [z] > [s]    / [+Cons,-Voice] + - #
-		 */
-		if (pp1->p_sphone == UK_Z		/* Phoneme is "z"	*/
-		&& (pp1->p_flag&PFMORPH) != 0	/* at left end of morph	*/
-		&& pp1->p_fp == lpp		/* and right is "#"	*/
-		&& pp1 != fpp) 
-		{		/* and stuff on left.	*/
-			pp2 = pp1->p_bp;
-			i = pfeat[pp2->p_sphone];
-			if ((i&(PCONS|PSIB)) == (PCONS|PSIB)) 
-			{
-				if (ls_adju_ins_phone(pLts_t,pp1, UK_IX, SIL, SUN) == FALSE)
-					return;
-				pp1 = pp1->p_fp;
-				continue;
-			}
-			if ((i&(PCONS|PVOICE)) == PCONS) 
-			{
-				pp1->p_sphone = UK_S;
-				pp1 = pp1->p_fp;
-				continue;
-			}
-		}
-		/*
-		 * [d] > [|][d] / {[t],[d]} + - #
-		 * [d] > [t]    / [+Cons,-Voice] + - #
-		 */
-		if (pp1->p_sphone == UK_D			/* Phoneme is "d"	*/
-		&& (pp1->p_flag&PFMORPH) != 0	/* at left end of morph	*/
-		&& pp1->p_fp == lpp				/* and right is "#"	*/
-		&& pp1 != fpp) 
-		{		
-			/* and stuff on left.	*/
-			pp2 = pp1->p_bp;
-			i = pp2->p_sphone;
-			if (i==UK_T || i==UK_D) 
-			{
-				if (ls_adju_ins_phone(pLts_t,pp1, UK_IX, SIL, SUN) == FALSE)
-					return;
-				pp1 = pp1->p_fp;
-				continue;
-			}
-			if ((pfeat[i]&(PCONS|PVOICE)) == PCONS) 
-			{
-				pp1->p_sphone = UK_T;
-				pp1 = pp1->p_fp;
-				continue;
-			}
-		}
-		pp1 = pp1->p_fp;
-	}
-}
-#endif /* #ifdef ENGLISH_UK */
-
-/*
+/*
  *	Function Name:
  *		ls_adju_del_gemphone	
  *
@@ -1303,6 +1163,15 @@ void ls_adju_del_phone(PLTS_T pLts_t,PHONE *dpp)
 	bpp->p_fp = fpp;				/* Break links			*/
 	fpp->p_bp = bpp;
 
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+	if (dpp->p_ip != NULL) 
+	{	/* Update index marks	*/
+		while (bpp->p_ip != NULL)
+			bpp = bpp->p_ip;
+		bpp->p_ip = dpp->p_ip;
+	}
+#endif
 	ls_rule_phone_free(pLts_t,dpp);	/* Free the node		*/
 }       
  

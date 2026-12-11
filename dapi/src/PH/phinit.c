@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright (c)
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computer Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -36,11 +35,8 @@
  *
  * Rev	Who		Date			Description                    
  * ---	-----	-----------		---------------------------------------
- * 001	GL	04/21/1997		BATS#357  Add the code for __osf__ build 
- * 002  ETT	10/05/1998      	Added Linux code.
- * 003  EAB	9/20/2000			Chris found Product and AD different in two place.
- *					Removal of redundant usevoice and unused variable dcflag
- * 004 CAB	10/18/2000		Changed copyright info and formatted comments
+ * 001	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
+ * 002  ETT		10/05/1998      Added Linux code.
  */
 /**********************************************************************/
 /**********************************************************************/
@@ -105,9 +101,6 @@ void phinit (LPTTS_HANDLE_T phTTS, BOOL bResetAll)
 
 	init_phclause (pDph_t);
 
-
-
-
 	if (bResetAll)
 	{
 		pKsd_t->sprate = 180;
@@ -134,11 +127,7 @@ void phinit (LPTTS_HANDLE_T phTTS, BOOL bResetAll)
 
 		pKsd_t->speaker = (int *) &(pDph_t->curspdef[0]);
 
-#ifdef SPANISH
-	usevoice (phTTS, HUGE_HARRY);
-#else
-	usevoice (phTTS, PERFECT_PAUL);
-#endif
+		usevoice (phTTS, PAUL);
 
 		saveval (pDph_t);
 	}

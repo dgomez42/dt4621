@@ -1,7 +1,6 @@
 /************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers, a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -37,19 +36,6 @@
  *                          Made function unload_dictionary properly free the block of memory.
  * 006  ETT		10/05/1998  Added Linux code.
  * 007  ETT		11/12/1998  Fixed rev 005 for osf.
- * 008	MGS		06/12/2000  Dictionary reduction
- * 009  CAB		06/20/2000	Fixed CE linker errors because it doesn't support freeLock().
- * 010	MFG		07/31/2000	Implemented dictionary memory mapping for Windows CE/NT/95
- * 011	MGS		10/05/2000	Redhat 6.2 and linux warning removal
- * 012	CAB		10/16/2000	1. Previous Correction on 009(06/20/2000) was in error and 
- *							   lines were removed because which was not necessary. 
- *  						2. Added copyright info
- * 013	MFG		02/19/2001	used #pragma to shut off optimizing for CE loading of dictionary
- * 014	CAB		02/23/2001	updated copyright info			
- * 015	MFG		03/01/2001	added fallback code for dictionary mapping if the dic doesn't map out	
- * 016	MGS		03/13/2001	Removed global variable from fallback
- * 017 	CAB		03/16/2001	Updated copyright info.
- *
  */
 
 #include "dectalkf.h"
@@ -58,7 +44,7 @@
 #define DBGDIC 1
 */
 #include <stdio.h>
-#if defined __linux__ || defined __osf__
+#ifdef __linux__
 #include <stdarg.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -67,13 +53,9 @@
 #endif
 #include "ls_def.h"
 
- 
 /* GL 04/21/1997  add this for OSF build */
 #if defined (__osf__) || defined (__linux__)
-#include "dtmmedefs.h"
 #include "opthread.h"
-#include <unistd.h>
-#include <sys/mman.h>
 #endif
 
 #ifdef WIN32
@@ -85,8 +67,6 @@
 #endif //UNDER_CE
 #endif
 
-// global varable in memory mapping fails
-//int	dicfallback = MEMMAP_ON;
 
 /*
  * unload_dictionary
@@ -102,65 +82,23 @@
  * Author: Krishna Mangipudi 8/25/93
  */
 
-
-
-void unload_dictionary( void ** dict_index, 
-						void ** dict_data,
-						unsigned int * dict_siz,
-						unsigned int * dict_bytes, 
-						LPVOID *dicMapStartAddr,
-						HANDLE *dicMapObject,
-						HANDLE *dicFileHandle,
-						MEMMAP_T dict_map 
-						)
+void unload_dictionary( void ** dict_ref,
+						unsigned int * dict_siz )
 {
-	
-
-	if(dict_map && dicMapStartAddr && *dicMapStartAddr)
-	{	
-#ifdef WIN32
-		if(UnmapViewOfFile(*dicMapStartAddr)) //unmap file and close all handles
-		{ 	
-			CloseHandle(*dicMapObject);
-			CloseHandle(*dicFileHandle);
-			return;
-		}
-		return;
-#endif // WIN32
-#if defined __linux__ || defined __osf__
-		munmap(*dicMapStartAddr,*dicMapObject);
-		close(*dicFileHandle);
-		*dicMapStartAddr=NULL;
-		*dicMapObject=0;
-		*dicFileHandle=0;
-#endif
-	}
-	else
-	{	
-
-		if (( *dict_siz > 0 ) && ( dict_index != NULL ))
-		{
+	if (( *dict_siz > 0 ) && ( dict_ref != NULL ))
+	{
+		*dict_ref = (void *) (((long) *dict_ref) - sizeof(long) ); 
 		/* Make dict_ref point to real head of dictionary 
-			(including the 4 bytes storing the size), JAW 7/7/98 */
+		   (including the 4 bytes storing the size), JAW 7/7/98 */
 #if (defined WIN32) && (!defined UNDER_CE)
-			freeLock( *dict_index );
+	   freeLock( *dict_ref );
 #else
-			free( *dict_index );
+	   free( *dict_ref );
 #endif
-			*dict_index = (void *)NULL;
-#if (defined WIN32) && (!defined UNDER_CE)
-			freeLock( *dict_data );
-#else
-			free( *dict_data );
-#endif
-			*dict_data = (void *)NULL;
-		} 
-		*dict_siz = 0;
-		*dict_bytes=0;
-		return;	
-		
-	}
-	
+	   *dict_ref = (void *)NULL;
+	} 
+	*dict_siz = 0;
+	return;
 }
 
 
@@ -184,63 +122,37 @@ void TextToSpeechErrorHandler( LPTTS_HANDLE_T,
 			       UINT,
 			       MMRESULT );
 
-#ifdef UNDER_CE
-#pragma optimize("",off)
-#endif
-
 MMRESULT load_dictionary( LPTTS_HANDLE_T phTTS,
-			  void **dict_index,
-			  void **dict_data,
+			  void **dict_ref,
 			  unsigned int *dict_siz,
-			  unsigned int *dict_bytes,
 			  char *dict_nam,
 			  BOOL bRequired,
-			  BOOL bReportToWindow,
-			  HANDLE *dicMapObject,		// Handle for mapped object
-			  HANDLE *dicFileHandle,	    // File Handle	
-			  LPVOID *dicMapStartAddr,	// Starting address of mapped view
-			  MEMMAP_T dict_map)
+			  BOOL bReportToWindow )
 #else
-     int load_dictionary( void **dict_index,
-			  void **dict_data,
+     int load_dictionary( void **dict_ref,
 			  unsigned int *dict_siz,
-			  unsigned int *dict_bytes,
 			  char *dict_nam,
-			  int bRequired ,
-			  HANDLE *dicMapObject,		// Handle for mapped object
-			  HANDLE *dicFileHandle,	    // File Handle	
-			  LPVOID *dicMapStartAddr,	// Starting address of mapped view
-			  MEMMAP_T dict_map)
+			  int bRequired )
 #endif
 {
 
   FILE *dict_file;
-  S32 *dict_index_buffer;
-  unsigned char *dict_data_buffer;
-  int entries, bytes, size, pointer_list_size;
+  void **ip, *dict_buffer;
+  int i, entries, bytes, size, offset, pointer_list_size;
   int status;
-
-
-#ifdef UNDER_CE
-  unsigned short wdict_nam[128];
-#endif
+  char *base;
   
-
 #ifdef DBGDIC
   struct dic_entry far *ent;
 #endif
   /*
    * set error return values
    */
-restart:if ( *dict_siz > 0 )
-		return( MMSYSERR_ERROR );
+  if ( *dict_siz > 0 )
+    return( MMSYSERR_ERROR );
   
   *dict_siz = 0;
-  *dict_bytes = 0;
-  dict_index_buffer = NULL;
-  dict_data_buffer = NULL;
-
-
+  *dict_ref = (void *)NULL;
 #ifdef DBGDIC
   printf("In load dict:%s \n", dict_nam);
 #endif
@@ -300,7 +212,7 @@ the flag brequired for loading of user dictionary is FALSE.
 				    ERROR_READING_DICTIONARY,
 				    MMSYSERR_ERROR );
 	}
- 
+      
 #else
       fprintf(stderr,"Error reading dictionary database: %s\n",dict_nam);
       perror("load_dictionary");
@@ -323,7 +235,7 @@ printf("ent:%d %x\n", entries,entries);
       return (MMSYSERR_NOERROR);
     }
   
-  pointer_list_size = ( entries * sizeof(S32) );
+  pointer_list_size = ( entries * sizeof(long) );
   if ( fread( &bytes, 4, 1, dict_file ) != 1 )
     {
       
@@ -352,110 +264,12 @@ printf("ent:%d %x\n", entries,entries);
   /* Compute & allocate required memory for both parts of dictionary */
   /* Allocated 4 (8 on alpha) extra bytes to store the size of the dictionary in bytes.  JAW 7/7/98 */
   size = pointer_list_size + bytes;
-
-
-	if(dict_map)
-	{ 
-	  
-#ifdef WIN32
-	  fclose(dict_file);
-	  
-#ifdef UNDER_CE
-	  MultiByteToWideChar(CP_ACP,0,dict_nam,strlen(dict_nam),wdict_nam,sizeof(wdict_nam));
-	  *dicFileHandle = CreateFileForMapping(wdict_nam, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING,  FILE_ATTRIBUTE_NORMAL, NULL);
-#else
-	  *dicFileHandle = (HANDLE) CreateFile(dict_nam, GENERIC_READ,FILE_SHARE_READ, NULL, OPEN_EXISTING,0,NULL);
-#endif
-	  
-	  
-	  if (*dicFileHandle == NULL){
-			dict_map = MEMMAP_OFF;
-//			dicfallback = MEMMAP_OFF;
-			*dicFileHandle=NULL;
-			*dicMapObject=NULL;
-			*dicMapStartAddr=NULL;
-			goto restart;
-	  }
-	  
-	  
-	  *dicMapObject = CreateFileMapping(	 //get map object
-		  *dicFileHandle,		//File handle
-		  NULL,             
-		  PAGE_READONLY,      // read only access  
-		  0,					
-		  0,
-		  NULL);
-	  
-	  
-	  if (*dicMapObject == NULL){
-			dict_map = MEMMAP_OFF;
-//			dicfallback = MEMMAP_OFF;
-			CloseHandle(*dicFileHandle);
-			*dicFileHandle=NULL;
-			*dicMapObject=NULL;
-			*dicMapStartAddr=NULL;
-			goto restart;
-	  }
-	  
-	  *dicMapStartAddr = MapViewOfFile(  //map a view of the object get starting address
-		  *dicMapObject,		// object to map view of     
-		  FILE_MAP_READ,		// read access	 
-		  0,              
-		  0,               
-		  0);					// default: map entire file
-	  
-	  
-	  if (*dicMapStartAddr == NULL){
-			dict_map = MEMMAP_OFF;
-//			dicfallback = MEMMAP_OFF;
-			CloseHandle(*dicMapObject);
-			CloseHandle(*dicFileHandle);
-			*dicFileHandle=NULL;
-			*dicMapObject=NULL;
-			*dicMapStartAddr=NULL;
-			goto restart;
-	  }
-	  
-#endif
-#if defined __linux__ || defined __osf__
-	  // open the file */
-	  *dicFileHandle=open(dict_nam,O_RDONLY);
-	  if (((int)*dicFileHandle)==-1)
-	  {
-	  	*dicFileHandle=0;
-		  return(MMSYSERR_ERROR);
-	  }
-	  *dicMapObject=size+8;
-	  *dicMapStartAddr=mmap(0,size+8,PROT_READ,MAP_SHARED,*dicFileHandle,0);
-	  if (((int)*dicMapStartAddr)==-1)
-	  {
-	  	close(*dicFileHandle);
-		*dicFileHandle=0;
-	  	*dicMapObject=0;
-	  	*dicMapStartAddr=0;
-		  return(MMSYSERR_ERROR);
-	  }
-
-
-#endif
-
-	  dict_index_buffer = (int *)(((int)*dicMapStartAddr) + 8); //start the index buffer at start address + 8 bytes
-	  
-	  dict_data_buffer = (unsigned char *)(pointer_list_size + ((int)dict_index_buffer)); //start 
-	  
-	  
-  }
-  else
-  { 
-	  
-	  
 #if (defined WIN32) && (!defined UNDER_CE)
-  if ( !( dict_index_buffer = (void *)mallocLock(pointer_list_size )))
+  if ( !( dict_buffer = (void *)mallocLock(size + 4)))
 #else
-    if ( !( dict_index_buffer = (void *)malloc(pointer_list_size )))
+    if ( !( dict_buffer = (void *)malloc(size + sizeof(long))))
 #endif
 	{
-
 
 #ifdef WIN32
 
@@ -475,120 +289,88 @@ printf("ent:%d %x\n", entries,entries);
 	  return( MMSYSERR_NOMEM );
 	}
 
+	*((long *) dict_buffer) = size + sizeof(long);
+	dict_buffer = (void *) ((long) dict_buffer + sizeof(long));
 
-
-
-#if (defined WIN32) && (!defined UNDER_CE)
-  if ( !( dict_data_buffer = (void *)mallocLock(bytes +1)))
-#else
-    if ( !( dict_data_buffer = (void *)malloc(bytes +1)))
-#endif
-	{
-
-#ifdef WIN32	
-	  if ( bReportToWindow )
+	/* Read in and fix up addresses for index entries */
+	base = (char *)dict_buffer + pointer_list_size;
+	ip = dict_buffer;
+	for ( i=0 ; i<entries ; i++ )
 	  {
-		TextToSpeechErrorHandler( phTTS,
-								  ERROR_READING_DICTIONARY,
-								  MMSYSERR_NOMEM );
-	  }
-#ifndef UNDER_CE
-		freeLock((dict_index_buffer));
-#else
-		free((dict_index_buffer));
-#endif // UNDER_CE
-#else
-	  free(dict_index_buffer);
-	  fprintf(stderr,"Failed to allocated required %d bytes of memory to load dictionary\n",size + sizeof(long));
-#endif
-	  fclose(dict_file);
-
-	  return( MMSYSERR_NOMEM );
-	}
-
-
-
-	// store the total size of the dictionary in the first index position */
-
-	
-	/* read in the index table */
-	if (fread(dict_index_buffer,4,entries,dict_file)!=(unsigned)entries)
-	{
+	    if ( fread( &offset, 4, 1, dict_file ) != 1 )
+	      {
 #ifdef WIN32
 		
 		if ( bReportToWindow )
-		{
-			TextToSpeechErrorHandler( phTTS,
-				ERROR_READING_DICTIONARY,
-				MMSYSERR_ERROR );
-		}
+		  {
+		    TextToSpeechErrorHandler( phTTS,
+					      ERROR_READING_DICTIONARY,
+					      MMSYSERR_ERROR );
+		  }
 		
 		status = feof( dict_file );
 #ifndef UNDER_CE
-		freeLock((dict_index_buffer));
-		freeLock(dict_data_buffer);
+			freeLock(dict_buffer);
 #else
-		free((dict_index_buffer));
-		free(dict_data_buffer);
+			free(dict_buffer);
 #endif
-		
+
 #else
 		fprintf(stderr,"Error reading dictionary database: %s\n",dict_nam);
 		perror("load_dictionary");
-		
-		status = feof( dict_file );
-		free(dict_index_buffer);
-		free(dict_data_buffer);
+
+			status = feof( dict_file );
+			free(dict_buffer);
 #endif
-		fclose(dict_file);
-		
-		return( MMSYSERR_ERROR );
+			fclose(dict_file);
+
+			return( MMSYSERR_ERROR );
 	}
 
+	*ip++ = (void *)(base+offset);  /* relocate pointer to absolute addr */
+
+#ifdef DBGDIC
+    printf("offset:%d %x\n",offset,offset); 
+#endif
+	}
 
 	/* Read in the rest of the dictionary */
-	if ( fread( dict_data_buffer, bytes, 1, dict_file ) != 1 )
-	{
+	  if ( fread( base, bytes, 1, dict_file ) != 1 )
+	    {
 #ifdef WIN32
-		
-		if ( bReportToWindow )
+	      
+	      if ( bReportToWindow )
 		{
-			TextToSpeechErrorHandler( phTTS,
-				ERROR_READING_DICTIONARY,
-				MMSYSERR_ERROR );
+		  TextToSpeechErrorHandler( phTTS,
+					    ERROR_READING_DICTIONARY,
+					    MMSYSERR_ERROR );
 		}
-		
+
 #ifndef UNDER_CE
-		freeLock(dict_index_buffer);
-		freeLock(dict_data_buffer);
+		freeLock(dict_buffer);
 #else
-		free(dict_index_buffer);
-		free(dict_data_buffer);
+		free(dict_buffer);
 #endif
-		
+
 #else
-		fprintf(stderr,"Error reading dictionary database: %s\n",dict_nam);
-		perror("load_dictionary");
-		free(dict_index_buffer);
-		free(dict_data_buffer);
+	fprintf(stderr,"Error reading dictionary database: %s\n",dict_nam);
+	perror("load_dictionary");
+		free(dict_buffer);
 #endif
 		fclose(dict_file);
 		return( MMSYSERR_ERROR );
-	}
-	
+	    }
+	  
 #ifdef DBGDIC
 	printf("base:%d %x\n",base,base);
 	printf("sizeof(void*)=%d\n",sizeof(void *));
 #endif
 	fclose(dict_file);
+       
 
-} //MEMMAP	
-	
 	/* write output parameters */
-	*dict_index = dict_index_buffer;
-	*dict_data = dict_data_buffer;
+	*dict_ref = dict_buffer;
 	*dict_siz = entries;
-	*dict_bytes=bytes;
 #ifdef DBGDIC
 #define DICT_HEAD       ((struct dic_entry far * far *)dict_buffer)
 /*

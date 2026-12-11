@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -70,22 +69,23 @@
  * 0021	MGS		06/06/1996  	Changed file name from phvdef,c to ph_vdef.c
  * 0022 MGS     07/29/1996      Rolled back changed to the BR (breathiness parameter)
  * 0023 EDB     12/10/1996      Change kit_8[] breathness from 47 to 47-20
- * 0024 EAB     01/23/1997		Checked and modified gh and gf balance after vocal tract.
- * 0025	TQL		01/23/1997		Tuned the gains for code freeze.
- * 0026 TQL		02/20/1997		Tuned the gains for code freeze.
- * 0027 TQL		05/08/1997		Tuned the gains for code freeze.
- * 0028 EAB/CJL 08/14/1997      Hand tuned changes.
+ * 0024 EAB     1/23/97			Checked and modified gh and gf balance after vocal tract.
+ * 0025	TQL		01/23/97		Tuned the gains for code freeze.
+ * 0026 TQL		02/20/97		Tuned the gains for code freeze.
+ * 0027 TQL		05/08/97		Tuned the gains for code freeze.
+ * 0028 EAB/CJL 08/14/97        Hand tuned changes.
  * 0029 DR		09/30/1997		UK BUILD: copied from p_us_vdf.c 
  *								created 10/1
  * 0029 EAB		16/DEC/1997		Tuned 10 KHZ paul and betty for UK
- * 0030 EAB		12/29/1997		Tuned both 8K and 11K ALL voices for UK English 
- * 0031 EAB		1/29/1998		Refined tuning of frank and usrsula to make less "hot" 
+ * 0030 EAB		12/29/97		Tuned both 8K and 11K ALL voices for UK English 
+ * 0031 EAB		1/29/98			Refined tuning of frank and usrsula to make less "hot" 
 								reduce's each gv by 3db  gn of paul by 2 and  lowered the avergae
 								pitch for ursula from 240 (too high to 180) and slower  
 								and took 3db off of output gain multiplier for both. Bats 573
  * 0032 JAW     04/27/1998      Added default glottal speeds.
- * 0033 EAB 					Refined after tuning by Jenny 11/5/98
- * 0034 CAB		10/18/2000		Changed copyright info and formatted and edited comments
+ * 0034 EAB 	Refined after tuning by Jenny 11/5/98
+ * 0035 EAB		11/12/1999 Tuned EAB
+ * 0036 EAb		12/02/1999 Fixed Typo
  */
 
 /**********************************************************************/
@@ -96,7 +96,7 @@
 /* 
  * Actually means that we are running an integer vocal tract model.
  * In the MSVC++ environment, we define it on the compiler option
- * line as /D FP_VTM
+ * line as /D i386
  */
 
 /* Perfect Paul */
@@ -119,21 +119,21 @@ short                   paul_8[SPDEF] =
 	330,							   /* B5 (was 180, bandwidth in Hz of cascaded 5th formant) */
 	3350,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	3850,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	73,								   /* GF (gain of frication source in dB) */
 	68,								   /* GH (gain of aspiration source in dB) */
 	66,								   /* GV (gain of voicing source in dB ) */
 #else
 	68,								   /* GF (gain of frication source in dB) */
 	68,								   /* GH (gain of aspiration source in dB) */
-	66,								   /* GV (gain of voicing source in dB ) */
+	67,								   /* GV (gain of voicing source in dB ) */
 #endif
-	76,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	76,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	65,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	48,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	60,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	83,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	79,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	67,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	46,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	57,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	84,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	75,								   /* FT (f0-dependent spectral tilt in % of max)frm 75 to 90 for 10to8     */
 	18,								   /* BF (baseline f0 fall in Hz) */
 	0,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -141,7 +141,7 @@ short                   paul_8[SPDEF] =
 	18,								   /* HR (hat-pattern fundamental frequency rise in Hz, was 18) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-2 - 43 + 26,					   /* Output gain multiplier  */
 #endif
 /* PAUL */
@@ -167,21 +167,21 @@ short                   betty_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4100,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	72,								   /* GF (gain of frication source in dB) */
 	70,								   /* GH (gain of aspiration source in dB) */
 	66,								   /* GV (gain of voicing source in dB ) */
 #else
 	67,								   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
-	65,								   /* GV (gain of voicing source in dB ) */
+	67,								   /* GV (gain of voicing source in dB ) */
 #endif
-	75,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	72,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	71,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	80,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
 	54,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	54,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	74,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	51,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	72,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	75,								   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	80,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -189,7 +189,7 @@ short                   betty_8[SPDEF] =
 	14,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	20,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	0 - 35 + 18,					   /* Output gain multiplier  */
 #endif
   /* BETTY */
@@ -217,13 +217,13 @@ short                   harry_8[SPDEF] =
 	4000,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
 	72,								   /* GF (gain of frication source in dB) */
 	70,								   /* GH (gain of aspiration source in dB) */
-	65,								   /* GV (gain of voicing source in dB ) */
-	72,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	73,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	73,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	54,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	62,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	73,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	79,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	70,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	47,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	59,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	79,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	10,								   /* FT (f0-dependent spectral tilt in % of max) */
 	9,								   /* BF (baseline f0 fall in Hz) */
 	0,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -231,7 +231,7 @@ short                   harry_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-5 - 32 + 23,					   /* Output gain multiplier  */
 #endif
 	/* HARRY */
@@ -257,21 +257,21 @@ short                   frank_8[SPDEF] =
 	300,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	3500,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	4050,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	62,								   /* GF (gain of frication source in dB) */
 	62,								   /* GH (gain of aspiration source in dB) */
 	73,								   /* GV (gain of voicing source in dB ) */
 #else
 	62,								   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
-	66,								   /* GV (gain of voicing source in dB ) */
+	67,								   /* GV (gain of voicing source in dB ) */
 #endif
-	72,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	74,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	74,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	60,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	64,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	64,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	81,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	62,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	57,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	62,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	66,							   /* FT (f0-dependent spectral tilt in % of max) */
 	9,								   /* BF (baseline f0 fall in Hz) */
 	50,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -279,7 +279,7 @@ short                   frank_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	4 - 45 + 18-3,					   /* Output gain multiplier  */
 #endif
 	  /* FRANK */
@@ -307,21 +307,21 @@ short                   kit_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4450 + 3000,					   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	63,								   /* GF (gain of frication source in dB) */
 	70,								   /* GH (gain of aspiration source in dB) */
 	65,								   /* GV (gain of voicing source in dB ) */
 #else
 	69,								   /* GF (gain of frication source in dB) */
 	76,								   /* GH (gain of aspiration source in dB) */
-	64,								   /* GV (gain of voicing source in dB ) */
+	67,								   /* GV (gain of voicing source in dB ) */
 #endif
-	75,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	74,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	71,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	46,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	54,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	76,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	80,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	49,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	53,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	74,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	80,								   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	75,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -329,7 +329,7 @@ short                   kit_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	10 - 32 + 17,					   /* Output gain multiplier  */
 #endif
 	/* KIT */
@@ -355,21 +355,21 @@ short                   ursula_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4300,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	77,								   /* GF (gain of frication source in dB) */
 	70,								   /* GH (gain of aspiration source in dB) */
 	65,								   /* GV (gain of voicing source in dB ) */
 #else
 	74,								   /* GF (gain of frication source in dB) */
 	67,								   /* GH (gain of aspiration source in dB) */
-	65,								   /* GV (gain of voicing source in dB ) */
+	67,								   /* GV (gain of voicing source in dB ) */
 #endif
-	78,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	73,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	70,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	83,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
 	55,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	51,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	71,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	55,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	67,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	100,							   /* FT (f0-dependent spectral tilt in % of max) */
 	8,								   /* BF (baseline f0 fall in Hz) */
 	50,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -377,7 +377,7 @@ short                   ursula_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3 - 30 + 15-3,					   /* Output gain multiplier  */
 #endif
 	/* URSULA */
@@ -419,7 +419,7 @@ short                   rita_8[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	0,								   /* Output gain multiplier  */
 #endif
    /* RITA */
@@ -445,21 +445,21 @@ short                   rita_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4100,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	731,							   /* GF (gain of frication source in dB) */
 	70,								   /* GH (gain of aspiration source in dB) */
 	65,								   /* GV (gain of voicing source in dB ) */
 #else
 	67,								   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
-	66,								   /* GV (gain of voicing source in dB ) */
+	67,								   /* GV (gain of voicing source in dB ) */
 #endif
-	73,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	71,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	51,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	54,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	75,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	79,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	76,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	53,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	53,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	69,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	0,								   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	0,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -467,7 +467,7 @@ short                   rita_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1 - 32 + 18,					   /* Output gain multiplier  */
 #endif
 	 /* RITA */
@@ -496,13 +496,13 @@ short wendy_8[SPDEF] =
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
 	64,								   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
-	65,								   /* GV (gain of voicing source in dB ) */
-	75,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	74,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	87,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	76,								   /* G1 (gain of input to cascade 5th formant in dB) */
 	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	51,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	52,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	79,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	54,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	55,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	69,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	100,							   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	80,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -510,7 +510,7 @@ short wendy_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	1 - 26 + 18,					   /* Output gain multiplier  */
 #endif
 	   /* WENDY */
@@ -538,13 +538,13 @@ short dennis_8[] =
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
 	72,								   /* GF (gain of frication source in dB) */
 	62,								   /* GH (gain of aspiration source in dB) */
-	62,								   /* GV (gain of voicing source in dB ) */
-	74,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	78,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	74,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	56,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	58,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	78,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	87,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	75,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	78,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	49,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	60,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	72,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	100,							   /* FT (f0-dependent spectral tilt in % of max) */
 	9,								   /* BF (baseline f0 fall in Hz) */
 	70,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -552,7 +552,7 @@ short dennis_8[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-10 - 22 + 23,					   /* Output gain multiplier  */
 #endif
 	   /* DENNIS */
@@ -586,12 +586,12 @@ short         paul[SPDEF] =
 	3850,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
     69,                                /* GF (gain of frication source in dB) */
     68,                                /* GH (gain of aspiration source in dB) */
-	64,								   /* GV (gain of voicing source in dB ) */
-	68,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	65,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	70,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	73,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	70,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	59,								   /* G2 (gain of input to cascade 4th formant in dB) */
 	54,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	62,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	63,								   /* G4 (gain of input to cascade 2nd formant in dB) */
 	84,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	75,								   /* FT (f0-dependent spectral tilt in % of max) */
 	18,								   /* BF (baseline f0 fall in Hz) */
@@ -600,7 +600,7 @@ short         paul[SPDEF] =
 	18,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 /* PAUL  */
@@ -628,13 +628,13 @@ short                   betty[SPDEF] =
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
         69,                                                                /* GF (gain of frication source in dB) */
         67,                                                                /* GH (gain of aspiration source in dB) */
-	66,								   /* GV (gain of voicing source in dB ) */
-	69,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	66,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	71,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	54,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	58,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	74,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	73,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	69,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	74,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	50,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	60,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	72,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	75,								   /* FT (f0-dependent spectral tilt in % of max) */
 	40,								   /* BF (baseline f0 fall in Hz) */
 	80,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -642,7 +642,7 @@ short                   betty[SPDEF] =
 	10,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	20,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
  /* BETTY */
@@ -670,13 +670,13 @@ short                   harry[SPDEF] =
 	4000,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
     69,                                /* GF (gain of frication source in dB) */
     68,                                /* GH (gain of aspiration source in dB) */
-	66,								   /* GV (gain of voicing source in dB ) */
-	71,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	64,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	70,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	50,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	65,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	75,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	72,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	73,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	60,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	53,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	61,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	82,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	60,								   /* FT (f0-dependent spectral tilt in % of max) */
 	9,								   /* BF (baseline f0 fall in Hz) */
 	0,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -684,7 +684,7 @@ short                   harry[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 	/* HARRY */
@@ -713,12 +713,12 @@ short                   frank[SPDEF] =
 	/* complaints that whisper voice sometimes overload-dropped source  2db for Wendy doctor and frank on all sources */
 	68,								   /* GF (gain of frication source in dB) */
 	68,								   /* GH (gain of aspiration source in dB) */
-	69,								   /* GV (gain of voicing source in dB ) */
-	69,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	72,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	60,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	58,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	70,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	75,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	76,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	61,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	57,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	66,								   /* G4 (gain of input to cascade 2nd formant in dB) */
     79,                                /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	80,							   /* FT (f0-dependent spectral tilt in % of max) */
 	9,								   /* BF (baseline f0 fall in Hz) */
@@ -727,7 +727,7 @@ short                   frank[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	3-3,								   /* Output gain multiplier  */
 #endif
 	  /* FRANK */
@@ -756,20 +756,20 @@ short                   kit[SPDEF] =
 	68,								   /* GF (gain of frication source in dB) */
 	70,								   /* GH (gain of aspiration source in dB) */
 	66,								   /* GV (gain of voicing source in dB ) */
-	68,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	72,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	73,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	70,								   /* G1 (gain of input to cascade 5th formant in dB) */
 	69,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	53,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	52,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	68,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
-	75,								   /* FT (f0-dependent spectral tilt in % of max) */
+	56,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	56,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	62,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	80,								   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	75,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
 	50,								   /* QU (quickness of larynx gestures in % of max quickness) */
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 	   /* KIT */
@@ -797,13 +797,13 @@ short                   ursula[SPDEF] =
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
     68,                                                              /* GF (gain of frication source in dB) */
     67,                                                                /* GH (gain of aspiration source in dB) */
-	65,								   /* GV (gain of voicing source in dB ) */
-	70,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	71,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	52,								   /* G2 (gain of input to cascade 4th formant in dB) */
-    62,                                /* G3 (gain of input to cascade 3rd formant in dB) */
-	77,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	71,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	76,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	69,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	75,								   /* G2 (gain of input to cascade 4th formant in dB) */
+    53,                                /* G3 (gain of input to cascade 3rd formant in dB) */
+	62,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	69,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	75, 							   /* FT (f0-dependent spectral tilt in % of max) */
 	8,								   /* BF (baseline f0 fall in Hz) */
 	50,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -811,7 +811,7 @@ short                   ursula[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	0-3,								   /* Output gain multiplier  */
 #endif
 	/* URSULA */
@@ -839,13 +839,13 @@ short                   rita[SPDEF] =
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
     68,                                                              /* GF (gain of frication source in dB) */
     68,                                                                /* GH (gain of aspiration source in dB) */
-	68,								   /* GV (gain of voicing source in dB ) */
-	70,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	70,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	68,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	55,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	74,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	69,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	71,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	48,								   /* G3 (gain of input to cascade 3rd formant in dB) */
 	62,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	71,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	74,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	0,								   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	0,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -853,7 +853,7 @@ short                   rita[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
   /* RITA */
@@ -882,13 +882,13 @@ short                   wendy[SPDEF] =
 	/* complaints that whisper voice sometimes overload-dropped source  2db for Wendy doctor and frank */
 	70,								   /* GF (gain of frication source in dB) */
 	68,								   /* GH (gain of aspiration source in dB) */
-	69,							   /* GV (gain of voicing source in dB ) */
-	69,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	67,							   /* GV (gain of voicing source in dB ) */
+	80,								   /* GN (gain of input to cascade nasal pole pair in dB) */
 	69,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	62,								   /* G2 (gain of input to cascade 4th formant in dB) */
-	57,								   /* G3 (gain of input to cascade 3rd formant in dB) */
-	57,								   /* G4 (gain of input to cascade 2nd formant in dB) */
-	80,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
+	72,								   /* G2 (gain of input to cascade 4th formant in dB) */
+	54,								   /* G3 (gain of input to cascade 3rd formant in dB) */
+	64,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	69,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	100,							   /* FT (f0-dependent spectral tilt in % of max) */
 	0,								   /* BF (baseline f0 fall in Hz) */
 	80,								   /* LX (lax folds adjacent to voiceless sound -> breathiness) */
@@ -896,7 +896,7 @@ short                   wendy[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	6,								   /* Output gain multiplier  */
 #endif
    /* WENDY */
@@ -925,12 +925,12 @@ short                   dennis[] =
 	/* complaints that whisper voice sometimes overload-dropped source  2db for Wendy doctor and frank */
 	65,								   /* GF (gain of frication source in dB) */
 	65,								   /* GH (gain of aspiration source in dB) */
-	68,								   /* GV (gain of voicing source in dB ) */
-	69,								   /* GN (gain of input to cascade nasal pole pair in dB) */
-	78,								   /* G1 (gain of input to cascade 5th formant in dB) */
-	60,								   /* G2 (gain of input to cascade 4th formant in dB) */
-    56,                                /* G3 (gain of input to cascade 3rd formant in dB) */
-	62,								   /* G4 (gain of input to cascade 2nd formant in dB) */
+	67,								   /* GV (gain of voicing source in dB ) */
+	78,								   /* GN (gain of input to cascade nasal pole pair in dB) */
+	76,								   /* G1 (gain of input to cascade 5th formant in dB) */
+	61,								   /* G2 (gain of input to cascade 4th formant in dB) */
+    58,                                /* G3 (gain of input to cascade 3rd formant in dB) */
+	60,								   /* G4 (gain of input to cascade 2nd formant in dB) */
 	78,								   /* LO (Loudness, gain input to cascade 1st formant in dB) */
 	60,							   /* FT (f0-dependent spectral tilt in % of max) */
 	 9,								   /* BF (baseline f0 fall in Hz) */
@@ -939,7 +939,7 @@ short                   dennis[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 /* DENNIS */

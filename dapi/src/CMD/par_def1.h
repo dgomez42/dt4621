@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -41,8 +40,6 @@
  *  						also add a parser_flag in return_value structure.
  *	009	MGS		06/08/1998	Added phTTS to return value structure for File loading
  *	010	GL		10/14/1998	BATS#771 reduce PAR_MIN_INPUT_SIZE to 3 for non-MSDOS
- *	011	MGS		12/13/2000	Increased the size of the buffers for the parser
- *  012	CAB		01/19/2001	Fixed copyright info
  *
  */
 
@@ -57,13 +54,13 @@
 #ifdef PRINTFDEBUG
 #define printf WINprintf
 #endif
-#define PAR_MAX_INPUT_ARRAY			900
-#define PAR_MAX_OUTPUT_ARRAY		900
+#define PAR_MAX_INPUT_ARRAY			500
+#define PAR_MAX_OUTPUT_ARRAY		500
 #define PAR_MAX_RULE_LENGTH			300
 #define PAR_ROLLING_STOP_VALUE      300
 #else
-#define PAR_MAX_INPUT_ARRAY			600
-#define PAR_MAX_OUTPUT_ARRAY		600
+#define PAR_MAX_INPUT_ARRAY			300
+#define PAR_MAX_OUTPUT_ARRAY		300
 #define PAR_MAX_RULE_LENGTH			200
 #define PAR_ROLLING_STOP_VALUE      200
 #endif

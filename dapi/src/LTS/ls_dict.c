@@ -1,21 +1,20 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
+ *                           Copyright (c)                              
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.    
  *    © SMART Modular Technologies 1999. All rights reserved.    
- *	  Copyright © 2000 Force Computers, a Solectron Company. All rights reserved.
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                    
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:	ls_dict.c
@@ -68,13 +67,6 @@
  * 030	GL		12/17/1998		BATS#846 add say_fletter mode to skip control character 
  * 031	MGS		08/22/1999		Change #ifdef LTS_DEBUG to #if LTS_DEBUG because of VMS debugging code
  *								that was turned on by accident
- * 032  NAL		05/05/2000		2-byte phonemes are recognized for multilang phoneme set
- * 033	MGS		06/12/2000		dictionary reduction
- * 034	NAL		07/25/2000		Call to ls_sapi_find_word added for SAPI5
- * 035	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 025 	CAB		10/16/2000		Added copyright info
- * 026	MGS		11/06/2000		Fixed foreign language words in the user dictioanry
- * 027	MGS		01/11/2001		Added Foreigh langauge dictioanry
  ***********************************************************************************/
  
 /*  #define DICDEBUG */
@@ -86,11 +78,6 @@
 #include <stdlib.h>
 #endif
 
-#ifdef SAPI5DECTALK
-extern int ls_sapi_find_word(LPTTS_HANDLE_T phTTS, unsigned char *, short);
-#endif
-
-
 /*
  *  find a word in the dictionary ...
  */
@@ -98,7 +85,7 @@ extern int ls_sapi_find_word(LPTTS_HANDLE_T phTTS, unsigned char *, short);
 /*
  * dictionary private lookup areas ...
  */
-/*
+/*
  *	Function Name:	
  *		ls_dict_blook
  *
@@ -120,7 +107,7 @@ int ls_dict_blook(LPTTS_HANDLE_T phTTS,LETTER *llp,LETTER *rlp,int type)
 	unsigned char  __far *str_end;                                      
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PLTS_T pLts_t = phTTS->pLTSThreadData;
-	
+
 	/*
 	 *  if this is a single character lookup, do it quickly since we usually have
 	 *  a lot of them to do ...
@@ -138,15 +125,6 @@ int ls_dict_blook(LPTTS_HANDLE_T phTTS,LETTER *llp,LETTER *rlp,int type)
 		if((UDICT_ENTRY != 0) && (ls_dict_ufind_word(phTTS,0,0) == HIT))
 #else
 		if((UDICT_ENTRY != 0) && (ls_dict_ufind_word(phTTS,0) == HIT))
-#endif
-		{
-			return(pLts_t->hit_type);
-		}
-		// use 2 for foreign lang
-#ifdef GERMAN
-		if((FDICT_ENTRY != 0) && (ls_dict_ufind_word(phTTS,2,0) == HIT))
-#else
-		if((FDICT_ENTRY != 0) && (ls_dict_ufind_word(phTTS,2) == HIT))
 #endif
 		{
 			return(pLts_t->hit_type);
@@ -270,70 +248,6 @@ int ls_dict_blook(LPTTS_HANDLE_T phTTS,LETTER *llp,LETTER *rlp,int type)
 		}
 	}
 
-	if(FDICT_ENTRY != 0)
-	{
-		if(type == FABBREV)
-		{
-			pLts_t->comp_str[i] = '.';
-			pLts_t->comp_str[i+1] = 0;
-			str_end = &pLts_t->comp_str[i];
-#ifdef GERMAN
-			if(ls_dict_ufind_word(phTTS,2,0) == HIT)
-#else
-			if(ls_dict_ufind_word(phTTS,2) == HIT)
-#endif
-			{
-				/* restore the original word structure */
-				pLts_t->comp_str[i] = 0;
-				str_end = &pLts_t->comp_str[i-1];
-				pLts_t->hit_type = ABBREV;
-
-#ifdef DICDEBUG
-				printf("*");
-#endif /*DICDEBUG*/
-				return(pLts_t->hit_type);
-			}
-			else
-			{
-				/* restore the original word structure */
-				/* Try again without the period. */
-				pLts_t->comp_str[i] = 0;
-				str_end = &pLts_t->comp_str[i-1];
-#ifdef GERMAN
-				if(ls_dict_ufind_word(phTTS,2,0) == HIT)
-#else
-				if(ls_dict_ufind_word(phTTS,2) == HIT)
-#endif
-				{
-					pLts_t->hit_type = HIT;
-
-#ifdef DICDEBUG
-					printf("*");
-#endif /*DICDEBUG*/
-					return(pLts_t->hit_type);
-				}
-			}
-		}
-		else
-		{
-#ifdef GERMAN
-			if(ls_dict_ufind_word(phTTS,2,0) == HIT)
-#else
-			if(ls_dict_ufind_word(phTTS,2) == HIT)
-#endif
-			{
-				pLts_t->hit_type = HIT;
-
-#ifdef DICDEBUG
-				printf("*");
-#endif /*DICDEBUG*/
-				return(pLts_t->hit_type);
-			}
-		}
-	}
-
-
-
 	/*
 	   GL 09/25/1997 use same ufind_word() rouitne for abbr. dictionary search except passing
 	   1 for second argument
@@ -426,13 +340,6 @@ int ls_dict_blook(LPTTS_HANDLE_T phTTS,LETTER *llp,LETTER *rlp,int type)
 		return(MISS);
 #endif
 
-
-#ifdef SAPI5DECTALK
-    if(ls_sapi_find_word(phTTS, pLts_t->comp_str, 0) == HIT)
-		return  HIT;
-#endif
-
-
 #ifdef GERMAN
 	if(ls_dict_find_word(phTTS,0) == MISS)
 #else
@@ -453,7 +360,7 @@ int ls_dict_blook(LPTTS_HANDLE_T phTTS,LETTER *llp,LETTER *rlp,int type)
 	}
 	return(pLts_t->hit_type);
 }
-/*
+/*
  *	Function Name:	
  *		ls_dict_find_word
  *
@@ -712,10 +619,6 @@ int ls_dict_find_word(LPTTS_HANDLE_T phTTS)
 		ls_util_send_phone(phTTS,PPSTART);
 	if((((pent->fc & VPHRASE) == VPHRASE) || (pent->fc == FC_VERB)) && pLts_t->no_pars == FALSE)
 		ls_util_send_phone(phTTS,VPSTART);
-#ifdef GWMICRO
-	if (pLts_t->hit_type==ABBREV)
-		return(HIT);
-#endif
 #ifdef GERMAN
 	for(localoff += 1;pent->text[localoff+nosend] != '\0';localoff++)
 #else
@@ -738,7 +641,7 @@ int ls_dict_find_word(LPTTS_HANDLE_T phTTS)
 } /* ls_dict_find_word(phTTS) */
 
 
-/*
+/*
  *	Function Name:	
  *		ls_dict_dlook
  *
@@ -812,7 +715,7 @@ int ls_dict_dlook(LPTTS_HANDLE_T phTTS,long index,int *pLocaloff,struct dic_entr
 		return(LOOK_LOWER);
 	}
 	
-	*ppent = (struct dic_entry far *)DICT_ACCESS(index);
+	*ppent = (struct dic_entry far *)DICT_HEAD[index];
 	pLts_t->hit_type = HIT;                                                   
 	
 	/* debug switch */
@@ -835,13 +738,11 @@ int ls_dict_dlook(LPTTS_HANDLE_T phTTS,long index,int *pLocaloff,struct dic_entr
 	{
 		if(pLts_t->comp_str[i] == '\0')
 		{
-//#ifndef GWMICRO
 			if(pLts_t->abbrev_look && ((*ppent)->text[i] == '.') && ((*ppent)->text[i+1]) == '\0')
 			{
 				pLts_t->hit_type = ABBREV;
 				break;
 			}
-//#endif
 	/* debug switch */
 	if (DT_DBG(LTS_DBG,0x010))
 	{
@@ -958,7 +859,7 @@ int ls_dict_dlook(LPTTS_HANDLE_T phTTS,long index,int *pLocaloff,struct dic_entr
 #endif /*DICDEBUG*/
 	return(LOOK_HIGHER);
 }
-/*
+/*
  *	Function Name:	
  *		ls_dict_where_to_look
  *
@@ -1075,11 +976,9 @@ int ls_dict_ufind_word(LPTTS_HANDLE_T phTTS,short abbr)
 	pKsd_t = phTTS->pKernelShareData;
 	first = 0;							/* 0 is the bottom */
 	if (abbr == 0)
-		last  =	UDICT_ENTRY - 1;		 	/* max number of entries */
-	else if (abbr==2)
-		last=FDICT_ENTRY-1;
+	last  =	UDICT_ENTRY - 1;		 	/* max number of entries */
 	else
-		last  =	ADICT_ENTRY - 1;		 	/* max number of entries */
+	last  =	ADICT_ENTRY - 1;		 	/* max number of entries */
 
 	while (first <= last)				/* search until list is empty */
 	{
@@ -1117,7 +1016,7 @@ int ls_dict_ufind_word(LPTTS_HANDLE_T phTTS,short abbr)
 }
 
 /* end of 19-JAN-1995 code */
-/*
+/*
  *	Function Name:	
  *		ls_dict_user_dict_look
  *
@@ -1146,8 +1045,6 @@ int ls_dict_user_dict_look(LPTTS_HANDLE_T phTTS,long uindex,short abbr)
 {
     char _far *ent;
     int     i; 
-	short temp;
-	int two_byte_phon = 0;
 	PKSD_T pKsd_t;
 	PLTS_T pLts_t;
 	pKsd_t = phTTS->pKernelShareData;
@@ -1158,17 +1055,13 @@ int ls_dict_user_dict_look(LPTTS_HANDLE_T phTTS,long uindex,short abbr)
 #ifdef MSDOS
 		if (abbr == 0)
         	ent = UDICT_HEAD[uindex];
-		else if (abbr==2)
-        	ent = FDICT_HEAD[uindex];
         else
         	ent = ADICT_HEAD[uindex];
 #else
 		if (abbr == 0)
-			ent = ((struct dic_entry *) UDICT_ACCESS(uindex))->text;
-		else if (abbr==2)
-			ent = ((struct dic_entry *) FDICT_ACCESS(uindex))->text;
+        	ent = UDICT_HEAD[uindex]->text;
 		else
-			ent = ((struct dic_entry *) ADICT_ACCESS(uindex))->text;
+        	ent = ADICT_HEAD[uindex]->text;
 #endif
 	/*	pLts_t->hit_type=HIT; */
 #ifdef DICDEBUG
@@ -1182,11 +1075,11 @@ int ls_dict_user_dict_look(LPTTS_HANDLE_T phTTS,long uindex,short abbr)
 		if(pLts_t->comp_str[i] == '\0')
 		{   
 #ifdef DICDEBUG
-			printf("leaving ls_dict_user_dict_look lower 1\n");
+				printf("leaving ls_dict_user_dict_look lower 1\n");
 #endif
 			return(LOOK_LOWER);
 		}
-		if(IS_LOWER(ent[i])  && (pLts_t->comp_str[i] == ls_upper[(int)ent[i]]))
+		if(IS_LOWER(ent[i])  && (pLts_t->comp_str[i] == ls_upper[ent[i]]))
 			continue;                       
 #ifdef DICDEBUG
 		printf("leaving ls_dict_user_dict_look  where to look\n");
@@ -1200,26 +1093,8 @@ int ls_dict_user_dict_look(LPTTS_HANDLE_T phTTS,long uindex,short abbr)
 #else
 		for(i += 1;ent[i] != 0x00;i++)
 #endif
-		{
-			if((unsigned char)(ent[i]) == 0xFF)
-			{
-				two_byte_phon = 1;
-				continue;
-			}
-			if(two_byte_phon)
-			{
-				temp = ((short)(ent[i])<<PSFONT);
-				i++;
-				temp += (short)(ent[i]);
-				ls_util_send_phone(phTTS,temp);
-			}
-			else
-			{
 			/* Use the correct ls_util_send_phone routine based on language being compiled */
-				ls_util_send_phone(phTTS,ent[i]);
-			}
-		}
-		two_byte_phon = 0;
+			ls_util_send_phone(phTTS,ent[i]);
 #ifdef DICDEBUG
 		printf("leaving ls_dict_user_dict_look hit\n");
 #endif /*DICDEBUG*/
@@ -1230,7 +1105,7 @@ int ls_dict_user_dict_look(LPTTS_HANDLE_T phTTS,long uindex,short abbr)
 #endif
 	return(LOOK_HIGHER);
 }
-/*
+/*
  *	Function Name:	
  *		ls_dict_where_to_ulook
  *
@@ -1258,7 +1133,7 @@ int ls_dict_where_to_ulook(PLTS_T pLts_t,char far *ent)
 #endif
 	for(i=0;pLts_t->comp_str[i];i++)
 	{
-		pivot_char = ls_upper[(int)ent[i]];
+		pivot_char = ls_upper[ent[i]];
 		if(ls_upper[pLts_t->comp_str[i]] != pivot_char)
 			break;
 	}
@@ -1311,18 +1186,18 @@ long DictionaryHit(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 	last = DICT_ENTRY - 1;
 	mid = last >> 1;
 
-	if (strcmp(entry->text, DICT_ACCESS(first)->text) == 0)
+	if (strcmp(entry->text, DICT_HEAD[first]->text) == 0)
 		return first; /* a form of the word is in the dictionary */
 
-	if (strcmp(entry->text, DICT_ACCESS(last)->text) == 0)
+	if (strcmp(entry->text, DICT_HEAD[last]->text) == 0)
 		return last; /* a form of the word is in the dictionary */
 
 	/* first we check to see if the entry is not within the range of the current entries */
-	strcpy(pLts_t->comp_str, DICT_ACCESS(first)->text);
+	strcpy(pLts_t->comp_str, DICT_HEAD[first]->text);
 	if (ls_dict_where_to_look(phTTS, entry) == LOOK_HIGHER)
 		return -1;
 
-	strcpy(pLts_t->comp_str, DICT_ACCESS(last)->text);
+	strcpy(pLts_t->comp_str, DICT_HEAD[last]->text);
 	if (ls_dict_where_to_look(phTTS, entry) == LOOK_LOWER)
 		return -1;
 
@@ -1330,7 +1205,7 @@ long DictionaryHit(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 
 	while ((last - first) >> 1 != 0)
 	{
-		strcpy(pLts_t->comp_str, DICT_ACCESS(mid)->text);
+		strcpy(pLts_t->comp_str, DICT_HEAD[mid]->text);
 		temp = ls_dict_where_to_look(phTTS, entry);
 		if (strcmp(entry->text, pLts_t->comp_str) == 0)
 			return mid; /* a form of the word is in the dictionary */
@@ -1378,7 +1253,7 @@ MMRESULT DumpDictionary(LPTTS_HANDLE_T phTTS, char *filename)
 	fprintf(outfile, "Total dictionary entries: %d\n\n", DICT_ENTRY);
 	for (lcv = 0; lcv < DICT_ENTRY; lcv++)
 	{
-		for (phoneme_ptr = DICT_ACCESS(lcv)->text + (strlen(DICT_ACCESS(lcv)->text) + 1), lcv2 = 0;
+		for (phoneme_ptr = DICT_HEAD[lcv]->text + (strlen(DICT_HEAD[lcv]->text) + 1), lcv2 = 0;
 			 *phoneme_ptr != '\0'; phoneme_ptr++, lcv2++)
 		{
 			arpabet_ph[lcv2 * 2]     = pKsd_t->arpabet[(*phoneme_ptr) * 2];
@@ -1386,13 +1261,13 @@ MMRESULT DumpDictionary(LPTTS_HANDLE_T phTTS, char *filename)
 			ascky_ph[lcv2]           = pKsd_t->ascky[*phoneme_ptr];
 		}
 		arpabet_ph[lcv2 * 2] = ascky_ph[lcv2] = '\0';
-		fprintf(outfile, "%s, %s, %s,", DICT_ACCESS(lcv)->text, arpabet_ph, ascky_ph);
-		if (DICT_ACCESS(lcv)->fc)
+		fprintf(outfile, "%s, %s, %s,", DICT_HEAD[lcv]->text, arpabet_ph, ascky_ph);
+		if (DICT_HEAD[lcv]->fc)
 		{
 			fc_mask = 1;
 			for (lcv2 = 0; lcv2 < 32; lcv2++)
 			{
-				if (DICT_ACCESS(lcv)->fc & fc_mask)
+				if (DICT_HEAD[lcv]->fc & fc_mask)
 					fprintf(outfile, "%s", form_class_strings[lcv2]);
 				fc_mask *= 2;
 			}
@@ -1438,18 +1313,18 @@ long UserDictionaryHit(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 	last = UDICT_ENTRY - 1;
 	mid = last >> 1;
 
-	if (strcmp(entry->text, UDICT_ACCESS(first)->text) == 0)
+	if (strcmp(entry->text, UDICT_HEAD[first]->text) == 0)
 		return first; /* a form of the word is in the dictionary */
 
-	if (strcmp(entry->text, UDICT_ACCESS(last)->text) == 0)
+	if (strcmp(entry->text, UDICT_HEAD[last]->text) == 0)
 		return last; /* a form of the word is in the dictionary */
 
 	/* first we check to see if the entry is not within the range of the current entries */
-	strcpy(pLts_t->comp_str, UDICT_ACCESS(first)->text);
+	strcpy(pLts_t->comp_str, UDICT_HEAD[first]->text);
 	if (ls_dict_where_to_ulook(pLts_t, entry->text) == LOOK_HIGHER)
 		return -1;
 
-	strcpy(pLts_t->comp_str, UDICT_ACCESS(last)->text);
+	strcpy(pLts_t->comp_str, UDICT_HEAD[last]->text);
 	if (ls_dict_where_to_ulook(pLts_t, entry->text) == LOOK_LOWER)
 		return -1;
 
@@ -1457,7 +1332,7 @@ long UserDictionaryHit(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 
 	while ((last - first) >> 1 != 0)
 	{
-		strcpy(pLts_t->comp_str, UDICT_ACCESS(mid)->text);
+		strcpy(pLts_t->comp_str, UDICT_HEAD[mid]->text);
 		temp = ls_dict_where_to_ulook(pLts_t, entry->text);
 		if (strcmp(entry->text, pLts_t->comp_str) == 0)
 			return mid; /* a form of the word is in the dictionary */
@@ -1503,16 +1378,15 @@ MMRESULT DumpUserDictionary(LPTTS_HANDLE_T phTTS, char *filename)
 	fprintf(outfile, "Total user dictionary entries: %d\n\n", UDICT_ENTRY);
 	for (lcv = 0; lcv < UDICT_ENTRY; lcv++)
 	{
-		for (phoneme_ptr = UDICT_ACCESS(lcv)->text + (strlen(UDICT_ACCESS(lcv)->text) + 1), 
+		for (phoneme_ptr = UDICT_HEAD[lcv]->text + (strlen(UDICT_HEAD[lcv]->text) + 1), 
 			 lcv2 = 0; *phoneme_ptr != '\0'; phoneme_ptr++, lcv2++)
 		{
 			arpabet_ph[lcv2 * 2]     = pKsd_t->arpabet[(*phoneme_ptr) * 2];
 			arpabet_ph[lcv2 * 2 + 1] = pKsd_t->arpabet[(*phoneme_ptr) * 2 + 1];
 			ascky_ph[lcv2]           = pKsd_t->ascky[*phoneme_ptr];
 		}
-		arpabet_ph[lcv2 * 2] ='\0';
-		ascky_ph[lcv2] = '\0';
-		fprintf(outfile, "%s, %s, %s\n", UDICT_ACCESS(lcv)->text, arpabet_ph, ascky_ph);
+		arpabet_ph[lcv2 * 2] = ascky_ph[lcv2] = '\0';
+		fprintf(outfile, "%s, %s, %s\n", UDICT_HEAD[lcv]->text, arpabet_ph, ascky_ph);
 	}
 
 	fclose(outfile);
@@ -1532,7 +1406,7 @@ MMRESULT DumpUserDictionary(LPTTS_HANDLE_T phTTS, char *filename)
 /*********************************************************************************************/
 void *UserDictionaryHead(PKSD_T pKsd_t)
 {
-	return (void *) ((long) UDICT_INDEX );
+	return (void *) ((long) UDICT_HEAD - 4);
 }
 
 
@@ -1583,7 +1457,9 @@ MMRESULT AddUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 	int temp;
 	long dict_bytes, new_size, end_addr, bytes_to_scoot;
 	int entry_size;
+	void *old_addr;
 	long modifier; /* for shifting entry addresses after the dictionary has been reallocated */
+	int lcv; /* loop-control variable */
 
 
 	pKsd_t = phTTS->pKernelShareData;
@@ -1592,30 +1468,23 @@ MMRESULT AddUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 	last = UDICT_ENTRY - 1;
 	mid = last >> 1;
 
-	if (UDICT_INDEX == NULL)
+	if (UDICT_HEAD == NULL)
 	{
 		/* The user dictionary does not exist, so we must create it. */
 		entry_size = GetUserEntrySize(entry);
-		dict_bytes = 4 + entry_size; /* 4 bytes for dict_bytes, 4 bytes for the pointer */
-
+		dict_bytes = 8 + entry_size; /* 4 bytes for dict_bytes, 4 bytes for the pointer */
 #if (defined WIN32) && (!defined UNDER_CE)
-		if (!(UDICT_INDEX = (S32 *) mallocLock(4)))
+		if (!(UDICT_HEAD = (void *) mallocLock(dict_bytes)))
 #else
-		if (!(UDICT_INDEX = (S32 *) malloc(4)))
+		if (!(UDICT_HEAD = (void *) malloc(dict_bytes)))
 #endif
 			return MMSYSERR_NOMEM;
-#if (defined WIN32) && (!defined UNDER_CE)
-		if (!(UDICT_DATA = (unsigned char *) mallocLock(entry_size)))
-#else
-		if (!(UDICT_DATA = (unsigned char *) malloc(entry_size)))
-#endif
-			return MMSYSERR_NOMEM;
+		UDICT_HEAD = (void *) ((long) UDICT_HEAD + 4);
 
-		UDICT_INDEX[0]=-4;
-			
-		memcpy((unsigned char *)&(UDICT_DATA[0]), entry->text, entry_size);
-		UDICT_ENTRY=1;
-		UDICT_BYTES=entry_size;
+		*((long *) UserDictionaryHead(pKsd_t)) = dict_bytes;
+		UDICT_HEAD[0] = (struct dic_entry *) UDICT_HEAD;
+		memmove((void *) ((long) UDICT_HEAD + sizeof(void *)), entry->text, entry_size);
+		UDICT_ENTRY++;
 #if LTS_DEBUG
 		{
 			char szTemp[256];
@@ -1628,26 +1497,26 @@ MMRESULT AddUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 		return MMSYSERR_NOERROR;	
 	}
 
-	if (strcmp(entry->text, UDICT_ACCESS(first)->text) == 0)
+	if (strcmp(entry->text, UDICT_HEAD[first]->text) == 0)
 		return MMSYSERR_ERROR; /* a form of the word is already in the dictionary */
 
-	if (strcmp(entry->text, UDICT_ACCESS(last)->text) == 0)
+	if (strcmp(entry->text, UDICT_HEAD[last]->text) == 0)
 		return MMSYSERR_ERROR; /* a form of the word is already in the dictionary */
 
 	/* first we check to see if the new entry is not within the range of the current entries */
-	strcpy(pLts_t->comp_str, UDICT_ACCESS(first)->text);
+	strcpy(pLts_t->comp_str, UDICT_HEAD[first]->text);
 	if (ls_dict_where_to_ulook(pLts_t, entry->text) == LOOK_HIGHER)
 		index = 0;
 	else
 	{
-		strcpy(pLts_t->comp_str, UDICT_ACCESS(last)->text);
+		strcpy(pLts_t->comp_str, UDICT_HEAD[last]->text);
 		if (ls_dict_where_to_ulook(pLts_t, entry->text) == LOOK_LOWER)
 			index = last + 1;
 		else /* do a binary search to figure out where the new entry belongs */
 		{
 			while ((last - first) >> 1 != 0)
 			{
-				strcpy(pLts_t->comp_str, UDICT_ACCESS(mid)->text);
+				strcpy(pLts_t->comp_str, UDICT_HEAD[mid]->text);
 				temp = ls_dict_where_to_ulook(pLts_t, entry->text);
 				if (strcmp(entry->text, pLts_t->comp_str) == 0)
 					return MMSYSERR_ERROR; /* a form of the word is already in the dictionary
@@ -1668,34 +1537,32 @@ MMRESULT AddUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 	}
 
 	/* figure out the new size of the dictionary */
-	dict_bytes = UDICT_BYTES;
+	dict_bytes = *((long *) UserDictionaryHead(pKsd_t));
 	entry_size = GetUserEntrySize(entry);
-	new_size = dict_bytes + entry_size;
+	new_size = dict_bytes + sizeof(void *) + entry_size;
 
 	/* reallocate the dictionary */
 
+	old_addr = UserDictionaryHead(pKsd_t);
+
+	UDICT_HEAD = UserDictionaryHead(pKsd_t);
+
 #if defined (WIN32) && !defined (UNDER_CE)
 	//tek 18jun98 this is inconsistent; use reallocLock.
-	if ((UDICT_INDEX = reallocLock(UDICT_INDEX, (UDICT_ENTRY+1) * sizeof(S32))) == NULL)
+	if ((UDICT_HEAD = reallocLock(UDICT_HEAD, new_size)) == NULL)
 	{
+		UDICT_HEAD = (void *) ((long) UDICT_HEAD + 4);
 		return MMSYSERR_NOMEM;
 	}
-	if ((UDICT_DATA = reallocLock(UDICT_DATA, new_size)) == NULL)
-	{
-		return MMSYSERR_NOMEM;
-	}
-
 #else
-	if ((UDICT_INDEX = realloc(UDICT_INDEX, (UDICT_ENTRY+1) * sizeof(S32))) == NULL)
+	if ((UDICT_HEAD = realloc(UDICT_HEAD, new_size)) == NULL)
 	{
+		UDICT_HEAD = (void *) ((long) UDICT_HEAD + 4);
 		return MMSYSERR_NOMEM;
 	}
-	if ((UDICT_DATA = realloc((unsigned char *)UDICT_DATA, new_size)) == NULL)
-	{
-		return MMSYSERR_NOMEM;
-	}
-
 #endif
+
+	UDICT_HEAD = (void *) ((long) UDICT_HEAD + 4);
 
 #if LTS_DEBUG
 		{
@@ -1706,26 +1573,35 @@ MMRESULT AddUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 		}
 #endif //LTS_DEBUG
 
-	modifier = 0;
+	if (UserDictionaryHead(pKsd_t) == old_addr)
+		modifier = 0;
+	else /* had to move it */
+		modifier = (long) UserDictionaryHead(pKsd_t) - (long) old_addr;
 
 	/* get the address of the last byte of the dictionary */
-	end_addr = dict_bytes;
+	end_addr = ((long) UserDictionaryHead(pKsd_t) + dict_bytes) - 1;
 
 	/* put entry at end of dictionary */
-	memcpy( (unsigned char *)&(UDICT_DATA[end_addr]), entry->text, entry_size);
+	memmove((void *) (end_addr + 1 + sizeof(void *)), entry->text, entry_size);
 
-	bytes_to_scoot = (UDICT_ENTRY-index)*sizeof(S32);
-
-	memmove(&UDICT_INDEX[index+1] , &UDICT_INDEX[index],
+	bytes_to_scoot = (end_addr - (long) &UDICT_HEAD[index]) + 1;
+	memmove((void *) ((long) &UDICT_HEAD[index] + sizeof(void *)), &UDICT_HEAD[index],
 			bytes_to_scoot);
 
 	/* fix up pointers */
 	UDICT_ENTRY++;
-	UDICT_BYTES=new_size;
 
-	UDICT_INDEX[index] = (end_addr -4); /* the way the user dictionary
+	for (lcv = 0; lcv < index; lcv++)
+		UDICT_HEAD[lcv] = (struct dic_entry *) ((long) UDICT_HEAD[lcv] + modifier + 
+						  sizeof(void *));
+	UDICT_HEAD[index] = (struct dic_entry *) (end_addr + 1); /* the way the user dictionary
 															    works is to point 4 bytes
 																before the actual entry */
+	for (lcv = index + 1; lcv < UDICT_ENTRY; lcv++)
+		UDICT_HEAD[lcv] = (struct dic_entry *) ((long) UDICT_HEAD[lcv] + modifier +
+						  sizeof(void *));
+
+	*((long *) UserDictionaryHead(pKsd_t)) = new_size;
 
 	return MMSYSERR_NOERROR;
 }
@@ -1748,10 +1624,10 @@ MMRESULT DeleteUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 {
 	PKSD_T pKsd_t;
 	int index;
-	long dict_bytes, new_size, end_addr;
-	int deleted_entry_addr;
-    int bytes_to_scoot;
+	long dict_bytes, new_size, end_addr, deleted_entry_addr, bytes_to_scoot;
 	int entry_size;
+	void *old_addr;
+	long modifier; /* for shifting entry addresses after the dictionary has been reallocated */
 	int lcv; /* loop-control variable */
 
 
@@ -1762,13 +1638,14 @@ MMRESULT DeleteUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 		return MMSYSERR_ERROR;
 
 	/* figure out the new size of the dictionary */
-	dict_bytes = UDICT_BYTES;
-	entry_size = GetUserEntrySize(UDICT_ACCESS(index));
-	new_size = dict_bytes - entry_size;
+	dict_bytes = *((long *) UserDictionaryHead(pKsd_t));
+	entry_size = GetUserEntrySize(UDICT_HEAD[index]);
+	new_size = dict_bytes - sizeof(void *) - entry_size;
 	
-	if (new_size < 2) /* We're deleting the only entry in the user dictionary, so we free the
+	if (new_size == 4) /* We're deleting the only entry in the user dictionary, so we free the
 					      memory block it's occupying and return. */
 	{
+		UDICT_HEAD = UserDictionaryHead(pKsd_t);
 
 #if LTS_DEBUG
 		{
@@ -1780,47 +1657,43 @@ MMRESULT DeleteUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 #endif //LTS_DEBUG
 
 #if (defined WIN32) && (!defined UNDER_CE)
-		freeLock(UDICT_INDEX);
-		freeLock(UDICT_DATA);
+		freeLock(UDICT_HEAD);
 #else
-		free(UDICT_INDEX);
-		free((unsigned char *)UDICT_DATA);
+		free(UDICT_HEAD);
 #endif
-		UDICT_INDEX = NULL;
-		UDICT_DATA=NULL;
+		UDICT_HEAD = (void *) NULL;
 		UDICT_ENTRY = 0;
-		UDICT_BYTES=0;
 		return MMSYSERR_NOERROR;
 	}
 
 	/* get the address of the last byte of the dictionary */
-	end_addr = UDICT_BYTES-1;
-	
+	end_addr = ((long) UserDictionaryHead(pKsd_t) + dict_bytes) - 1;
 
 	/* remove entry from dictionary */
 
-	deleted_entry_addr = (long) UDICT_INDEX[index]+4;
+	deleted_entry_addr = (long) UDICT_HEAD[index];
 
-	bytes_to_scoot=UDICT_BYTES-(deleted_entry_addr+entry_size);
+	bytes_to_scoot = (end_addr - ((long) &UDICT_HEAD[index]->text + entry_size)) + 1;
+	memmove((void *) &UDICT_HEAD[index]->text, (void *) ((long) &UDICT_HEAD[index]->text +
+			entry_size), bytes_to_scoot);
 
-//	bytes_to_scoot =  UDICT_BYTES - (UDICT_INDEX[index+1]); 
-
-	memmove((unsigned char *)&(UDICT_DATA[deleted_entry_addr]), (unsigned char *)&UDICT_DATA[deleted_entry_addr+entry_size], bytes_to_scoot);
-
-	bytes_to_scoot = (UDICT_ENTRY-(index+1))*sizeof(S32);
-	memmove( &UDICT_INDEX[index],  &UDICT_INDEX[index + 1], bytes_to_scoot);
+	bytes_to_scoot = ((end_addr - entry_size) - (long) &UDICT_HEAD[index + 1]) + 1;
+	memmove((void *) &UDICT_HEAD[index], (void *) &UDICT_HEAD[index + 1], bytes_to_scoot);
 
 	/* reallocate the dictionary */
 
+	old_addr = UserDictionaryHead(pKsd_t);
+
+	UDICT_HEAD = UserDictionaryHead(pKsd_t);
+
 #if defined (WIN32) && !defined (UNDER_CE)
 	// tek 18jun98 must be reallocLock..
-	UDICT_INDEX = reallocLock(UDICT_INDEX, (UDICT_ENTRY-1) * sizeof(S32));
-	UDICT_DATA = reallocLock(UDICT_DATA, new_size);
+	UDICT_HEAD = reallocLock(UDICT_HEAD, new_size);
 #else
-	UDICT_INDEX = realloc(UDICT_INDEX, (UDICT_ENTRY-1) * sizeof(S32));
-	UDICT_DATA = realloc((unsigned char *)UDICT_DATA, new_size);
+	UDICT_HEAD = realloc(UDICT_HEAD, new_size);
 #endif
 
+	UDICT_HEAD = (void *) ((long) UDICT_HEAD + 4);
 
 #if LTS_DEBUG
 		{
@@ -1831,18 +1704,23 @@ MMRESULT DeleteUserEntry(LPTTS_HANDLE_T phTTS, struct dic_entry *entry)
 		}
 #endif //LTS_DEBUG
 
+	if (UserDictionaryHead(pKsd_t) == old_addr)
+		modifier = 0;
+	else /* had to move it */
+		modifier = (long) UserDictionaryHead(pKsd_t) - (long) old_addr;
+
 	/* fix up pointers */
 	UDICT_ENTRY--;
-	UDICT_BYTES=new_size;
-	deleted_entry_addr-=4;
 
 	for (lcv = 0; lcv < UDICT_ENTRY; lcv++)
-	{
-		if ((int)(UDICT_INDEX[lcv])>(int)(deleted_entry_addr))
-		{
-			UDICT_INDEX[lcv] -=entry_size;
-		}
-	}
+		if ((long) UDICT_HEAD[lcv] < deleted_entry_addr)
+			UDICT_HEAD[lcv] = (struct dic_entry *) ((long) UDICT_HEAD[lcv] + modifier -
+							  sizeof(void *));
+		else
+			UDICT_HEAD[lcv] = (struct dic_entry *) ((long) UDICT_HEAD[lcv] + modifier - 
+							  sizeof(void *) - entry_size);
+
+	*((long *) UserDictionaryHead(pKsd_t)) = new_size;
 
 	return MMSYSERR_NOERROR;
 }
@@ -1872,7 +1750,7 @@ MMRESULT ChangeUserPhoneme(LPTTS_HANDLE_T phTTS, struct dic_entry *entry,
 	if (index == -1)
 		return MMSYSERR_ERROR;
 	
-	entry->fc = UDICT_ACCESS(index)->fc;
+	entry->fc = UDICT_HEAD[index]->fc;
 	DeleteUserEntry(phTTS, entry);
 	phoneme_ptr = entry->text + (strlen(entry->text) + 1);
 	strcpy(phoneme_ptr, new_phoneme);
@@ -1915,9 +1793,9 @@ int GetUserEntry(LPTTS_HANDLE_T phTTS, char *gr_ph, int index)
 	unsigned char arpabet_ph[252];
 	int lcv; /* loop-control variable */
 
-	strcpy(gr_ph, UDICT_ACCESS(index)->text); /* copy the grapheme */
+	strcpy(gr_ph, UDICT_HEAD[index]->text); /* copy the grapheme */
 
-	for (phoneme_ptr = UDICT_ACCESS(index)->text + (strlen(UDICT_ACCESS(index)->text) + 1),
+	for (phoneme_ptr = UDICT_HEAD[index]->text + (strlen(UDICT_HEAD[index]->text) + 1),
 		 lcv = 0; *phoneme_ptr != '\0'; phoneme_ptr++, lcv++)
 	{
 		arpabet_ph[lcv * 2]     = pKsd_t->arpabet[(*phoneme_ptr) * 2];
@@ -1953,17 +1831,17 @@ MMRESULT SaveUserDictionary(LPTTS_HANDLE_T phTTS, char *filename)
 
 	pKsd_t = phTTS->pKernelShareData;
 
-	if (UDICT_INDEX == NULL) /* no user dictionary to save */
+	if (UDICT_HEAD == NULL) /* no user dictionary to save */
 		return MMSYSERR_ERROR;
 
 	if ((outfile = fopen(filename, "wb")) == NULL)
 		return MMSYSERR_ERROR;
 
 	/* output number of entries */
-	fwrite((S32 *)&UDICT_ENTRY, 4, 1, outfile);
+	fwrite(&UDICT_ENTRY, 4, 1, outfile);
 
 	pointer_list_size = sizeof(void *) * UDICT_ENTRY;
-	bytes = UDICT_BYTES;
+	bytes = (*((long *) UserDictionaryHead(pKsd_t)) - 4) - pointer_list_size;
 
 	/* output number of bytes */
 	fwrite(&bytes, 4, 1, outfile);
@@ -1971,12 +1849,12 @@ MMRESULT SaveUserDictionary(LPTTS_HANDLE_T phTTS, char *filename)
 	/* output the offsets */
 	for (lcv = 0; lcv < UDICT_ENTRY; lcv++)
 	{
-		offset = UDICT_INDEX[lcv];
+		offset = ((long) (UDICT_HEAD[lcv]->text) - 4 - (long) &UDICT_HEAD[UDICT_ENTRY]);
 		fwrite(&offset, 4, 1, outfile);
 	}
 
 	/* output all of the entries */
-	fwrite((unsigned char *)&(UDICT_DATA[0]), bytes, 1, outfile);
+	fwrite(&UDICT_HEAD[UDICT_ENTRY], bytes, 1, outfile);
 
 	fclose(outfile);
 	return MMSYSERR_NOERROR;

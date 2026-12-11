@@ -1,21 +1,20 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
+ *                           Copyright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.    
  *    © SMART Modular Technologies 1999. All rights reserved.    
- *	  Copyright © 2000-2001 Force Computers, a Solectron Company. All rights reserved.
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:        ls_util.c
@@ -82,44 +81,33 @@
  *  030 GL		02/01/1996      add ls_util_is_aword() to indentify the legal word string
  *  031	GL		03/21/1997	    for BATS#308
  *							    add LTD 4200 debug switch for data dump.
- *  032 GL      04/21/1997      BATS#357  Add the code for __osf__ build 
- *  033 MGS     07/22/1997      BATS#412  fixed ½ and ¼ problem 
- *  034 GL      09/24/1997      BATS#470  Add LDS debug switch 
- *  035 DR      09/30/1997		UK BUILD: added some uk stoff 
- *  036 MGS		10/17/97		Edited to pass form class to ph
+ *  032 GL              04/21/1997              BATS#357  Add the code for __osf__ build 
+ *  033 MGS             07/22/1997              BATS#412  fixed « and ¬ problem 
+ *  034 GL              09/24/1997              BATS#470  Add LDS debug switch 
+ *  035 DR              09/30/1997		UK BUILD: added some uk stoff 
+ *  036 MGS				10/17/97		Edited to pass form class to ph
  *  037 GL      10/13/1997      For BATS#486 remove English only ACNA setting
  *  032	tek		13nov97			bats404: new index codes (originally aug97)
- *  033 MFG    04/12/1998 		added phonme tranlation for debug 0x4200
- *  034 MFG    04/29/1998 		added logging to dbglog.txt for debug commands 0x4040,0x4002,0x4008,0x4200
- *  035 MFG		05/19/98		excluded dbglog logging when build 16-bit code (MSDOS)	 
- *	036	MFG		06/09/98		cleaned up 4020 logging screened out eronenous spaces coming through 
- *  037	mfg		06/22/98		Added support for LANG_latin_american
+ *  033 MFG    04/12/1998 added phonme tranlation for debug 0x4200
+ *  034 MFG    04/29/1998 added logging to dbglog.txt for debug commands 0x4040,0x4002,0x4008,0x4200
+ *  035 MFG		05/19/98	excluded dbglog logging when build 16-bit code (MSDOS)	 
+ *	036	MFG		06/09/98	cleaned up 4020 logging screened out eronenous spaces coming through 
+ *  037	mfg		06/22/98	Added support for LANG_latin_american
  *  038	tek		08/20/98		support for ConvertToPhoneme
- *  039	GL		09/01/98		BATS#755 only send one word_class per word.
- *								BATS#758 use separated language tags for each language
- *								also change PFD to PFGR, PFSPAIN to PFSP.
- *  040	GL		09/02/98		block away the new code in ls_util_write_pipe() from msdos.
- *  041 ETT		10/05/1998  	Added Linux code.
+ *  039	GL		09/01/98	BATS#755 only send one word_class per word.
+ *							BATS#758 use separated language tags for each language
+ *									 also change PFD to PFGR, PFSPAIN to PFSP.
+ *  040	GL		09/02/98	block away the new code in ls_util_write_pipe() from msdos.
+ *  041 ETT		10/05/1998  Added Linux code.
  *  042	GL		10/19/1998		BATS#773 send one word_class for each word.
  *  043	GL		11/20/1998		BATS#828 use LTS_DEBUG to replace _DEBUG
  *  044	MGS		08/22/1999		Change #ifdef LTS_DEBUG to #if LTS_DEBUG because of VMS debugging code
  *								that was turned on by accident
- *  045	MGS		04/13/2000		Changes for integrated phoneme set 
- *  046 NAL		05/05/2000		Now recognizes if phoneme is already 2 bytes
- *  047	MGS		07/14/2000		Sapi 5 additions
- *  048 NAL		07/14/2000		Added additional :pron flags for homographs.
- *  049	CHJ		07/20/2000		French added
- *  050	MGS		08/22/2000		BATS #935, fixed 2 concurrency problems
- *  051	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- *  052 CAB		10/16/2000		Added copyright info
- *  053	MGS		12/28/2000		Removed l_ip from LETTER structure
- *  054	CAB		01/15/2001		Commented defines part 1
- *  055	MGS		02/28/2001	Merged in base changes needed for ACCESS32 merge
  */   
 #include "ls_def.h"
 extern char *form_class_strings[];
 
- /*
+ /*
  *      Function Name:  ls_util_dump_cword
  *
  *      Description:
@@ -141,7 +129,7 @@ void ls_util_dump_cword(LETTER word[],char *message)
 /* GL 04/21/1997  change this for OSF build */
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 	FILE *fp;
-#endif	/* defined (WIN32) || defined (__osf__) || defined (__linux__) */
+#endif
 	LETTER *llp;
 	llp=&word[0];
 
@@ -149,12 +137,12 @@ void ls_util_dump_cword(LETTER word[],char *message)
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 #ifdef PRINTFDEBUG
 	printf ("%s -- ", message);
-#endif	//	PRINTFDEBUG
+#endif
 	fp=fopen("output.log","a");
 	fprintf(fp,"%s -- ",message);
 #else
     printf ("%s -- ", message);
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif
 
 	while (llp->l_ch!=EOS)
 	{                          
@@ -163,11 +151,11 @@ void ls_util_dump_cword(LETTER word[],char *message)
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 #ifdef PRINTFDEBUG
 		printf("%c(%02x)",llp->l_ch,llp->l_ch);
-#endif	// PRINTFDEBUG
+#endif
 		fprintf(fp,"%c(%02x)",llp->l_ch,llp->l_ch);
 #else
 		printf("%c(%02x)",llp->l_ch,llp->l_ch);
-#endif // defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif 
 		++llp;
 	}          
 	
@@ -176,17 +164,16 @@ void ls_util_dump_cword(LETTER word[],char *message)
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 #ifdef PRINTFDEBUG
 	printf ("\n");
-#endif	// PRINTFDEBUG
+#endif
 	fprintf(fp,"\n");
 	fclose(fp);
 #else
     printf ("\n");
 	printf ("\r");
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif
 
 }
-
-/*
+/*
  *      Function Name:  ls_util_dump_llp_rlp
  *
  *      Description:
@@ -215,10 +202,10 @@ void ls_util_dump_llp_rlp(LETTER *llp, LETTER *rlp,char *message)
 	fprintf(fp,"%s -- ",message);
 #ifdef PRINTFDEBUG
     printf ("%s -- ", message);
-#endif	// PRINTFDEBUG
+#endif
 #else
     printf ("%s -- ", message);
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif
 
 	while (llp!=rlp)
 	{
@@ -226,27 +213,27 @@ void ls_util_dump_llp_rlp(LETTER *llp, LETTER *rlp,char *message)
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 #ifdef PRINTFDEBUG
 		printf("%c(%02x)",llp->l_ch,llp->l_ch);
-#endif	// PRINTFDEBUG
+#endif
 		fprintf(fp,"%c(%02x)",llp->l_ch,llp->l_ch);
 #else
 		printf("%c(%02x)",llp->l_ch,llp->l_ch);
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif          	    
 		++llp;
 	}      
 /* GL 04/21/1997  change this for OSF build */
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 #ifdef PRINTFDEBUG
 	printf ("\n");
-#endif	// PRINTFDEBUG
+#endif
 	fprintf(fp,"\n");
 	fclose(fp);
 #else
    printf ("\n");
    printf ("\r");
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif
 }       
 
-/*
+/*
  *      Function Name:  ls_util_dump_lsp_endp
  *
  *      Description:
@@ -279,10 +266,10 @@ PHONE *pp1;
 	fprintf(fp,"%s -- ",message);
 #ifdef PRINTFDEBUG
     printf ("%s -- ", message);
-#endif	// PRINTFDEBUG
+#endif
 #else
     printf ("%s -- ", message);
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif
 
     pp1 = lsp;
 	while (pp1 != endp)
@@ -294,11 +281,11 @@ PHONE *pp1;
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
 #ifdef PRINTFDEBUG
 				printf("(%d)",pp1->p_stress);
-#endif	// PRINTFDEBUG
+#endif
 				fprintf(fp,"(%d)",pp1->p_stress);
 #else
 				printf("(%d)",pp1->p_stress);
-#endif	// defined (WIN32) || defined (__osf__) || defined (__linux__)
+#endif
 				break;          	    
 		  case 1:
 /* GL 04/21/1997  change this for OSF build */
@@ -329,7 +316,7 @@ PHONE *pp1;
 }       
 
     
-/*
+/*
  *      Function Name:
  *              ls_util_is_dot  
  *
@@ -361,7 +348,7 @@ int ls_util_is_dot(PLTS_T pLts_t)
 	}
 	return (FALSE);
 }
-/*
+/*
  *      Function Name:             
  *              ls_util_is_name
  *
@@ -406,7 +393,7 @@ int ls_util_is_name(LPTTS_HANDLE_T phTTS, LETTER *llp,LETTER *rlp)
 	return(FALSE);
 #endif
 }
-/* JDB: this function must be different for Spanish! Push it outside of core code... ? 
+/* JDB: this function must be different for Spanish! Push it outside of core code... ? 
  *      Function Name:  
  *              ls_util_is_ordinal
  *
@@ -486,7 +473,7 @@ int ls_util_is_ordinal(LPTTS_HANDLE_T phTTS, NUM *np)
 	return (FALSE);
 }                
 
-/*
+/*
  *      Function Name:  
  *          ls_util_is_year()
  *      Description:
@@ -535,7 +522,7 @@ int ls_util_is_year(LETTER *llp, LETTER *rlp)
 		return (FALSE);
 	return (TRUE);
 }
-/*
+/*
  *      Function Name:  
  *			ls_util_copyword
  *
@@ -561,13 +548,17 @@ void ls_util_copyword(LETTER *tlp, LETTER *flp)
 	while (flp->l_ch != EOS) 
 	{
 		tlp->l_ch = flp->l_ch;
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+		tlp->l_ip = flp->l_ip;
+#endif
 		++tlp;
 		++flp;
 	}
 	tlp->l_ch = EOS;
-	// tlp->l_ip = NULL;
+	tlp->l_ip = NULL;
 }
- 
+ 
 /*
  *      Function Name:  
  *			ls_util_send_phone_list
@@ -589,7 +580,7 @@ void ls_util_send_phone_list(LPTTS_HANDLE_T phTTS,char *pp)
 {
 	  int   ph;
 
-	while ((ph = *pp++) != SIL && !phTTS->pKernelShareData->halting)
+	while ((ph = *pp++) != SIL)
 		ls_util_send_phone(phTTS,ph);
 }
 
@@ -641,17 +632,12 @@ void ls_util_send_phone(LPTTS_HANDLE_T phTTS,int ph)
 	pKsd_t = phTTS->pKernelShareData;
 	pLts_t->lphone = ph;
 
-	if ((ph & 0xff00) || ( ph >= 100))
-		buf[0]=ph;
-	else
-	{
-
 #ifdef ENGLISH_US
-		buf[0] = (PFUSA<<PSFONT) + ph;
+	buf[0] = (PFUSA<<PSFONT) + ph;
 #endif                 
 
 #ifdef ENGLISH_UK
-		buf[0] = (PFUK<<PSFONT) + ph;
+	buf[0] = (PFUK<<PSFONT) + ph;
 #endif                 
 
 #ifdef GERMAN
@@ -659,22 +645,19 @@ void ls_util_send_phone(LPTTS_HANDLE_T phTTS,int ph)
 #endif
         
 #ifdef SPANISH_SP
-		buf[0] = (PFSP <<PSFONT) + ph;
+	buf[0] = (PFSP <<PSFONT) + ph;
 #endif	
 
 #ifdef SPANISH_LA
-		buf[0] = (PFLA <<PSFONT) + ph;
+	buf[0] = (PFLA <<PSFONT) + ph;
 #endif	
-#ifdef FRENCH
-		buf[0] = (PFFR<<PSFONT) + ph;
-#endif  
-	}
+
 	/* debug switch */
 	if (DT_DBG(LTS_DBG,0x040))
 	{
 #ifndef MSDOS
 		if (pKsd_t->dbglog)			/*mfg 04/28/98 added debug support*/
-		fprintf((FILE *)pKsd_t->dbglog,"\nFC(%d)(%08x)",pLts_t->fc_index,pLts_t->fc_struct[pLts_t->fc_index]);
+		fprintf(pKsd_t->dbglog,"\nFC(%d)(%08x)",pLts_t->fc_index,pLts_t->fc_struct[pLts_t->fc_index]);
 #endif
 		printf("\nFC(%d)(%08x)",pLts_t->fc_index,pLts_t->fc_struct[pLts_t->fc_index]);
 	}
@@ -685,20 +668,15 @@ void ls_util_send_phone(LPTTS_HANDLE_T phTTS,int ph)
 	{
 		pLts_t->old_fc_index=pLts_t->fc_index;
 		buf2[0]=WORD_CLASS + (2 << PSNEXTRA);
-#ifdef LTS_PIPE_DEBUG
-		buf2[1]=0xfcdc;
-		buf2[2]=0xfcdc;
-#else
 		buf2[1]=((pLts_t->fc_struct[pLts_t->fc_index])>>16);
 		buf2[2]=((pLts_t->fc_struct[pLts_t->fc_index]) & 0x0000FFFF);
-#endif
 	//	printf("\nin lts FC(%d)(%08x)\n",pLts_t->fc_index,pLts_t->fc_struct[pLts_t->fc_index]);
 		ls_util_write_pipe(pKsd_t,&buf2[0],3);
 	}
 	ls_util_write_pipe(pKsd_t,&buf[0],1);
 }
 
-/*
+/*
  *      Function Name:  ls_util_is_might
  *
  *      Description:
@@ -735,7 +713,7 @@ int ls_util_is_might(LPTTS_HANDLE_T phTTS)
 	return (FALSE);
 }
 
-/*
+/*
  *      Function Name:  ls_util_is_index
  *
  *      Description:
@@ -755,14 +733,12 @@ int ls_util_is_index(ITEM *ip)
 {
 	if (   ip->i_word[0]==INDEX 
 		|| ip->i_word[0]==INDEX_REPLY //tek 01aug97 bats 404 added index types
-//#ifdef _WIN32
+#ifdef _WIN32
 		|| ip->i_word[0]==INDEX_BOOKMARK
 		|| ip->i_word[0]==INDEX_WORDPOS
 		|| ip->i_word[0]==INDEX_START
 		|| ip->i_word[0]==INDEX_STOP
-		|| ip->i_word[0]==INDEX_SENTENCE
-		|| ip->i_word[0]==INDEX_VOLUME
-//#endif //_WIN32
+#endif //_WIN32
 	   )
 	{
 		return (TRUE);
@@ -770,7 +746,7 @@ int ls_util_is_index(ITEM *ip)
 	return (FALSE);
 }
 
-/*
+/*
  *      Function Name:  ls_util_is_white
  *
  *      Description:
@@ -804,7 +780,7 @@ int ls_util_is_white(ITEM *ip)
 	return (FALSE);
 }
 
-/*
+/*
  *      Function Name:  ls_util_read_item
  *
  *      Description:
@@ -836,7 +812,7 @@ void ls_util_read_item(LPTTS_HANDLE_T phTTS)
 		pLts_t->citem.i_word[i] = pLts_t->nitem.i_word[i];
 }
 
-/*
+/*
  *      Function Name:  ls_util_next_item
  *
  *      Description:
@@ -863,8 +839,6 @@ void ls_util_next_item(LPTTS_HANDLE_T phTTS)
 	P_PIPE linp;
 	PLTS_T  pLts_t;
 	PKSD_T  pKsd_t;
-
-	short local_buf[4];
 	
 	pKsd_t = phTTS->pKernelShareData;
 	pLts_t=phTTS->pLTSThreadData;
@@ -887,16 +861,12 @@ void ls_util_next_item(LPTTS_HANDLE_T phTTS)
 #ifdef FRENCH
 	linp = pKsd_t->lang_lts[LANG_french];
 #endif
-
 /*
  *  peek at the pipe words, handle ...
  */
 	while(TRUE)
 	{
-		read_pipe(linp,&local_buf[0],READ_WORD_PIPE_PACKET);
-//		read_pipe(linp,&(pLts_t->nitem.i_word[0]), 1);
-		// fake the read_pipe
-		pLts_t->nitem.i_word[0]=local_buf[0];
+		read_pipe(linp,&(pLts_t->nitem.i_word[0]), 1);
 
 		/* debug switch */
 		if (DT_DBG(LTS_DBG,0x001))
@@ -941,10 +911,7 @@ void ls_util_next_item(LPTTS_HANDLE_T phTTS)
 		{
 			for(i=0;i<nextra;i++)
 			{
-				//read_pipe(linp,&lts_sync[i],1);
-				// fake the read_pipe
-				lts_sync[i]=local_buf[i+1];
-
+				read_pipe(linp,&lts_sync[i],1);
 		        /* debug switch */
 		        if (DT_DBG(LTS_DBG,0x001))
 		        {
@@ -990,22 +957,6 @@ void ls_util_next_item(LPTTS_HANDLE_T phTTS)
 					case    LTS_ACNA_NAME   :
 						pKsd_t->pronflag |=  PRON_ACNA_NAME;
 						break;
-					case    LTS_DIC_NOUN :
-						pKsd_t->pronflag |= PRON_DIC_NOUN;
-						break;
-					case    LTS_DIC_VERB :
-						pKsd_t->pronflag |= PRON_DIC_VERB;
-						break;
-					case    LTS_DIC_ADJECTIVE :
-						pKsd_t->pronflag |= PRON_DIC_ADJECTIVE;
-						break;
-					case    LTS_DIC_FUNCTION :
-						pKsd_t->pronflag |= PRON_DIC_FUNCTION;
-						break;
-					case    LTS_DIC_INTERJECTION :
-						pKsd_t->pronflag |= PRON_DIC_INTERJECTION;
-						break;
-
 				};
 			}       
 			continue;       /* read the next character in the pipe */
@@ -1016,10 +967,7 @@ void ls_util_next_item(LPTTS_HANDLE_T phTTS)
 		pLts_t->nitem.i_word[0] &= ~PNEXTRA;
 		for(i=1;i<=nextra;i++)
 		{
-			//read_pipe(linp,&(pLts_t->nitem.i_word[i]), 1);
-			// fake the read_pipe
-			pLts_t->nitem.i_word[i]=local_buf[i];
-
+			read_pipe(linp,&(pLts_t->nitem.i_word[i]), 1);
 		    /* debug switch */
 		    if (DT_DBG(LTS_DBG,0x001))
 		    {
@@ -1053,7 +1001,7 @@ void ls_util_next_item(LPTTS_HANDLE_T phTTS)
 	}
 }
 
-/*
+/*
  *      Function Name:  ls_util_write_item
  *
  *      Description:
@@ -1084,7 +1032,7 @@ void ls_util_write_item(LPTTS_HANDLE_T phTTS)
 	ls_util_write_pipe(pKsd_t,&(pLts_t->citem.i_word[0]),pLts_t->citem.i_nword);
 }
 
-/*
+/*
  *      Function Name:  ls_util_lookup
  *
  *      Description:
@@ -1112,24 +1060,25 @@ int ls_util_lookup(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int context)
 	int     flag;
 	PKSD_T  pKsd_t;
 
-	//static  int fileflag =0;
-	//static  int fileflag2 =0;
+	static  int fileflag =0;
+	static  int fileflag2 =0;
 
 	pKsd_t = phTTS->pKernelShareData;
 	
 	flag=ls_dict_blook(phTTS,llp,rlp,context);
-	
 	/* debug switch */
-	if (DT_DBG(LTS_DBG,0x002)) 
-    {
+	
+	if (DT_DBG(LTS_DBG,0x002))
+	{
 #ifndef MSDOS
 		if (pKsd_t->dbglog)			/*mfg 04/24/98 added debug support*/
-		fprintf((FILE *)pKsd_t->dbglog,"\n(%d)",flag);
+		fprintf(pKsd_t->dbglog,"\n(%d)",flag);
 #endif
-		printf("\n(%d)",flag);
+	printf("\n(%d)",flag);
 	}
-	
-/* debug switch */
+
+	/* debug switch */
+
 	if (DT_DBG(LTS_DBG,0x008))
 	  {
 	    if (flag == 0)
@@ -1141,11 +1090,11 @@ int ls_util_lookup(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int context)
 #ifndef MSDOS
 		    if (pKsd_t->dbglog)		/*see if dbglog.txt is open*/
 		      {
-			fprintf((FILE *)pKsd_t->dbglog,"\nAbbr Miss-hit:");		/*mfg 04/16/1998 dttest logging*/
+			fprintf(pKsd_t->dbglog,"\nAbbr Miss-hit:",NULL);		/*mfg 04/16/1998 dttest logging*/
 			/*mfg 04/16/1998 dttest logging*/
 			while (llp != rlp)
 			  {
-			    fprintf((FILE *)pKsd_t->dbglog,"%c(%02x)",llp->l_ch,llp->l_ch);
+			    fprintf(pKsd_t->dbglog,"%c(%02x)",llp->l_ch,llp->l_ch);
 			    ++llp;
 			  }
 		      }
@@ -1158,10 +1107,10 @@ int ls_util_lookup(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int context)
 #ifndef MSDOS
 				if (pKsd_t->dbglog)		/*see if dbglog.txt is open*/
 				{	
-				fprintf((FILE *)pKsd_t->dbglog,"\nWord Miss-hit:");		/*mfg 04/16/1998 dttest logging*/	
+				fprintf(pKsd_t->dbglog,"\nWord Miss-hit:");		/*mfg 04/16/1998 dttest logging*/	
 					while (llp != rlp)
 					{
-					fprintf((FILE *)pKsd_t->dbglog,"%c(%02x)",llp->l_ch,llp->l_ch);
+					fprintf(pKsd_t->dbglog,"%c(%02x)",llp->l_ch,llp->l_ch);
 					++llp;
 					}
 				}
@@ -1174,7 +1123,7 @@ int ls_util_lookup(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int context)
 
 /*
  */
- /*
+ /*
  *      Function Name:  ls_util_pluralize
  *
  *      Description:
@@ -1197,58 +1146,34 @@ int ls_util_lookup(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp, int context)
 /* JDB: this is all English specific */
 void ls_util_pluralize(LPTTS_HANDLE_T phTTS)
 {
-#ifdef ENGLISH_US
+#ifdef ENGLISH
 	int     feats=0;
     PLTS_T pLts_t;
     pLts_t = phTTS->pLTSThreadData;
     
-	if (pLts_t->lphone < US_TOT_ALLOPHONES)
+	if (pLts_t->lphone < TOT_ALLOPHONES)
 		feats = pfeat[pLts_t->lphone];
 	if ((feats&(PCONS|PSIB)) == (PCONS|PSIB)) 
 	{
-		ls_util_send_phone(phTTS,US_IX);
-		ls_util_send_phone(phTTS,US_Z);
+		ls_util_send_phone(phTTS,IX);
+		ls_util_send_phone(phTTS,Z);
 	} 
 	else
 	{ 
 		if ((feats&(PCONS|PVOICE)) == PCONS)
 		{
-			ls_util_send_phone(phTTS,US_S);
+			ls_util_send_phone(phTTS,S);
 		}
 		else
 		{
-			ls_util_send_phone(phTTS,US_Z);
+			ls_util_send_phone(phTTS,Z);
 		}
 	}
-#endif // ENGLISH_US
-#ifdef ENGLISH_UK
-	int     feats=0;
-    PLTS_T pLts_t;
-    pLts_t = phTTS->pLTSThreadData;
-    
-	if (pLts_t->lphone < UK_TOT_ALLOPHONES)
-		feats = pfeat[pLts_t->lphone];
-	if ((feats&(PCONS|PSIB)) == (PCONS|PSIB)) 
-	{
-		ls_util_send_phone(phTTS,UK_IX);
-		ls_util_send_phone(phTTS,UK_Z);
-	} 
-	else
-	{ 
-		if ((feats&(PCONS|PVOICE)) == PCONS)
-		{
-			ls_util_send_phone(phTTS,UK_S);
-		}
-		else
-		{
-			ls_util_send_phone(phTTS,UK_Z);
-		}
-	}
-#endif // ENGLISH_UK
+#endif
 }
 
 
-/*
+/*
  *      Function Name:  ls_util_is_vowel
  *
  *      Description:
@@ -1275,9 +1200,6 @@ int ls_util_is_vowel(int g)
 #ifdef GERMAN
 	if (g==GGA || g==GGE || g==GGI || g==GGO || g==GGUu || g==GGAx|| g==GGOx || g==GGUx)
 #endif    	
-#ifdef FRENCH
-	if (g==GA || g==GE || g==GI || g==GO || g==GU || g==GY)
-#endif
 		return (TRUE);
 	return (FALSE);
 }                                 
@@ -1332,7 +1254,7 @@ void f_fprintf(char *str)
 #endif
 
 
-/*
+/*
  *      Function Name:  ls_util_write_pipe
  *
  *      Description:
@@ -1349,8 +1271,46 @@ void f_fprintf(char *str)
  *      Comments:
  *
  */
+#ifdef CANADA
+/* Canadian raising: the "ow" diphthong (AW) before a voiceless consonant becomes AH + UW, as in the
+ * Canadian dictionary's "about" (xb'^ut): out, house, south, shout, couch, doubt ... but not houses, loud, cow. */
+static short can_hold[8]; static int can_n;
+void ls_util_write_pipe_raw(PKSD_T pKsd_t, short *phone, short count);
+static int can_unvoiced(int v) { return v == 45 || v == 47 || v == 49 || v == 37 || v == 39 || v == 41 || v == 43 || v == 54; }
 void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 {
+	int q;
+	short f = (short)(0x1E << PSFONT);
+	if (can_n)	/* holding an AW (and maybe boundaries after it) */
+	{
+		int v = phone[0] & PVALUE;
+		int isph = (count == 1 && (phone[0] & PFONT) == f && !(phone[0] & 0xE000));
+		if (isph && (v == 108 || v == 109) && can_n < 8) { can_hold[can_n++] = phone[0]; return; }
+		if (isph && v < 57 && can_unvoiced(v))
+		{
+			short ah = f | 9, uw = f | 14;
+			ls_util_write_pipe_raw(pKsd_t, &ah, 1);
+			ls_util_write_pipe_raw(pKsd_t, &uw, 1);
+			for (q = 1; q < can_n; q++) ls_util_write_pipe_raw(pKsd_t, &can_hold[q], 1);
+		}
+		else
+			for (q = 0; q < can_n; q++) ls_util_write_pipe_raw(pKsd_t, &can_hold[q], 1);
+		can_n = 0;
+	}
+	if (count == 1 && (phone[0] & PFONT) == f && !(phone[0] & 0xE000) && (phone[0] & PVALUE) == 8)
+	{
+		can_hold[0] = phone[0]; can_n = 1; return;
+	}
+	ls_util_write_pipe_raw(pKsd_t, phone, count);
+}
+void ls_util_write_pipe_raw(PKSD_T pKsd_t, short *phone, short count)
+#else
+void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
+#endif
+{
+#ifdef CAN_DEBUG
+	{ int q; for (q = 0; q < count; q++) fprintf(stderr, "%d\n", phone[q]); }
+#endif
 		
         P_PIPE  kinp;
 		int i;
@@ -1363,7 +1323,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 #endif //MSDOS
 
 		//gl  02sep98 these API codes for non-msdos only
-#if !defined MSDOS 
+#if !defined MSDOS && !defined __linux__
 #if LTS_DEBUG
 		{
 			char szTemp[256]="l_u_w_p: ";
@@ -1407,15 +1367,12 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 #ifdef SPANISH_LA
 				if ( ((sIPhone>>PSFONT)&0xFF) == PFLA)
 #endif	
-#ifdef FRENCH
-				if ( ((sIPhone>>PSFONT)&0xFF) == PFFR)
-#endif 
 				{
 					// we only return the "phonemes" that are legal in 
 					// a dictionary; this would be everything < TOT_ALLOPHONES
 					// plus things between BLOCK_RULES and SBOUND
 					if (  (sMPhone >= SBOUND)
-						||((sMPhone <= BLOCK_RULES) && (sMPhone >= MAX_PHONES))
+						||((sMPhone <= BLOCK_RULES) && (sMPhone >= TOT_ALLOPHONES))
 						)
 						continue; // not one we're interested in.
 					
@@ -1476,7 +1433,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 				case BREATH_BREAK:
 #ifndef MSDOS
 					 if (pKsd_t->dbglog)
-					 fprintf((FILE *)pKsd_t->dbglog,"\n[breath_break]");
+					 fprintf(pKsd_t->dbglog,"\n[breath_break]");
 #endif
 					 printf("[breath_break]");
 					 break;
@@ -1484,7 +1441,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 				case SYNC:
 #ifndef MSDOS
 					 if (pKsd_t->dbglog)
-					 fprintf((FILE *)pKsd_t->dbglog,"\n[sync]");
+					 fprintf(pKsd_t->dbglog,"\n[sync]");
 #endif
 					 printf("[sync]");
 					 break;
@@ -1492,7 +1449,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 				case WORD_CLASS:
 #ifndef MSDOS
 				//	 if (pKsd_t->dbglog)
-				//mfg_debug	 fprintf((FILE *)pKsd_t->dbglog,"\n");
+				//mfg_debug	 fprintf(pKsd_t->dbglog,"\n");
 #endif
 					wcbyte0 = phone[2];
 					wcbyte1 = phone[1];
@@ -1500,11 +1457,11 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					{
 						if (i < 16)
 						{	
-							if ((wcbyte0 & 0001) == 1)	//check byte 0 in word class		
+							if (wcbyte0 & 0001 == 1)	//check byte 0 in word class		
 							{
 #ifndef MSDOS
 							if (pKsd_t->dbglog)
-							fprintf((FILE *)pKsd_t->dbglog,"[%s]",form_class_strings[i]);
+							fprintf(pKsd_t->dbglog,"[%s]",form_class_strings[i]);
 #endif
 							printf("[%s]",form_class_strings[i]);
 							}
@@ -1512,11 +1469,11 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 						}
 						else
 						{
-							if ((wcbyte1 & 0001) == 1)	//check byte 1 in word class		
+							if (wcbyte1 & 0001 == 1)	//check byte 1 in word class		
 							{
 #ifndef MSDOS
 							if (pKsd_t->dbglog)
-							fprintf((FILE *)pKsd_t->dbglog,"[%s]",form_class_strings[i]);
+							fprintf(pKsd_t->dbglog,"[%s]",form_class_strings[i]);
 #endif
 							printf("[%s]",form_class_strings[i]);
 							}
@@ -1531,7 +1488,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 
 #ifndef MSDOS
 				  if (pKsd_t->dbglog)
-				    fprintf((FILE *)pKsd_t->dbglog,"\n[rate]");
+				    fprintf(pKsd_t->dbglog,"\n[rate]");
 #endif
 									break;
 
@@ -1539,7 +1496,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[cpause]");
+									fprintf(pKsd_t->dbglog,"\n[cpause]");
 #endif
 									break;
 
@@ -1547,7 +1504,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[ppause]");
+									fprintf(pKsd_t->dbglog,"\n[ppause]");
 #endif
 									break;
 
@@ -1555,7 +1512,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[last_voice]");
+									fprintf(pKsd_t->dbglog,"\n[last_voice]");
 #endif
 									break;
 
@@ -1563,7 +1520,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[lts_sync]");
+									fprintf(pKsd_t->dbglog,"\n[lts_sync]");
 #endif
 									break;
 
@@ -1571,7 +1528,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[new_speaker]");
+									fprintf(pKsd_t->dbglog,"\n[new_speaker]");
 #endif
 									break;
 
@@ -1579,7 +1536,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[new_param]");
+									fprintf(pKsd_t->dbglog,"\n[new_param]");
 #endif
 									break;
 
@@ -1587,7 +1544,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[save]");
+									fprintf(pKsd_t->dbglog,"\n[save]");
 #endif
 									break;
 
@@ -1595,7 +1552,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index]");
+									fprintf(pKsd_t->dbglog,"\n[index]");
 #endif
 									break;
 
@@ -1603,7 +1560,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_reply]");
+									fprintf(pKsd_t->dbglog,"\n[index_reply]");
 #endif
 									break;
 
@@ -1611,7 +1568,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[kill_task]");
+									fprintf(pKsd_t->dbglog,"\n[kill_task]");
 #endif
 									break;
 
@@ -1619,7 +1576,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[flush_sync]");
+									fprintf(pKsd_t->dbglog,"\n[flush_sync]");
 #endif
 									break;
 
@@ -1627,7 +1584,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[pitch_change]");
+									fprintf(pKsd_t->dbglog,"\n[pitch_change]");
 #endif
 									break;
 
@@ -1635,7 +1592,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[latin]");
+									fprintf(pKsd_t->dbglog,"\n[latin]");
 #endif
 									break;
 
@@ -1643,7 +1600,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[papause]");
+									fprintf(pKsd_t->dbglog,"\n[papause]");
 #endif
 									break;
 
@@ -1651,7 +1608,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[cntrlk]");
+									fprintf(pKsd_t->dbglog,"\n[cntrlk]");
 #endif
 									break;
 
@@ -1659,47 +1616,34 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 					
 #ifndef MSDOS
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[reset]");
+									fprintf(pKsd_t->dbglog,"\n[reset]");
 #endif
 									break;
-//#ifdef _WIN32
+#ifdef _WIN32
 				case INDEX_BOOKMARK:printf("[index_bookmark]");	
 					
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_bookmark]");
+									fprintf(pKsd_t->dbglog,"\n[index_bookmark]");
 									break;
 
 				case INDEX_WORDPOS:	printf("[index_wordpos]");	
 					
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_wordpos]");
+									fprintf(pKsd_t->dbglog,"\n[index_wordpos]");
 									break;
 
 				case INDEX_START:	printf("[index_start]");	
 					
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_start]");
+									fprintf(pKsd_t->dbglog,"\n[index_start]");
 									break;
 
 				case INDEX_STOP:	printf("[index_stop]");		
 					
 									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_stop]");
+									fprintf(pKsd_t->dbglog,"\n[index_stop]");
 									break;
-
-				case INDEX_SENTENCE:	printf("[index_sentence]");		
-					
-									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_sentence]");
-									break;
-
-				case INDEX_VOLUME:	printf("[index_volume]");		
-					
-									if (pKsd_t->dbglog)
-									fprintf((FILE *)pKsd_t->dbglog,"\n[index_volume]");
-									break;
-
-//#endif
+#endif
 				default:
 					
 #ifndef MSDOS
@@ -1707,7 +1651,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 				{
 					if ((int)(pKsd_t->arpabet[(*phone & 0xff)*2]) != 32) /// filter out spaces
 					{
-					fprintf((FILE *)pKsd_t->dbglog,"%c%c",pKsd_t->arpabet[(*phone & 0xff)*2],pKsd_t->arpabet[(*phone & 0xff)*2 + 1]);
+					fprintf(pKsd_t->dbglog,"%c%c",pKsd_t->arpabet[(*phone & 0xff)*2],pKsd_t->arpabet[(*phone & 0xff)*2 + 1]);
 					}
 				}
 #endif
@@ -1732,7 +1676,7 @@ void ls_util_write_pipe(PKSD_T pKsd_t, short *phone, short count)
 
         return;
 }
-/*
+/*
  *      Function Name:  ls_util_is_aword
  *
  *      Description:

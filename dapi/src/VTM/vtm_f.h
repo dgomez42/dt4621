@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -27,9 +26,6 @@
  *
  ***********************************************************************
  *    Revision History:
- * 001	MGS		10/26/2000		removed global variable from include file.
-								This file is included in 5 source files and the variable were declared 5 times.
- * 002	CAB		01/19/2001		Fixed copyright info
  */
 
 #ifndef VTM_F_H
@@ -43,10 +39,9 @@
 #define  DEFAULT_NUMBER_SAMPLES_PER_FRAME  71
 
 typedef short  S16_T;
-typedef int    S32_T;
+typedef short  S32_T;
 typedef double FLTPNT_T;
 
-#if 0
 /**********************************************************************/
 /**********************************************************************/
 /*  Define input parameter array and the audio sample output array    */
@@ -129,6 +124,5 @@ FLTPNT_T LowPass_a2;
 
 FLTPNT_T Noise_b1;
 FLTPNT_T Noise_b2;
-#endif // #if 0
 
 #endif

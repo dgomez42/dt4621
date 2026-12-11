@@ -1,10 +1,9 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
+ *                           Copyright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.   
  *    © SMART Modular Technologies 1999. All rights reserved.    
- *    Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
@@ -12,9 +11,9 @@
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
  *    This software is proprietary to and embodies the confidential     
- *    technology of Force Computers Incorporated and other parties.    
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an        
+ *    only pursuant to a valid written license from Digital or an        
  *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
@@ -36,11 +35,6 @@
  *	004	MGS		03/18/1996		Finished WIN32 code merge, function headers need updating
  *	005	DR		07/21/1997		UK BUILD: Changed ENGLISH_US to ENGLISH or added ENGLISH_UK
  *  006	MFG		06/18/1998		SPANISH_SP & SPANISH_LA support added
- *  007	MGS		04/13/2000		Changes for integrated phoneme set 
- *  008	NAL		05/23/2000		FVELAR to FLTSVELAR
- *  009	CHJ		07/20/2000		FRENCH support added
- *  010 CAB		10/18/2000		Changed copyright info
- *  011	MGS		12/28/2000		Removed l_ip from LETTER structure
  */
 
 
@@ -51,9 +45,6 @@
 #include "dectalk.h"
 #include "cmd.h"
 
-#ifdef NEW_PHONES
-#include "l_all_ph.h"
-#else
 #ifdef SPANISH_SP
 #include "l_sp_ph.h"
 #endif
@@ -72,11 +63,6 @@
 
 #ifdef ENGLISH_UK
 #include "l_uk_ph.h"
-#endif
-
-#ifdef FRENCH
-#include "l_fr_ph.h"
-#endif
 #endif
 
 #include "esc.h"
@@ -119,17 +105,6 @@ struct wb {
    unsigned char akzent;
 };
 #endif
-
-#ifdef FRENCH
-#define FIRST   0     /* First probe */
-#define FABBREV 1     /* First probe, abbreviation */
-#define SECOND  2     /* Additional probe */
-#define SNOPARS 3     /* Additional probe, strip ")" */
-
-#define MISS    0     /* Miss */
-#define HIT     1     /* Hit */
-#define ABBREV  2     /* Hit in abbreviation context */
-#endif	// FRENCH
 
 #define	NGWORD		128			/* # of graphemes in a word	*/
 #define	NPNODE		128			/* # of phonemes in the pool	*/
@@ -262,7 +237,7 @@ typedef	struct	PHONE
 
 typedef	struct LETTER_struct	{
 	short	l_ch;			/* The character code		*/
-//	PHONE	*l_ip;			/* Index list				*/
+	PHONE	*l_ip;			/* Index list				*/
 }	LETTER;
 
 /*
@@ -363,49 +338,6 @@ typedef	struct LETTER_struct	{
 #define	GGMBOUND	34		/* "+", the morpheme boundry	*/
 #endif /* #ifdef GERMAN */
 
-#ifdef FRENCH
-
-#define GEOS   0   /* End mark */
-#define GA     1   /* Plain letters */
-#define GB     2
-#define GC     3
-#define GD     4
-#define GE     5
-#define GF     6
-#define GG     7
-#define GH     8
-#define GI     9
-#define GJ     10
-#define GK     11
-#define GL     12
-#define GM     13
-#define GN	   14
-#define GO     15
-#define GP     16
-#define GQ     17
-#define GR     18
-#define GS     19
-#define GT      20
-#define GU      21
-#define GV      22
-#define GW      23
-#define GX      24
-#define GY      25
-#define GZ      26
-#define GGU     27   /* GU pseudo-consonant */
-#define GQU     28   /* QU pseudo-consonant */
-#define GQUOTE  29   /* "'", as in contractions */
-#define GMBOUND 30   /* "+", the morpheme boundry */
-
-#define NGRAPH  31   /* # of codes, lookup */
-
-#define GRANGE  31   /* Range */
-#define GDISJ   32   /* Disjunction  */
-#define GFEAT   33   /* Feature */
-#define GWBOUND 34   /* Word boundry */
-
-#endif	// FRENCH
-
 #if defined (GERMAN) || defined (LDS_BUILD)
 #define	GNGRAPH		35	 	/* # of codes, lookup		*/
 #endif
@@ -424,7 +356,7 @@ typedef	struct LETTER_struct	{
  * word; two bytes hold it in the
  * data.
  */
-#if defined (ENGLISH) || defined (GERMAN) || defined (FRENCH)
+#if defined (ENGLISH) || defined (GERMAN)
 #define	FSEG		0x0001			/* Segmental			*/
 #define	FVOC		0x0002			/* Vocalic			*/
 #define	FCONS		0x0004			/* Consonantal			*/
@@ -432,7 +364,7 @@ typedef	struct LETTER_struct	{
 #define	FVOICE		0x0010			/* Voiced			*/
 #define	FLIQ		0x0020			/* Liquid			*/
 #define	FSIB		0x0040			/* Sibalent			*/
-#define	FLTSVELAR	0x0080			/* Velar			*/
+#define	FVELAR		0x0080			/* Velar			*/
 #define	FNAS		0x0100			/* Nasal			*/
 #define	FGEM		0x0200			/* Geminate			*/
 #define	FCOR		0x0400			/* Coronal			*/
@@ -463,12 +395,6 @@ typedef	struct LETTER_struct	{
 #define	PLONG		0x0100			/* long vowel 			*/
 
 #define	NPSYM		9				/* # of P symbols		*/
-
-#ifdef FRENCH
-extern PHONE phead;     /* Listhead for phonemes */
-
-extern PHONE *palloc(); /* Allocate a new PHONE */
-#endif
 #endif /* end of #if defined (ENGLISH) || defined (GERMAN) */
 
 
@@ -512,28 +438,14 @@ extern PHONE *palloc(); /* Allocate a new PHONE */
 #endif
 
 #endif
-#ifndef FRENCH        
+        
 #define	IGNORE		0			/* Always discarded.		*/
 #define	BACKUP		1			/* Backup the word cursor.	*/
 #define	NEVER		2			/* Never in a word.		*/
 #define	MIGHT		3			/* Goes in word if imbedded.	*/
 #define	ALWAYS		4			/* Always kept.			*/
 #define	PHONEME		5			/* An out of band signal.	*/
-#endif
 
-#ifdef FRENCH
-#define IGNORE  0        /* Always discarded */
-#define BACKUP  1        /* Backup the word cursor */
-#define NEVER   2        /* Never in a word */
-#define SINGLE  3        /* Special single byte word */
-#define MIGHT   4        /* Goes in word if imbedded */
-#define ALWAYS  5        /* Always kept */
-#define PHONEME 6        /* An out of band signal */
-
-#define SHORT 	unsigned short  /* de 0 a 65535 */
-#define BYTE unsigned char  /* de 0 a 255 */
-#define FLAG short          /* Bool‚en */
-#endif	//FRENCH
 
 /*
  *  all routines that expect a far pointer must be prototyped ...
@@ -582,7 +494,7 @@ typedef struct  NUM_struct {
  * The major client of this table is the word
  * reading stuff.
  */        
-#if defined (ENGLISH) || defined (SPANISH)  || defined (FRENCH)
+#if defined (ENGLISH) || defined (SPANISH) 
 #define I       0x0010                  /* 1 if invisable               */
 #define U       0x0020                  /* 1 if upper case character.   */
 #define O       0x0200                  /* 1 if a vowel (kludge name)   */

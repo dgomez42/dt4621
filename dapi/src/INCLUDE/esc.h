@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000-2001 Force Computers, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -39,12 +38,6 @@
  * 008	gl		03/25/1998		Added DBGV command for debug variable passing
  * 009	mfg		04/24/1998		Added LOG_DBGLOG define for [:log dbglog **] commmand
  * 010	GL		12/17/1998		BATS #846 add say_fletter mode to skip control character 
- * 011	EAB		10/28/99		Modified to support Lookheed-Martin chnages with ifdef SW_VOLUME
- * 012	MGS		07/14/2000		Sapi 5 additions
- * 013	NAL		07/14/2000		Added additional :pron flags for homographs.
- * 014 	CAB		10/16/00		Changed copyright info
- * 015	MGS		02/28/2001		Added Volume attenuator
- * 016  CAB		03/01/2001		Updated copyright info.
  */
 
 #ifndef ESCH
@@ -157,12 +150,6 @@
 #define	PRON_DIC_PRIMARY		0x0001
 #define	PRON_DIC_ALTERNATE		0x0002
 #define	PRON_ACNA_NAME			0x0004
-#define PRON_DIC_NOUN			0x0008
-#define PRON_DIC_VERB			0x0010
-#define PRON_DIC_ADJECTIVE		0x0020
-#define PRON_DIC_FUNCTION		0x0040
-#define PRON_DIC_INTERJECTION	0x0080
-
 
 /*
  *  Escape command codes ... each command can be executed as a command or
@@ -192,9 +179,7 @@
 #define	DCS_VOLUME_SET			100
 #define	DCS_VOLUME_UP			101
 #define	DCS_VOLUME_DOWN			102
-#ifdef SW_VOLUME //eab 10/6/99 Lockheed Martin Functionality for hardware
-#define	DCS_VOLUME_TONE			103 //unused number
-#endif      
+      
 /* JDB: merged in from Win95 code */      
 #ifndef MSDOS
 
@@ -205,7 +190,6 @@
 #define     DCS_VOLUME_RUP       107
 #define     DCS_VOLUME_RDOWN     108
 #define     DCS_VOLUME_SSET      109
-#define		DCS_VOLUME_ATT       110
 #define     VOLUME_SET           0
 #define     VOLUME_UP            1
 #define     VOLUME_DOWN          2
@@ -227,9 +211,6 @@
 #define DCS_INDEX_WORDPOS		25
 #define DCS_INDEX_START			26
 #define DCS_INDEX_STOP			27
-#define DCS_INDEX_SENTENCE		28
-#define DCS_INDEX_VOLUME		29 // its not an index, just a cheezy way to get the volume
-									// to change in the middle of the clause
 #endif	//_win32
 
 #define	DCS_ERROR				300

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computers Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -29,28 +28,21 @@
  *
  *  Rev Name    Date        Description
  *  --- -----   ----------- --------------------------------------------
- *  001 MGS     04/22/1996  	added WIN32 CMD_ defines and MSDOS #ifdef's
- *  002 MGS     05/31/1996  	removed SPDEF sectiion of defines, they are in cmd.h 
- *  003 SIK     10/10/1996  	Added old char type definitions to work with 
- *                          		VOCAL code build
- *  004 GL      12/02/1996  	Add "RESET" symbol definition.
- *  005 GL      12/04/1996  	Add SKIP_cpg
- *  006 GL		02/06/1997  	Add SKIP_email
- *  007	tek		12nov97			bats404: new index control codes (SAPI transport)
- *									also merged in MGS 10/17/97change to cmd.def
- *  008	MGS		04/13/2000		Changes for integrated phoneme set 
- *  009	MGS		07/14/2000		Sapi 5 additions
- *  010 NAL		07/14/2000		Added additional :pron flags for homographs
- *  011 CAB		10/16/00		Changed copyright info
- *  012	MGS		02/28/2001		Merged in base changes needed for ACCESS32 merge
+ *  001 MGS     04/22/1996  added WIN32 CMD_ defines and MSDOS #ifdef's
+ *  002 MGS     05/31/1996  removed SPDEF sectiion of defines, they are in cmd.h 
+ *  003 SIK     10/10/1996  Added old char type definitions to work with 
+ *                          VOCAL code build
+ *  004 GL      12/02/1996  Add "RESET" symbol definition.
+ *  005 GL      12/04/1996  Add SKIP_cpg
+ *  006 GL		02/06/1997  Add SKIP_email
+ *  007	tek		12nov97		bats404: new index control codes (SAPI transport)
+ *							also merged in MGS 10/17/97change to cmd.def
  */
  
 #ifndef CMDEFSH
 #define CMDEFSH 1
 
-#ifndef PFUSA
 #define PFUSA       0x1E    /* Used for phonemic code passing thru pipe */
-#endif
 
 #ifdef MSDOS
 #define NULL ((unsigned void *) 0)
@@ -242,15 +234,15 @@
 #define PAPAUSE     ((PFCONTROL<<PSFONT)+16)
 #define CNTRLK      ((PFCONTROL<<PSFONT)+17)
 #define RESET       ((PFCONTROL<<PSFONT)+18)
-//#ifdef _WIN32 // tek 12nov97 bats 404 new index control codes
+#ifdef _WIN32 // tek 12nov97 bats 404 new index control codes
 // WARNING: these are also in cmd.h!
 #define	INDEX_BOOKMARK			((PFCONTROL<<PSFONT)+19)
 #define	INDEX_WORDPOS			((PFCONTROL<<PSFONT)+20)
 #define	INDEX_START				((PFCONTROL<<PSFONT)+21)
 #define	INDEX_STOP				((PFCONTROL<<PSFONT)+22)
-#define	INDEX_SENTENCE			((PFCONTROL<<PSFONT)+24)
-#define	INDEX_VOLUME			((PFCONTROL<<PSFONT)+25)
-//#endif //_WIN32
+#define	INDEX_SENTENCE			((PFCONTROL<<PSFONT)+24)	/* WRAPCOMPAT */
+#define	INDEX_VOLUME			((PFCONTROL<<PSFONT)+25)	/* WRAPCOMPAT */
+#endif //_WIN32
 #define WORD_CLASS		((PFCONTROL<<PSFONT)+23)
 
 
@@ -258,17 +250,12 @@
  *  commands synchronous to lts have these as a second parameter ...
  */
 
-#define LTS_MODE_SET			 0
-#define LTS_MODE_CLEAR			 1
-#define LTS_MODE_ABS			 2
-#define LTS_DIC_ALTERNATE		 3
-#define LTS_ACNA_NAME			 4
-#define LTS_DIC_PRIMARY			 5
-#define LTS_DIC_NOUN			 6
-#define LTS_DIC_VERB			 7
-#define LTS_DIC_ADJECTIVE		 8
-#define LTS_DIC_FUNCTION		 9
-#define LTS_DIC_INTERJECTION	10
+#define LTS_MODE_SET        0
+#define LTS_MODE_CLEAR      1
+#define LTS_MODE_ABS        2
+#define LTS_DIC_ALTERNATE   3
+#define LTS_ACNA_NAME       4
+#define LTS_DIC_PRIMARY     5
 
 /*
  *  when we flush, we need to know wether or not to toss the next

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000-2001 Force Computers, Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -37,21 +36,16 @@
  * 006	MGS		08/06/1996		Added new_indexing stuff
  * 007	GL		08/29/1996		Add skip_mode 
  * 008  SIK		10/10/1996		Added extern definition for nchar_types to 
- *									support vocal build 
+ *								support vocal build 
  * 009	GL		10/25/1996		Add index_counter varialbe
  * 010	GL		11/08/1996		Add bracket_space in CMD_TAG
  * 011  GL		01/22/1997		Add roll_text in CMD_TAG
  * 012  GL		02/05/1997		Add email_header in CMD_TAG
  * 013  MGS		08/22/1997		For BATS#449, fix the Xerox Cash problem
- * 									increase woodbuf[] size to same as input buffer
+ *								increase woodbuf[] size to same as input buffer
  * 014	MGS		03/12/1998		Added code for the new binary parser
  * 015  CJL     03/18/1998      Removed specific path for dectalkf.h.
  * 016	MGS		11/19/1998		BATS #812 fixed say-letter mode extra spaces 
- * 017	MGS		04/13/2000		Changes for integrated phoneme set 
- * 018 	CAB		10/16/00		Changed copyright info
- * 019	MGS		02/08/2001		Fixed linux compiler/envrionment issue
- * 020	CAB		02/09/2001		Updated copyright info
- * 021	MFG		02/28/2003		Merged in DECtalk version 5.00 changes
  */
 
 #ifndef CMDATAH
@@ -115,7 +109,7 @@ typedef struct  input_esc_struct
 typedef struct  ascky_table 
 {
 	char    p_graph;                /* Graphic code.                */
-	char    p_phone_phone;                /* Phonemic code.               */
+	char    p_phone;                /* Phonemic code.               */
 }       ASCKY_TAB;
 
 /*****************************MVP New***********************************************/
@@ -131,7 +125,7 @@ typedef struct CMD_TAG
 	unsigned int    defaults[NPARAM];
 	unsigned int    param_index;
 	int             p_count;
-	int             cmd_p_flag;                     /* negation flag */
+	int             p_flag;                     /* negation flag */
 	int             q_flag;                     /* 
 												 * quote flag. It is used
    												 * when parsing phoneme info 
@@ -142,9 +136,6 @@ typedef struct CMD_TAG
    												 * check against this to
    												 * know when we reach the end of it.
    												 */
-	int				international_flag;
-	int				international_temp;
-	int				international_phon_lang;
 	int             *cm;
 	int             total_matches;              /* currently matching buffers */
 	int             cmd_index;                  /* array index of active command */
@@ -161,9 +152,6 @@ typedef struct CMD_TAG
 	int             error_mode;                 /* current error mode */
 	int             punct_mode;                 /* current punctuation mode */
 	int             skip_mode;                  /* current skip mode */
-#ifdef CUP28PROJECT
-	int				lastchar;	//eab temp in for MITsubishi
-#endif
 	unsigned int    last_punct;                 /* last non-strip punctuation */
 	int             esc_command;                /* command execution via escape code */
 	short           cmd_count;                  /* Used only in cmd_parse.c cmd_cmd.c */

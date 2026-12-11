@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -29,8 +28,7 @@
  *
  * Rev  Who 	Date        Description
  * ---  -----   ----------- --------------------------------------------
- * 001  GL      09/25/1997  Change language dictionary symbol
- * 002 	CAB		10/16/00	Changed copyright info
+ * 001  GL      09/25/1997  change language dictionary symbol
  */
 
 #ifndef PFPORTH
@@ -76,7 +74,7 @@
 #define         CTRL_pause                              0x0400          /*   pause spc */
 #define         CTRL_resume                             0x0500          /*   resume spc clock */
 #define         CTRL_resume_spc         0x0001  /*   resume spc soft pause */
-#define         CLR_DONE                                        0x0002                  /* clear flush done bit */
+	#define         CLR_DONE                                        0x0002                  /* clear flush done bit */
 #define         CTRL_flush                              0x0600          /*   flush all buffers */
 #define         CTRL_int_enable         0x0700          /*   enable status change ints */
 #define         CTRL_buff_free                  0x0800          /*   buffer remain count */

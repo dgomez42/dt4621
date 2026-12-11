@@ -1,20 +1,19 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.   
- *                                                                    
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                           
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:    ls_dict.h
@@ -31,27 +30,19 @@
  *	001	CJL		02/22/1995		Added diffs from Ed B's spanish version.
  *	002 MGS		03/18/1996		added #pragma directives for win32 compatility
  *	003	MGS		03/18/1996		Finished WIN32 code merge, function headers need updating
- * 	004 GL      07/29/1996      Remove the MARK_*  symbols. These symbols are not used.
+ *  004 GL      07/29/1996      Remove the MARK_*  symbols. These symbols are not used.
  *                              They are also used in CMD codes with different definition.
  *	005	GL		08/01/1996		Add WIN95 udic switch
- *	006 GL		11/11/1996		Add US_AND_SP switch for DTEX
- *	007 GL		12/05/1996		remove the DTEX language pipe hack
- *	008	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
- *	009 TQL		05/13/1997		BATS#360  Remove spaces before "#define" or "#if"
- *	010 GL		09/25/1997		use array for dictionary entry structure.
+ *  006 GL		11/11/1996		Add US_AND_SP switch for DTEX
+ *  007 GL		12/05/1996		remove the DTEX language pipe hack
+ *  008	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
+ *  009 TQL		05/13/1997		BATS#360  Remove spaces before "#define" or "#if"
+ *  010 GL		09/25/1997		use array for dictionary entry structure.
  *                              also add UK_english support
- *	011 GL		07/08/1998      For BATS#706, include fc_def.tab to catch the shared FC definition
- *	012 JAW     	07/13/1998      Made dic_entry only be defined if it hasn't already been
- *	011	mfg		06/22/1998		Added support for LANG_latin_american
+ *  011 GL		07/08/1998      For BATS#706, include fc_def.tab to catch the shared FC definition
+ *  012 JAW     07/13/1998      Made dic_entry only be defined if it hasn't already been
+ *  011	mfg		06/22/1998		Added support for LANG_latin_american
  *                              defined (it's also being defined in ttsapi.h).
- *	013	mgs		06/12/2000	    Dictionary reduction
- *	014 mfg		07/07/2000	    In #ifdef SPANISH_SP fixed typo of Lang_english to Lang_spanish.
- *	015	mfg		07/13/2000		Added dictiotionary memory mappping typedef 		
- *	016 CAB		10/18/2000		Changed copyright info
- *	017	mfg		10/20/2000		Turned memory mapping off for sh3 not supported mfg hack fix later
- *	018	MGS		01/11/2001		Added Foreigh langauge dictioanry
- *	019	MFG		02/19/2001		Turned back on dictionary memory mapping for now supported platforms 
- *  020 CAB		02/23/2001		Updated copyright info
  */
 
 #ifndef LS_DICTH
@@ -66,20 +57,6 @@
 #ifdef MSDOS
 #pragma pack(1)
 #endif
-
-/**********************************************************************/
-/*  DICTIONARY MEMORY MAP Type Definitions.                                                 */
-/**********************************************************************/
-
-typedef DWORD MEMMAP_T;
-
-#if defined(_WIN32_WCE_EMULATION) 
-#define MEMMAP_ON	0 //turn memory mapping off for sh3 not supported mfg hack fix later
-#else
-#define MEMMAP_ON	1
-#endif
-#define MEMMAP_OFF	0
-
 
 struct  suff_rule
 {
@@ -182,52 +159,93 @@ struct  dic_entry
  */
 /* GL 09/25/1997 use array structure for dictionary entry */
 /*               also add UK_english code */
+#ifdef ENGLISH_UK
+/* Use for English, the default */
+#define DICT_HEAD       ((struct dic_entry far * huge *)pKsd_t->fdic[LANG_british])
+#ifdef MSDOS
+#define UDICT_HEAD      ((char far * far *)pKsd_t->udic[LANG_british])
+#define ADICT_HEAD      ((char far * far *)pKsd_t->adic[LANG_british])
+#else
+#define UDICT_HEAD      (*(struct dic_entry ***)&pKsd_t->udic[LANG_british])
+#define ADICT_HEAD      (*(struct dic_entry ***)&pKsd_t->adic[LANG_british])
+#endif
+#define DICT_ENTRY      pKsd_t->fdic_entries[LANG_british]
+#define UDICT_ENTRY     pKsd_t->udic_entries[LANG_british]
+#define ADICT_ENTRY     pKsd_t->adic_entries[LANG_british]
+#endif
 
 #ifdef ENGLISH_US
-#define DICT_LANG LANG_english
+/* Use for English, the default */
+#define DICT_HEAD       ((struct dic_entry far * huge *)pKsd_t->fdic[LANG_english])
+#ifdef MSDOS
+#define UDICT_HEAD      ((char far * far *)pKsd_t->udic[LANG_english])
+#define ADICT_HEAD      ((char far * far *)pKsd_t->adic[LANG_english])
+#else
+#define UDICT_HEAD      (*(struct dic_entry ***)&pKsd_t->udic[LANG_english])
+#define ADICT_HEAD      (*(struct dic_entry ***)&pKsd_t->adic[LANG_english])
 #endif
-#ifdef ENGLISH_UK
-#define DICT_LANG LANG_british
+#define DICT_ENTRY      pKsd_t->fdic_entries[LANG_english]
+#define UDICT_ENTRY     pKsd_t->udic_entries[LANG_english]
+#define ADICT_ENTRY     pKsd_t->adic_entries[LANG_english]
 #endif
-#ifdef GERMAN
-#define DICT_LANG LANG_german
-#endif
+
 #ifdef SPANISH_SP
-#define DICT_LANG LANG_spanish
+/* Use for Spanish */
+#define DICT_HEAD       ((struct dic_entry far * huge *)pKsd_t->fdic[LANG_spanish])
+#ifdef MSDOS
+#define UDICT_HEAD      ((char far * far *)pKsd_t->udic[LANG_spanish])
+#define ADICT_HEAD      ((char far * far *)pKsd_t->adic[LANG_spanish])
+#else
+#define UDICT_HEAD      (*(struct dic_entry ***)&pKsd_t->udic[LANG_spanish])
+#define ADICT_HEAD      (*(struct dic_entry ***)&pKsd_t->adic[LANG_spanish])
 #endif
+#define DICT_ENTRY      pKsd_t->fdic_entries[LANG_spanish]
+#define UDICT_ENTRY     pKsd_t->udic_entries[LANG_spanish]
+#define ADICT_ENTRY     pKsd_t->adic_entries[LANG_spanish]
+#endif
+
 #ifdef SPANISH_LA
-#define DICT_LANG LANG_latin_american
+/* Use for Latin american */
+#define DICT_HEAD       ((struct dic_entry far * huge *)pKsd_t->fdic[LANG_latin_american])
+#ifdef MSDOS
+#define UDICT_HEAD      ((char far * far *)pKsd_t->udic[LANG_latin_american])
+#define ADICT_HEAD      ((char far * far *)pKsd_t->adic[LANG_latin_american])
+#else
+#define UDICT_HEAD      (*(struct dic_entry ***)&pKsd_t->udic[LANG_latin_american])
+#define ADICT_HEAD      (*(struct dic_entry ***)&pKsd_t->adic[LANG_latin_american])
 #endif
+#define DICT_ENTRY      pKsd_t->fdic_entries[LANG_latin_american]
+#define UDICT_ENTRY     pKsd_t->udic_entries[LANG_latin_american]
+#define ADICT_ENTRY     pKsd_t->adic_entries[LANG_latin_american]
+#endif
+
+#ifdef GERMAN
+/* Use for German */
+#define DICT_HEAD       ((struct dic_entry far * huge *)pKsd_t->fdic[LANG_german])
+#ifdef MSDOS
+#define UDICT_HEAD      ((char far * far *)pKsd_t->udic[LANG_german])
+#define ADICT_HEAD      ((char far * far *)pKsd_t->adic[LANG_german])
+#else
+#define UDICT_HEAD      (*(struct dic_entry ***)&pKsd_t->udic[LANG_german])
+#define ADICT_HEAD      (*(struct dic_entry ***)&pKsd_t->adic[LANG_german])
+#endif
+#define DICT_ENTRY      pKsd_t->fdic_entries[LANG_german]
+#define UDICT_ENTRY     pKsd_t->udic_entries[LANG_german]
+#define ADICT_ENTRY     pKsd_t->adic_entries[LANG_german]
+#endif
+
 #ifdef FRENCH
-#define DICT_LANG LANG_french
+#define DICT_HEAD       ((struct dic_entry far * huge *)pKsd_t->fdic[LANG_french])
+#ifdef MSDOS
+#define UDICT_HEAD      ((char far * far *)pKsd_t->udic[LANG_french])
+#define ADICT_HEAD      ((char far * far *)pKsd_t->adic[LANG_french])
+#else
+#define UDICT_HEAD      (*(struct dic_entry ***)&pKsd_t->udic[LANG_french])
+#define ADICT_HEAD      (*(struct dic_entry ***)&pKsd_t->adic[LANG_french])
+#endif
+#define DICT_ENTRY      pKsd_t->fdic_entries[LANG_french]
+#define UDICT_ENTRY     pKsd_t->udic_entries[LANG_french]
+#define ADICT_ENTRY     pKsd_t->adic_entries[LANG_french]
 #endif
 
-
-#define DICT_INDEX       ((U32 *)pKsd_t->fdic_index[DICT_LANG])
-#define FDICT_INDEX      ((U32 *)pKsd_t->foreigndic_index[DICT_LANG])
-#define UDICT_INDEX      ((U32 *)pKsd_t->udic_index[DICT_LANG])
-#define ADICT_INDEX      ((U32 *)pKsd_t->adic_index[DICT_LANG])
-
-#define DICT_DATA       (((pKsd_t->fdic_data[DICT_LANG])))
-#define FDICT_DATA      (((pKsd_t->foreigndic_data[DICT_LANG])))
-#define UDICT_DATA      (((pKsd_t->udic_data[DICT_LANG])))
-#define ADICT_DATA      (((pKsd_t->adic_data[DICT_LANG])))
-
-#define DICT_ACCESS(x)       ((struct dic_entry *)(&(pKsd_t->fdic_data[DICT_LANG][pKsd_t->fdic_index[DICT_LANG][(x)]])))
-#define FDICT_ACCESS(x)      ((struct dic_entry *)(&(pKsd_t->foreigndic_data[DICT_LANG][pKsd_t->foreigndic_index[DICT_LANG][(x)]])))
-#define UDICT_ACCESS(x)      ((struct dic_entry *)(&(pKsd_t->udic_data[DICT_LANG][pKsd_t->udic_index[DICT_LANG][(x)]])))
-#define ADICT_ACCESS(x)      ((struct dic_entry *)(&(pKsd_t->adic_data[DICT_LANG][pKsd_t->adic_index[DICT_LANG][(x)]])))
-
-#define DICT_ENTRY      pKsd_t->fdic_entries[DICT_LANG]
-#define FDICT_ENTRY     pKsd_t->foreigndic_entries[DICT_LANG]
-#define UDICT_ENTRY     pKsd_t->udic_entries[DICT_LANG]
-#define ADICT_ENTRY     pKsd_t->adic_entries[DICT_LANG]
-
-#define DICT_BYTES      pKsd_t->fdic_bytes[DICT_LANG]
-#define FDICT_BYTES     pKsd_t->foreigndic_bytes[DICT_LANG]
-#define UDICT_BYTES     pKsd_t->udic_bytes[DICT_LANG]
-#define ADICT_BYTES     pKsd_t->adic_bytes[DICT_LANG]
-
-
-
-#endif // LS_DICTH
+#endif

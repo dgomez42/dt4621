@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force computers Inc., a Solectron Company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -29,14 +28,12 @@
  *
  * Rev     Who      Date            Description
  * ---     -----    -----------     -----------------------------------------
- * 001  MGS     04/22/1996      Added WIN32 includes and cmd.h
- * 002	SIK	    09/23/1996	    remove NEW_INDEX definition if in VOCAL mode
- * 003	GL	    04/21/1997	    BATS#357  Add the code for __osf__ build 
- * 004 	GL	    04/21/1997	    BATS#360  remove spaces before "#define" or "#if" 
- * 005  ETT     05oct98         added linux code
- * 006	ETT		11/19/1999		fixed stuff for osf...
- * 007	MGS		04/13/2000		Changes for integrated phoneme set 
- * 008 	CAB		10/16/00		Changed copyright info
+ * 001      MGS     04/22/1996      Added WIN32 includes and cmd.h
+ * 002	    SIK	    09/23/1996	    remove NEW_INDEX definition if in VOCAL mode
+ * 003	    GL	    04/21/1997	    BATS#357  Add the code for __osf__ build 
+ * 004 	    GL	    04/21/1997	    BATS#360  remove spaces before "#define" or "#if" 
+ * 005      ETT     05oct98         added linux code
+ * 006		ETT		11/19/1999		fixed stuff for osf...
  */              
 #ifndef CMDEFH
 #define CMDEFH 1
@@ -55,7 +52,6 @@
 #include "tts.h"
 #endif
 
-#include "l_all_ph.h"
 #include "defs.h"
 #include "port.h"
 #include "kernel.h"

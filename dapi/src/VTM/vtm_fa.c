@@ -1,11 +1,10 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force computers, Inc., a Solectron company. All rights Reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995,1998. All rights reserved.
- *    Copyright © 1984 by Dennis H. Klatt
- *    Copyright © 1984 Digital Equipment Corporation, Maynard, Mass.
+ * Copyright (c)        1984                    by Dennis H. Klatt
+ * Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -13,9 +12,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -28,61 +27,55 @@
  *
  ***********************************************************************
  *    Revision History:
- *  001		1-Sep-84 	DK		Initial creation
- *  002		17-Jan-85 	DK  	Add "multi-pulse" excitation
- *                    			(currently disabled).
- *  003 	19-Feb-85 	DK  	New Code: Change meaning of TILT to
- *                    			"spread glottis".
- *  004 	10-Mar-85 	DK  	Reorganize to look more like code used on chip.
- *  005 	16-Apr-85 	DK  	Set R6PB = -3728, R6PC = -851
- *                    			( F = 4900, BW = 2500 )
- *  006 	30-Apr-85 	DK  	Boost gain in cascade F1 to better avoid limit
- *                    			cycles. Try new random number generator.
- *  007 	13-Jul-85 	DK  	Do not modulate breathiness noise, make glottal
- *                    			closure occur at end of a period, --> T0
- *                    			continuous when NOPEN changes, fix lptilt()
- *                    			(MAJOR ERROR), also delete spdef par TILToff.
- *  008 	15-Jul-85 	DK  	TEMPORARY CHANGES FOR FIGURE GENERATION.
- *                    			see SHOW_VOICING.
- *  009 	22-Jul-85 	DK  	Add print statements for comparison with SPC
- *                    			code.
- *  010 	24-Jul-85 	DK  	Add small constant to output to avoid sign-bit
- *                    			noise. Use new variable "AVlind" to delay
- *                    			change in AV.
- *  011 	29-Jul-85 	DK  	Make sure R1ca does not overflow alotted bits.
- *  012 	10-Oct-92 	BH  	Clearly separated comments from code and
- *                    			added a consistent indentation style.
- *                    			Removed the changes added in 8 (SHOW_VOICING).
- *                    			Added in-line functions for filtering. The new
- *                    			functions are:
- *                    			TWO_ZERO_FILTER and TWO_POLE_FILTER.
- *                    			Set f6p and b6p to get the correct values for
- *                    			p6_a1 and p6_a2.
- *  013 	11-Feb-93 	BH  	Re-wrote to use floating point. The nasal
- *                    			anti-resonator and the nasal resonator were
- *                    			merged into one biquadratic filter. All filters
- *                    			are now in-line macros defined in include file
- *                    			"mfilter.h". Filter gains have been combined
- *                    			and/or moved around. There are a lot of
- *                    			gain multipliers which are only needed to stay
- *                    			compatible with the integer Vocal Tract Model
- *                    			driver code.
- *  014 	11-Mar-80 	??  	Modified version of synthesizer described in
- *								J. Acoust. Soc. Am., Mar. 1980. -- new voicing
- *								source.
- *  015 	03-Apr-95 	CJL 	File was fvtm.c. Is now vtm_f.c
- *  016		25mar98		tek		FVTM Integration (file now vtm_fa.c)
- *  017 	05/22/1998 	MGS 	changed case of TTS.H for __osf__
- *  018 	11/03/1998 	MGS  	BATS #782
- *  019		11/12/1998	ETT		you gotta initialize!  esp. floating points!
- *  020		11/20/1998	GL		BATS#828 use VTM_DEBUG to replace _DEBUG
- *  021  	12/16/98			BATS 845 k1 k2 mishandled causing bad nopen values
- *  022  	4/7/99 		eab		Modified SP_ for universal phonemes
- *  023  	9/1/00 				Changed fz coef calculation because old assumed the bandwidth (80)
-								New stuff now sets fnz and fnp bw at 200
- *	024  	9/21/00		EAB		Update for HLSYN(not complete) new functionality and 
- *								for incorporation with unified phonemes
- *  025		10/16/00	cab		Fixed copyright info and formatted comment section.
+ *   1.  1-Sep-84 DK  Initial creation
+ *   2. 17-Jan-85 DK  Add "multi-pulse" excitation
+ *                    (currently disabled).
+ *   3. 19-Feb-85 DK  New Code: Change meaning of TILT to
+ *                    "spread glottis".
+ *   4. 10-Mar-85 DK  Reorganize to look more like code used on chip.
+ *   5. 16-Apr-85 DK  Set R6PB = -3728, R6PC = -851
+ *                    ( F = 4900, BW = 2500 )
+ *   6. 30-Apr-85 DK  Boost gain in cascade F1 to better avoid limit
+ *                    cycles. Try new random number generator.
+ *   7. 13-Jul-85 DK  Do not modulate breathiness noise, make glottal
+ *                    closure occur at end of a period, --> T0
+ *                    continuous when NOPEN changes, fix lptilt()
+ *                    (MAJOR ERROR), also delete spdef par TILToff.
+ *   8. 15-Jul-85 DK  TEMPORARY CHANGES FOR FIGURE GENERATION.
+ *                    see SHOW_VOICING.
+ *   9. 22-Jul-85 DK  Add print statements for comparison with SPC
+ *                    code.
+ *  10. 24-Jul-85 DK  Add small constant to output to avoid sign-bit
+ *                    noise. Use new variable "AVlind" to delay
+ *                    change in AV.
+ *  11. 29-Jul-85 DK  Make sure R1ca does not overflow alotted bits.
+ *  12. 10-Oct-92 BH  Clearly separated comments from code and
+ *                    added a consistent indentation style.
+ *                    Removed the changes added in 8 (SHOW_VOICING).
+ *                    Added in-line functions for filtering. The new
+ *                    functions are:
+ *                    TWO_ZERO_FILTER and TWO_POLE_FILTER.
+ *                    Set f6p and b6p to get the correct values for
+ *                    p6_a1 and p6_a2.
+ *  13. 11-Feb-93 BH  Re-wrote to use floating point. The nasal
+ *                    anti-resonator and the nasal resonator were
+ *                    merged into one biquadratic filter. All filters
+ *                    are now in-line macros defined in include file
+ *                    "mfilter.h". Filter gains have been combined
+ *                    and/or moved around. There are a lot of
+ *                    gain multipliers which are only needed to stay
+ *                    compatible with the integer Vocal Tract Model
+ *                    driver code.
+ *  14. 11-Mar-80 ??  Modified version of synthesizer described in
+ *						J. Acoust. Soc. Am., Mar. 1980. -- new voicing
+ *						source.
+ *  15. 03-Apr-95 CJL File was fvtm.c. Is now vtm_f.c
+ *  16.	25mar98	tek		FVTM Integration (file now vtm_fa.c)
+ *  17. 05/22/1998 MGS changed case of TTS.H for __osf__
+ *  18. 11/03/1998 MGS  BATS #782
+ *  19	11/12/1998	ETT	you gotta initialize!  esp. floating points!
+ *  20	11/20/1998	GL	BATS#828 use VTM_DEBUG to replace _DEBUG
+ *  21  12/16/98	BATS 845 k1 k2 mishandled causing bad nopen values
  */
 
 #include "dectalkf.h"
@@ -212,9 +205,11 @@ void speech_waveform_generator(LPTTS_HANDLE_T phTTS)
   FLTPNT_T B2inHZ=SWG_INIT_VALUE;  /*  Second formant bw in Hz,    40 to 1000 */
   FLTPNT_T B3inHZ=SWG_INIT_VALUE;  /*  Third formant bw in Hz,     40 to 1000 */
   int T0inS4=SWG_INIT_VALUE;  /*  Pitch period ( pitch from 50 to 165 )  */
-  FLTPNT_T FNPinHZ=263;
-  FLTPNT_T BNPinHZ=80; 
-  FLTPNT_T BNZinHZ=80;
+#ifdef NEW_VTM
+  FLTPNT_T FNPinHZ;
+   int Glot_step;
+  FLTPNT_T glotnoise=0.0;
+#endif
 
 
   FLTPNT_T p2_b0=SWG_INIT_VALUE;
@@ -238,85 +233,8 @@ void speech_waveform_generator(LPTTS_HANDLE_T phTTS)
   FLTPNT_T BypassNoiseGain=SWG_INIT_VALUE;
 
   FLTPNT_T Noise=SWG_INIT_VALUE;       /*  Output of Random number generator  */
-  FLTPNT_T Noisef=SWG_INIT_VALUE;       /*  Flat spectrum noise */
-  FLTPNT_T Noiseb=SWG_INIT_VALUE;       /*  Noiseb breathiness (less low freq )  */
-  FLTPNT_T nolast=SWG_INIT_VALUE;       /*  memory  */
-  FLTPNT_T noblast=SWG_INIT_VALUE;       /*  memory  */
-
-
   FLTPNT_T NoiseOutput=SWG_INIT_VALUE; /*  Output of parallel resonators      */
   FLTPNT_T Output=SWG_INIT_VALUE;      /*  Output signal from the VTM         */
-  FLTPNT_T Frics=SWG_INIT_VALUE;      /*  Output traient pulse for plosives   */
-  FLTPNT_T amp_imp=SWG_INIT_VALUE;
-
-#define COMPRESSION_GAIN_TABLE_SIZE (64)
-S16 CompGainTable[COMPRESSION_GAIN_TABLE_SIZE] = {
-32358,
-32358,
-28672,
-28074,
-24444,
-21771,
-19703,
-18047,
-16686,
-15543,
-14568,
-13724,
-12985,
-12333,
-11751,
-11229,
-10758,
-10329,
-9938,
-9579,
-9248,
-8942,
-8658,
-8394,
-8148,
-7917,
-7701,
-7497,
-7306,
-7125,
-6954,
-6792,
-6638,
-6492,
-6352,
-6220,
-6093,
-5972,
-5857,
-5746,
-5640,
-5538,
-5440,
-5346,
-5256,
-5168,
-5085,
-5004,
-4925,
-4850,
-4777,
-4706,
-4638,
-4572,
-4508,
-4446,
-4386,
-4327,
-4271,
-4216,
-4162,
-4110,
-4059,
-4010
-};
-S16 CompGainIncrement = 5; // per-sample gain increase
 
 
 
@@ -379,8 +297,6 @@ S16 CompGainIncrement = 5; // per-sample gain increase
   /********************************************************************/
 
   T0inS4 =(int)( SampleRateScale * (FLTPNT_T)variabpars[OUT_T0]);
-  //eab FUTURE Should we iterpolate f0 as in klsyn93  but this requires that
-  //flutter and jitter be done after the interpolation
 
   /********************************************************************/
   /*  Scale F1inHZ, F2inHZ, and F3inHZ up or down in frequency        */
@@ -410,15 +326,9 @@ S16 CompGainIncrement = 5; // per-sample gain increase
   A5inDB = variabpars[OUT_A5];
   A6inDB = variabpars[OUT_A6];
   ABinDB = variabpars[OUT_AB];
-//why low tilts?? helpme
-  TiltInDB = variabpars[OUT_TLT]; //- 12;    /*  Tilt in dB at 3 kHz     */
-  
-	  TiltInDB =2;
-//FUTURE Fix the tilt filter for now just don't let it get too big.
-	if(TiltInDB >= 12)
-		TiltInDB =8;
-	
- 
+
+  TiltInDB = variabpars[OUT_TLT] - 12;    /*  Tilt in dB at 3 kHz     */
+
 
 
   AsperationGain = vtmLocal.SpeakerAsperationGain * dBtoLinear[APinDB + 10];
@@ -435,7 +345,7 @@ S16 CompGainIncrement = 5; // per-sample gain increase
   }
   else
   {
-    p2_gain = vtmLocal.SpeakerFricationGain * dBtoLinear[A2inDB + 13];
+    p2_gain = vtmLocal.SpeakerFricationGain * dBtoLinear[A2inDB + 12];
     p3_gain = vtmLocal.SpeakerFricationGain * dBtoLinear[A3inDB + 10];
     p4_b0 = vtmLocal.SpeakerFricationGain * dBtoLinear[A4inDB + 7];
     p5_b0 = vtmLocal.SpeakerFricationGain * dBtoLinear[A5inDB + 6];
@@ -443,13 +353,11 @@ S16 CompGainIncrement = 5; // per-sample gain increase
   }
 
   BypassNoiseGain = vtmLocal.SpeakerFricationGain * dBtoLinear[ABinDB + 5];
-
+#ifdef NEW_VTM
   /* Isn't really used yet but needs to be left in for compatibility 
   it's a place holder EAB 5/27/98*/
-	FNPinHZ=InverseSampleRateScale *variabpars[OUT_FNP];
-#ifdef HLSYN
-	BNZinHZ=InverseSampleRateScale *variabpars[OUT_BNZ];
-	BNPinHZ=InverseSampleRateScale *variabpars[OUT_BNP];
+	FNPinHZ=variabpars[OUT_FNP];
+	Glot_step = variabpars[OUT_GS];
 #endif
 
   /********************************************************************/
@@ -488,44 +396,32 @@ S16 CompGainIncrement = 5; // per-sample gain increase
     /******************************************************************/
     /******************************************************************/
 
-
     vtmLocal.randomx = vtmLocal.randomx * RandomMultiplier + RandomAddend;
-   
-		Noisef = 0.25 * (FLTPNT_T)vtmLocal.randomx; /*flat_spectrum*/
-	
-
+    Noise = 0.25 * (FLTPNT_T)vtmLocal.randomx;
 
     /******************************************************************/
     /*  Tilt down aspiration noise spectrum at high freqs by low-pass */
-    /*  filtering using a fliter with a zero at 5KHz to achieve a "soft" filter                                                  */
+    /*  filtering.                                                    */
     /******************************************************************/
 
-    MINIMUM_ONE_ZERO_FILTER( Noise,
-                             Noisef,
+    MINIMUM_ONE_POLE_FILTER( Noise,
+                             Noise,
                              vtmLocal.NoiseTiltDelay,
                              NOISE_TILT_A1 );
-
-	
-
-
-#ifdef OLDANDNOWOUT
 
     /******************************************************************/
     /*  Filter with Pi-rotated anti-resonator. (This is the same as   */
     /*  an ordinary anti-resonator except for the b1 coefficient has  */
     /*  it's sign flipped). Frequency = 3500, Bandwidth = 1600.       */
     /******************************************************************/
-according to notes this doesn;t work right unless inpout and output var 
-are diff
-    MINIMUM_TWO_ZERO_FILTER( Noise,
+
+    MINIMUM_TWO_ZERO_FILTER( NoiseOutput,
                              Noise,
                              vtmLocal.NoiseDelay_1,
                              vtmLocal.NoiseDelay_2,
                              Noise_b1,
                              Noise_b2 );
-    
-#endif
-
+    Noise = NoiseOutput;
 
     /******************************************************************/
     /*  Amplitude modulate the noise. Reduce noise amplitude during   */
@@ -533,39 +429,25 @@ are diff
     /*  LaryngealSourceGain" > 0.0. Otherwise                         */
     /*  iPositionToStartNoiseModulation is set to 0.                  */
     /******************************************************************/
-	
 
-    if ( vtmLocal.uiVoicePeriodSampleNumber < vtmLocal.uiPositionToStartNoiseModulation )
+    if ( vtmLocal.uiVoicePeriodSampleNumber < vtmLocal.iPositionToStartNoiseModulation )
       Noise = 0.5 * Noise;
-	
-	Noiseb = Noise - noblast;		/* BREATHINESS NOISE */
-	noblast = Noise;
-
-	//ns==0 won't really do waht we want?? single burst double burst
-	//helpme This isn't finished yet
-	Frics = vtmLocal.SpeakerFricationGain*Noise+amp_imp*50000*(uiNs==0);
 
     /******************************************************************/
 #ifdef ACI_LICENSE
 	doit();
 #else //ACI_LICENSE
-#ifndef LOWCOMPUTE
     for ( nsr4 = 0; nsr4 < 4; nsr4++ )
     {
-#endif
       /****************************************************************/
       /*  Future upgrade ?                                            */
       /*  When glottis closes, reduce F1 and B1.                      */
       /****************************************************************/
-#ifdef FUTURE
-if(uiNs == nopen)
-{ 
-	if(dF1hz > 0 || dB1hz > 0) //glottis closes
-		setR1(F1inHz + B1inHz)
-}
 
+#ifdef  F1_B1_UPGRADE
+
+      f1_b1_down();
 #endif
-
 
       /****************************************************************/
       /*  Compute next value of voicing wave. Calculate glottal pulse */
@@ -577,15 +459,22 @@ if(uiNs == nopen)
       /*  Delay a "LaryngealSourceGain" change.                       */
       /****************************************************************/
 
-      if ( vtmLocal.uiVoicePeriodSampleNumber > (vtmLocal.T0 - vtmLocal.iNumOpenSamples ))
+      if ( vtmLocal.uiVoicePeriodSampleNumber > ((int)vtmLocal.T0 - vtmLocal.iNumOpenSamples ))
       {
         vtmLocal.a -= vtmLocal.b;
         vtmLocal.DifferentiatedGlottalFlow += vtmLocal.a;
         vtmLocal.LaryngealSourcePitchSyncGain = vtmLocal.LaryngealSourceGain;
+#ifdef NEW_VTM
+		if(vtmLocal.LaryngealSourcePitchSyncGain > 40 && glotnoise == 0.0)
+		{
+			glotnoise= vtmLocal.SpeakerBreathinessPitchSyncGain *32000.0;
+		}
+#endif
+
       }
       else
       {
-#ifdef NEW_VTMm
+#ifdef NEW_VTM
 		   /* EAB 4/26/98 When glot_step is a big number, much greater then 10 it represents a more sinusoidal type of vocaliztion
 		  and when it is 10 or less it represents an exponential decay which is similar to instantaneous closure in males
 		  but with less high frequency energy as seen in many female voice and some males*/
@@ -631,18 +520,12 @@ if(uiNs == nopen)
       /*  glottis opens.                                              */
       /****************************************************************/
 
-      if ( vtmLocal.uiVoicePeriodSampleNumber == vtmLocal.T0 )
+      if ( vtmLocal.uiVoicePeriodSampleNumber == (int)vtmLocal.T0 )
       {
         /**************************************************************/
         /*  Reset period when 'uiVoicePeriodSampleNumber' reaches T0, */
         /*  when the glottis about to open                            */
         /**************************************************************/
-#ifdef FUTURE
-		if(dF1hz > 0 || dB1hz > 0)
-		{
-			setR1(F1inHz + B1inHz)
-		}
-#endif
 
         vtmLocal.uiVoicePeriodSampleNumber = 0;
 
@@ -656,11 +539,8 @@ if(uiNs == nopen)
         /**************************************************************/
 
         vtmLocal.LaryngealSourceGain = 8.0 * dBtoLinear[AVinDB + 4];
-#ifndef LOWCOMPUTE
+
         vtmLocal.T0 = T0inS4;          /*  T0inS4 remembers period in case     */
-#else
-		vtmLocal.T0 = T0inS4>>2;
-#endif
                               /*  more than 1 period in cur. frame.   */
         iTemp = vtmLocal.T0Jitter * vtmLocal.T0; ;  /*  Add jitter, if any.              */
         vtmLocal.T0 +=  iTemp;
@@ -700,29 +580,23 @@ if(uiNs == nopen)
         /*  noise if "LaryngealSourceGain" > 0.0.                     */
         /**************************************************************/
 
-        vtmLocal.uiPositionToStartNoiseModulation = 0;
+        vtmLocal.iPositionToStartNoiseModulation = 0;
 
         if ( vtmLocal.LaryngealSourceGain > 0.0 )
-          vtmLocal.uiPositionToStartNoiseModulation =  vtmLocal.iNumOpenSamples ;
+          vtmLocal.iPositionToStartNoiseModulation = (int)( 0.5 * vtmLocal.T0 );
 
         /**************************************************************/
         /*  Make the open portion of the differentiated glottal       */
         /*  waveform longer as TiltInDB increases.                    */
         /**************************************************************/
-		//eab FUTURE needs to be chnaged for t0*OQ/1010 nopen must not be bigger than  t0-2 or less than 40
-#ifndef LOWCOMPUTE
+
         vtmLocal.iNumOpenSamples = (int)(vtmLocal.k1 * vtmLocal.T0 + vtmLocal.k2);
-		vtmLocal.iNumOpenSamples += ( TiltInDB << 2 );
-#else
-		vtmLocal.iNumOpenSamples = (int)(vtmLocal.k1 * vtmLocal.T0 + (vtmLocal.k2/4.0));
-		vtmLocal.iNumOpenSamples += ( TiltInDB );
-#endif
-       // 
+        vtmLocal.iNumOpenSamples += ( TiltInDB << 2 );
 
         /**************************************************************/
         /*  Bound the open portion of the glottal waveform.           */
         /**************************************************************/
-#ifndef LOWCOMPUTE
+
         if ( vtmLocal.iNumOpenSamples < 40 )
         {
           vtmLocal.iNumOpenSamples = 40;
@@ -734,34 +608,15 @@ if(uiNs == nopen)
             vtmLocal.iNumOpenSamples = 263;
           }
         }
-#else
-		 if ( vtmLocal.iNumOpenSamples < 10 )
-        {
-          vtmLocal.iNumOpenSamples = 10;
-        }
-        else
-        {
-          if ( vtmLocal.iNumOpenSamples > 263/4 )
-          {
-            vtmLocal.iNumOpenSamples = 263/4;
-          }
-        }
-#endif
 
         if ( vtmLocal.iNumOpenSamples >= (int)( 0.75 * vtmLocal.T0 ))
           vtmLocal.iNumOpenSamples = (int)( 0.75 * vtmLocal.T0 );
-
-			//Future add in double pulsing of glottal source on every other pulse
 
         /**************************************************************/
         /*  Reset a & b, which determine shape of glottal waveform.   */
         /**************************************************************/
 
-#ifndef LOWCOMPUTE		
         vtmLocal.b = 0.0625 * B0[vtmLocal.iNumOpenSamples-40];
-#else
-	vtmLocal.b = 0.0625 * B0[vtmLocal.iNumOpenSamples-9];
-#endif
         vtmLocal.a = 0.333333333333333 * vtmLocal.b * (FLTPNT_T)vtmLocal.iNumOpenSamples;
 
         /**************************************************************/
@@ -774,67 +629,35 @@ if(uiNs == nopen)
 
         DESIGN_TWO_POLE_FILTER( vtmLocal.c1_a1, vtmLocal.c1_a2, vtmLocal.c1_b0, F1inHZ, B1inHZ );
 
-       /**************************************************************/
+        vtmLocal.CascadePathGain = vtmLocal.PartialCascadePathGain * vtmLocal.c3_b0 * vtmLocal.c2_b0 * vtmLocal.c1_b0;
+
+        /**************************************************************/
+        /*  Future upgrade ?                                          */
+        /*  Set pitch-synchronous changes to F1.                      */
+        /**************************************************************/
+
+#ifdef  F1_B1_UPGRADE
+
+        f1_b1_up();
+#endif
+
+        /**************************************************************/
         /*  Set coeficients of the nasal zero anti-resonator by table */
         /*  lookup.                                                   */
         /**************************************************************/
-#ifdef OLD_CALC
+
         Index = (int)( 0.125 * FZinHZ );
 
         vtmLocal.Nasal_b0 = Nasal_b0_Table[Index];
         vtmLocal.Nasal_b1 = Nasal_b1_Table[Index];
         vtmLocal.Nasal_b2 = Nasal_b2_Table[Index];
-#endif
-
-  DESIGN_TWO_POLE_FILTER( vtmLocal.NasalResonator_a1,
-                          vtmLocal.NasalResonator_a2,
-                          vtmLocal.NasalResonator_b0,
-                          FNPinHZ,
-                          BNPinHZ);
-  
- 
-
-
-/*
-    a1 = - exp( - 2 pi BW T )
-     a2 = 2 exp( - pi BW T) * cos( 2 pi FZinHZ T )
-     b0_T = 1.0 - a1 - a2
- 
-       b0 = Gain / b0_T
-       b1 = -a1 * b0_T
-       b2 = -a2 * b0_T
-	   */
-	
-	 Radius = radius_table[(int)( 0.125 * 80/*BW*/ )]; 
-     vtmLocal.Nasal_b1 = Radius * CosineTable[(int)( 0.125 * FZinHZ )]; 
-     vtmLocal.Nasal_b2 = - Radius * Radius; 		 
-	 vtmLocal.Nasal_b0= 1.0 -vtmLocal.Nasal_b2-vtmLocal.Nasal_b1;
-
-/* Now convert to antiresonator coefficients (a'=1/a, b'=-b/a, c'=-c/a) */
-/* It would be desirable to turn these divides into tables for chip impl. */
-	Radius =  vtmLocal.Nasal_b0; //Use radius as a temp variable
-	vtmLocal.Nasal_b0 = ( ( 1.0 )/ vtmLocal.Nasal_b0);
-	vtmLocal.Nasal_b1 = -(vtmLocal.Nasal_b1/Radius);
-	vtmLocal.Nasal_b2 = -(vtmLocal.Nasal_b2/Radius);
-
-	
-	
-
-      
-
-
-        vtmLocal.CascadePathGain = vtmLocal.PartialCascadePathGain * vtmLocal.c3_b0 * vtmLocal.c2_b0 * vtmLocal.c1_b0;
-	  
-		}
-
- 
-#ifndef LOWCOMPUTE
+      }
 
       /****************************************************************/
       /*  Downsampling low-pass filter.                               */
       /*  Decimate the glottal pulse sample rate by 4.                */
       /****************************************************************/
-			
+
       MINIMUM_TWO_POLE_FILTER( vtmLocal.DifferentiatedVoicing,
                                vtmLocal.DifferentiatedGlottalFlow,
                                vtmLocal.LowPassDelay_1,
@@ -844,12 +667,7 @@ if(uiNs == nopen)
 
       vtmLocal.uiVoicePeriodSampleNumber++;
     }
-#else
-		
-          vtmLocal.DifferentiatedVoicing = vtmLocal.DifferentiatedGlottalFlow ;
-	      vtmLocal.uiVoicePeriodSampleNumber++;
-    
-#endif
+
 #endif //ACI_LICENSE
 
 
@@ -869,8 +687,21 @@ if(uiNs == nopen)
     /******************************************************************/
     /*  Add breathiness to voicing.                                   */
     /******************************************************************/
+#ifdef NEW_VTM
+	{
+			/* eab 4/14/98 glotnoise nissing clear to zero to reset*/
+	 if(glotnoise > 300.0)
+		 glotnoise -= 300.0;
+	else if(glotnoise > 0.0)/* eab 4/16/98 for debug kater can be just else*/
+		glotnoise = 0.0;
+	vtmLocal.DifferentiatedVoicing += glotnoise * Noise;
+	
 
-    vtmLocal.DifferentiatedVoicing += vtmLocal.SpeakerBreathinessPitchSyncGain * Noiseb;
+	}
+#else
+
+    vtmLocal.DifferentiatedVoicing += vtmLocal.SpeakerBreathinessPitchSyncGain * Noise;
+#endif /*new_vtm*/
 
     /******************************************************************/
     /*  Apply the variable gain to the breathy voicing.               */
@@ -882,9 +713,8 @@ if(uiNs == nopen)
     /*  Add aspiration to the voicing.                                */
     /******************************************************************/
 
-    //vtmLocal.DifferentiatedVoicing += AsperationGain * Noise;
-	Output = vtmLocal.DifferentiatedVoicing;
-	
+    vtmLocal.DifferentiatedVoicing += AsperationGain * Noise;
+
     /******************************************************************/
     /******************************************************************/
     /*                                                                */
@@ -901,7 +731,6 @@ if(uiNs == nopen)
     /*                                                                */
     /******************************************************************/
     /******************************************************************/
-	
 
     BIQUADRATIC_FILTER( Output,
                         vtmLocal.DifferentiatedVoicing,
@@ -912,30 +741,7 @@ if(uiNs == nopen)
                         vtmLocal.Nasal_b0,
                         vtmLocal.Nasal_b1,
                         vtmLocal.Nasal_b2 );
-#ifdef notyet
 
-		MINIMUM_TWO_POLE_FILTER(vtmLocal.DifferentiatedVoicing,
-                            vtmLocal.DifferentiatedVoicing/10,
-							vtmLocal.NasalDelay_1,
-							vtmLocal.NasalDelay_2,
-							vtmLocal.NasalResonator_a1,
-							vtmLocal.NasalResonator_a2,
-                            );
-
-
-			MINIMUM_TWO_ZERO_FILTER( Output,
-                             vtmLocal.DifferentiatedVoicing,
-							/* vtmLocal.Nasal_b0,*/
-                             vtmLocal.NoiseDelay_1,
-                             vtmLocal.NoiseDelay_2,
-							 vtmLocal.Nasal_b1,
-							 vtmLocal.Nasal_b2 ,
-                             );
-
-#endif			
-  
-
-			//vtmLocal.iwave[uiNs] = (S16_T)( vtmLocal.DifferentiatedVoicing*10.0 );
     /******************************************************************/
     /*  Fifth Formant of Cascade Vocal Tract.                         */
     /*  This filter is not used if the sample rate is too low.        */
@@ -980,29 +786,27 @@ if(uiNs == nopen)
     /******************************************************************/
     /*  Second Formant of Cascade Vocal Tract.                        */
     /******************************************************************/
-			MINIMUM_TWO_POLE_FILTER( Output,
+
+    MINIMUM_TWO_POLE_FILTER( Output,
                              Output,
                              vtmLocal.c2_Delay_1,
                              vtmLocal.c2_Delay_2,
                              vtmLocal.c2_a1,
-                             vtmLocal.c2_a2,
-							 );
+                             vtmLocal.c2_a2 );
 
-			  /******************************************************************/
+    /******************************************************************/
     /*  First Formant of Cascade Vocal Tract                          */
     /*  This filter includes the gain for the cascade path.           */
     /******************************************************************/
-//vtmLocal.iwave[uiNs] = (S16_T)( Output/10.0 );
-    
+
     TWO_POLE_FILTER( Output,
                      Output,
                      vtmLocal.c1_Delay_1,
                      vtmLocal.c1_Delay_2,
                      vtmLocal.c1_a1,
                      vtmLocal.c1_a2,
-					vtmLocal.CascadePathGain);
+                     vtmLocal.CascadePathGain );
 
-				
     /******************************************************************/
     /******************************************************************/
     /*  PARALLEL VOCAL TRACT                                          */
@@ -1011,8 +815,6 @@ if(uiNs == nopen)
     /*  with alternating sign.                                        */
     /******************************************************************/
     /******************************************************************/
-
-	
 
     /******************************************************************/
     /*  Sixth Formant of Parallel Vocal Tract.                        */
@@ -1059,7 +861,7 @@ if(uiNs == nopen)
                      p4_b0 );
 
     Output = NoiseOutput - Output;
-	
+
     /******************************************************************/
     /*  Third Formant of Parallel Vocal Tract.                        */
     /******************************************************************/
@@ -1097,48 +899,8 @@ if(uiNs == nopen)
     /******************************************************************/
     /*  Perform scaling and clipping for 16 bit output.               */
     /******************************************************************/
-	Output = Output * vtmLocal.OutputScaleFactor;
-#ifdef COMPRESSION
-    
-		// tek 29oct98 do a simple bit of compression. 
-	// This algorithm uses a look-up table to quickly 
-	// find the maximum gain for a sample (to avoid having to 
-	// do a calculation for each).
-	
-		 sabs = (S16_T)( Output );
-	
 
-		// get absolute value..
-		if (sabs<0)
-			sabs = -sabs;
-
-		pVtm_t->sGain += CompGainIncrement;
-
-
-		// get the gain from the lookup table
-		// shift by 9 gives us six bits of index,
-		// because the sign bit is always 0.
-		stGain = CompGainTable[(sabs)>>9];
-		if (stGain < pVtm_t->sGain)
-		{
-			// reduce gain
-			pVtm_t->sGain = stGain;
-		}
-		// scale the sample
-		// this is probably frac4mul.. at any rate, it's 
-		// Q0*Q12
-		sabs = (S16)(((S32)sabs * (S32)pVtm_t->sGain)>>12);
-		// put it back, with the correct sign
-		if (Output<0)
-		{
-	    vtmLocal.iwave[uiNs] = (S16_T)-sabs;
-		}
-		else
-		{
-	    vtmLocal.iwave[uiNs] = (S16_T)sabs;
-		}
-	
-#else	
+    Output = Output * vtmLocal.OutputScaleFactor;
 
     if ( Output > 32767.0 )
       Output = 32767.0;
@@ -1147,7 +909,6 @@ if(uiNs == nopen)
         Output = -32768.0;
 
     vtmLocal.iwave[uiNs] = (S16_T)( Output );
-#endif
   }
 
 
@@ -1191,7 +952,7 @@ void InitializeInstanceData(LPTTS_HANDLE_T phTTS)
   //pVtm_t->fMaximumFrequency = DEFAULT_MAXIMUM_FREQUENCY;
   pVtm_t->uiVoicePeriodSampleNumber=0;
   pVtm_t->iNumOpenSamples=0; 
-  pVtm_t->uiPositionToStartNoiseModulation=0;
+  pVtm_t->iPositionToStartNoiseModulation=0;
   pVtm_t->DifferentiatedGlottalFlow=0;
   pVtm_t->DifferentiatedVoicing=0;
   pVtm_t->k1=0;    
@@ -1263,7 +1024,6 @@ void InitializeInstanceData(LPTTS_HANDLE_T phTTS)
   pVtm_t->LaryngealSourceGain=0;
   pVtm_t->SpeakerBreathinessPitchSyncGain=0;	// these must be zero to keep the VTM quiet 
   pVtm_t->LaryngealSourcePitchSyncGain=0;		// after a new spdef (they will be left from the last one)
-  pVtm_t->randomx=9;
 
 }
 
@@ -1275,12 +1035,10 @@ void InitializeInstanceData(LPTTS_HANDLE_T phTTS)
 /**********************************************************************/
 /**********************************************************************/
 
-#define RSP_INIT_VALUE (0)
+#define RSP_INIT_VALUE (13579)
 void read_speaker_definition(LPTTS_HANDLE_T phTTS)
 {
-
-	PVTM_T pVtm_t = phTTS->pVTMThreadData;
-   SPD_CHIP * pSpeakerDefinition;
+   SP_CHIP * pSpeakerDefinition;
    int iDeltaGainInDB=RSP_INIT_VALUE;
 
   /********************************************************************/
@@ -1297,7 +1055,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
    FLTPNT_T b5p=RSP_INIT_VALUE;  /*  Bandwidth of fixed parallel 5th formant   */
    //FLTPNT_T f6p;  /*  Frequency of fixed parallel 6th formant   */
    //FLTPNT_T b6p;  /*  Bandwidth of fixed parallel 6th formant   */
-   FLTPNT_T fnp=InverseSampleRateScale *FNP;  /*  Frequency of fixed nasal formant          */
+   FLTPNT_T fnp=FNP;  /*  Frequency of fixed nasal formant          */
    FLTPNT_T bnp=BNP;  /*  Bandwidth of fixed nasal formant          */
    FLTPNT_T flp=RSP_INIT_VALUE;  /*  Freq. of fixed glottal decimating filter  */
    FLTPNT_T blp=RSP_INIT_VALUE;  /*  BW of fixed glottal decimating filter     */
@@ -1307,6 +1065,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
    S16_T abrg=RSP_INIT_VALUE;    /*  Gain factor for breathiness               */
    S16_T apg=RSP_INIT_VALUE;     /*  Gain factor for aspiration                */
    S16_T afg=RSP_INIT_VALUE;     /*  Gain factor for frication                 */
+   S16_T rnpg=RSP_INIT_VALUE;    /*  Gain factor for nasal pole resonator      */
    S16_T a5gain=RSP_INIT_VALUE;  /*  Gain in dB for the 5th cascade resonator. */
    S16_T a4gain=RSP_INIT_VALUE;  /*  Gain in dB for the 4th cascade resonator. */
    S16_T a3gain=RSP_INIT_VALUE;  /*  Gain in dB for the 3rd cascade resonator. */
@@ -1325,6 +1084,8 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
    FLTPNT_T BW=RSP_INIT_VALUE;
    FLTPNT_T Radius=RSP_INIT_VALUE;
    FLTPNT_T Temp=RSP_INIT_VALUE;
+  // get the goods..
+  PVTM_T pVtm_t = phTTS->pVTMThreadData;
 
    pVtm_t->ldspdef = 1; // set the flag to skip packets on init
 
@@ -1332,7 +1093,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   InitializeInstanceData(phTTS);
 
 
-  pSpeakerDefinition	= (SPD_CHIP *)&(pVtm_t->parambuff[1]);  //spdeftochip = &(pVtm_t->parambuff[1]);
+  pSpeakerDefinition	= (SP_CHIP *)&(pVtm_t->parambuff[1]);  //spdeftochip = &(pVtm_t->parambuff[1]);
 
   DESIGN_TWO_POLE_FILTER( pVtm_t->NasalResonator_a1,
                           pVtm_t->NasalResonator_a2,
@@ -1371,12 +1132,13 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
 
   DESIGN_TWO_POLE_FILTER( pVtm_t->c4_a1, pVtm_t->c4_a2, Temp, f4c, b4c );
 #ifdef VTM_DEBUG
+ //DEBUGDEBUGDEBUG
   { char szTemp[256];
   sprintf(szTemp,"f4c:%f b4c:%f c4_a1:%f c4_a2:%f\n",
 	  f4c,b4c,pVtm_t->c4_a1, pVtm_t->c4_a2);
   OutputDebugString(szTemp);
   }
- 
+ //DEBUGDEBUGDEBUG
 #endif //VTM_DEBUG
 
 
@@ -1470,7 +1232,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
     (FLTPNT_T)pSpeakerDefinition->nopen1; /* 14  */
   /* EAB 12/16/98 k2 is a pure int(number of samples to add to 
   min calculation of of nopen BATS 845 */
-  pVtm_t->k2 = pSpeakerDefinition->nopen2; /* 15 */
+  pVtm_t->k2 = (FLTPNT_T)pSpeakerDefinition->nopen2; /* 15 */
 
   /********************************************************************/
   /*  Breathiness coefficient.                                        */
@@ -1508,8 +1270,8 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*  Gain of the nasal pole resonator of cascade filter section.     */
   /********************************************************************/
 
-  
-  pVtm_t->NasalResonator_b0 = dBtoLinear[pSpeakerDefinition->rnpgain];
+  rnpg = pSpeakerDefinition->rnpgain;   /*  20                        */
+  pVtm_t->NasalResonator_b0 = dBtoLinear[rnpg];
 
   /********************************************************************/
   /*                                                                  */
@@ -1541,7 +1303,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
   /*                                                                  */
   /********************************************************************/
 
-  pVtm_t->PartialCascadePathGain = 32264.0 * c1_gain * c2_gain * c3_gain
+  pVtm_t->PartialCascadePathGain = 11264.0 * c1_gain * c2_gain * c3_gain
     * pVtm_t->c4_b0 * pVtm_t->c5_b0 * pVtm_t->NasalResonator_b0;
 
   /********************************************************************/
@@ -1566,10 +1328,7 @@ void read_speaker_definition(LPTTS_HANDLE_T phTTS)
 
   apg = pSpeakerDefinition->apgain;     /*  22                        */
   pVtm_t->SpeakerAsperationGain = 8.0 * dBtoLinear[apg];
-#ifdef COMPRESSION
-  // set the initial gain fairly low, it will quickly set itself.
-  pVtm_t->sGain = 8418;
-#endif //COMPRESSION
+
   /********************************************************************/
   /*  Calculate the output scale factor based on the delta gain in dB */
   /********************************************************************/
@@ -1619,7 +1378,7 @@ void SetSampleRate( LPTTS_HANDLE_T phTTS,  unsigned int uiSampRate )
   /********************************************************************/
 
   phTTS->pKernelShareData->uiSampleRate = uiSampRate;
-  pVtm_t->SampleRate = uiSampRate;
+  pVtm_t->SampleRate = (FLTPNT_T)uiSampRate;
   SampleRateScale = pVtm_t->SampleRate * 0.0001;
   InverseSampleRateScale = 1.0 / SampleRateScale;
   MaximumFrequency = MAXIMUM_FREQUENCY_SCALING * pVtm_t->SampleRate;
@@ -1645,7 +1404,7 @@ void SetSampleRate( LPTTS_HANDLE_T phTTS,  unsigned int uiSampRate )
 /* MGS 11/03/1998 BATS#782 Fixed 8KHz voices*/
   pKsd_t->async_voice = pKsd_t->last_voice ;
   pKsd_t->async_change |= ASYNC_voice;
-	
+
 
   return;
 }
@@ -1678,13 +1437,13 @@ void InitializeVTM(LPTTS_HANDLE_T phTTS)
   variabpars = &pVtm_t->parambuff[1];
 
   variabpars[OUT_T0] = 100;
-  variabpars[OUT_F1] = 500;
-  variabpars[OUT_F2] = 1500;
+  variabpars[OUT_F1] = 2000;
+  variabpars[OUT_F2] = 2000;
   variabpars[OUT_F3] = 2000;
   variabpars[OUT_FZ] = 290;
-  variabpars[OUT_B1] = 90;
-  variabpars[OUT_B2] = 120;
-  variabpars[OUT_B3] = 150;
+  variabpars[OUT_B1] = 2000;
+  variabpars[OUT_B2] = 2000;
+  variabpars[OUT_B3] = 2000;
   variabpars[OUT_AV] = 0;
   variabpars[OUT_AP] = 0;
   variabpars[OUT_A2] = 0;
@@ -2003,42 +1762,6 @@ void DumpInstanceData( LPTTS_HANDLE_T phTTS)
 #endif //VTM_DEBUG
 #endif //FP_VTM
 }
-#ifdef FUTURE
-/* Impliment pitch-synch change to F1,B1 so both rise when glottis open */
-
-setR1(Fx,Bx)
- int Fx;	/* Desired F1 value */
- int Bx;	/* Desired B1 value */
-{
-
-	    setabc(Fx,Bx,&r1ca,&r1cb,&r1cc);			/* 7a. */
-
-/*	  Adjust memory variables to have proper levels for a given sudden
-          change to F1hz.
-          Approximate r1c_n' = r1c_n * sqrt(r1ca/r1calast)
-	  by r1c_n' = r1c_n * (F1hz/F1hzlast) */
-
-	    if ((F1last != 0) && (Fx < F1last)) {
-		anorm1 = Fx / anorm1;	/* Use logtab[] and loginv[]: */
-					/* logfx = logtab[Fx>>3];  do always */
-					/* anorm1 = loginv[logfx-logfxlast]; */
-					/* logfxlast = logfx;	   do always */
-/*	      For reasons that I don't understand, amplitude compensation
-              only needed when a formant goes down in frequency */
-		r1c_1 = r1c_1 * anorm1;
-		r1c_2 = r1c_2 * anorm1;
-	    }
-	    F1last = Fx;	/* For print only */
-	    anorm1 = Fx;	/* Save to use next time in denom of divide */
-
-/*	  Impose A1 amplitude if using parallel config for vowel synthesis */
-
-	    if (cascparsw == PARALLEL) {
-		r1ca *= amp_parvF1;
-	    }
-
-}
-#endif
 
 
 #endif //FP_VTM

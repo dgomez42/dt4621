@@ -3,7 +3,6 @@
  ***********************************************************************
  *
  *                           Copyright (c)
- *	  Copyright © 2000-2001 Force Computers, Inc., a Solectron Company. All rights reserved.
  *    (c) Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -12,9 +11,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -115,11 +114,6 @@
  *	053	MGS		03/03/1998  BATS 874 fixed word state 
  *	054	MGS		06/02/1999	BATS 895 Fixed problem with spanish phone numbers with 9 
  *	055	MGS		10/14/1999	BATS#900 Fixed indexing in spanish phone numbers
- *	056	MGS		04/05/2000	fixed problem with "this is com2" pronounced as "this is c om 2" with indexing
- *	057	NAL		06/12/2000	Warning removal
- *  058 CAB		10/16/2000	Changed copyright info
- *	059	MFG		12/21/2000	fixed Windows CE warning 
- *	059	MFG		01/16/2001	omited Wince 300 from Windows CE warning 
  */
 
 /*
@@ -147,11 +141,8 @@
 #include "tts.h"
 #endif
 #ifdef __linux__
-#include <stdlib.h>
 #include "tts.h"
 #endif
-
-void cm_util_flush_init(LPTTS_HANDLE_T); // NAL warning removal
 
 #endif /* PARSER_STANDALONE_DEBUG */
 
@@ -268,13 +259,6 @@ unsigned int char_type_table[16] = {
 	TYPE_white,
 	TYPE_digit
 };
-
-
-#if	(UNDER_CE == 200) || (UNDER_CE == 211)
-_stricmp(const char *, const char *);
-#endif
-
-
 
 /* function prototypes */ 
 int par_match_set(unsigned char *current_rule,
@@ -982,7 +966,7 @@ preturn_value_t par_process_input(PKSD_T pKsd_t,
 #endif
 	U8 *		 		current_rule;	/* a pointer to the current rule */
 #if (defined DISPLAY_RULES_HIT) || !(defined PARSER_STANDALONE_DEBUG)
-	unsigned int		current_rule_R_value=0;
+	unsigned int		current_rule_R_value;
 #endif
 	int 				cur_rule_next_hit;
 	int					cur_rule_next_miss;
@@ -1479,8 +1463,7 @@ preturn_value_t par_process_input(PKSD_T pKsd_t,
 							{
 								memcpy(new_input+(save_ret.input_pos+save_ret.input_offset-size_diff),output_array+(save_ret.output_offset+save_ret.output_pos),output_size);
 								/* copy the index data */
-								// MGS 04/05/2000 fixed problem with "this is com2" pronounced as "this is c om 2" with indexing
-								par_copy_index_list(new_input_indexes,(save_ret.input_pos+save_ret.input_offset-size_diff),output_indexes,(save_ret.output_offset+save_ret.output_pos),output_size);
+								par_copy_index_list(new_input_indexes,(save_ret.input_pos+save_ret.input_pos-size_diff),output_indexes,(save_ret.output_offset+save_ret.output_pos),output_size);
 								/* hit_ret.input_offset+=size_diff; */
 								new_ret.input_offset=save_ret.input_offset-size_diff;
 								new_ret.output_offset=save_ret.output_offset;
@@ -1941,14 +1924,13 @@ void par_match_rule(unsigned char *current_rule,
 											*/
 	U8 *new_rule;
 	int in_rule_index;
-	int next_rule_number,rule_p;
-	//int length=0;
+	int next_rule_number,rule_p,length=0;
 	int length_of_input;
 	int temp;
 #ifdef GERMAN_COMPOUND_NOUNS
-	int insert_operation_flags=0;
+	int insert_operation_flags;
 #endif
-	U8 end_of_match=0;
+	U8 end_of_match;
 //	U8 end_of_action;
 //	U8 end_of_hit;
 											
@@ -2859,7 +2841,7 @@ int par_break_down_word(unsigned char *input,unsigned char *output)
 int par_find_word_in_dict(int head, unsigned char *word, int *positions, int depth,int *num_pos)
 {
 	//removed unused vairable 
-	int i;
+	//int i;
 	comp_noun_table_entry *cur;
 	if (head==NOUN_UNUSED_ENTRY)
 	{
@@ -2926,24 +2908,6 @@ int par_find_word_in_dict(int head, unsigned char *word, int *positions, int dep
 			return(0);
 		}
 	}
-	if (cur->word_ending & 4)
-	{
-		for (i=0;i<cur->length;i++)
-		{
-			if (word[0]==(cur->foo.sentry[i].character))
-			{
-				return(par_find_word_in_dict(cur->foo.sentry[i].entry,word+1,positions,depth+1,num_pos));
-			}
-		}
-		if (*num_pos>0)
-		{
-			return(1);
-		}
-		else
-		{
-			return(0);
-		}		
-	}
 	if (noun_character_mapping_table[word[0]]>(cur->length))
 	{
 		if (*num_pos>0)
@@ -3007,7 +2971,7 @@ void par_insert_string(unsigned char *current_rule,
 	int pos,new_loc,off;
 	//055	MGS		10/14/1999	BATS#900 Fixed indexing in spanish phone numbers
 	int i;
-	index_data_t temp_index={{0,0,0}};
+	index_data_t temp_index={0,0,0};
 	
 #ifdef GERMAN_COMPOUND_NOUNS
 	if (insert_operation_flags & BIN_AFTER_FLAG)
@@ -3599,10 +3563,10 @@ int par_search_for_word(unsigned char *input,
 						  int dict_state_flag)
 						  
 {
-	int high,low,pos=0;
+	int high,low,pos;
 	int dict_number;
-	int value=0;
-	int rev_same=0,for_same=0,npos=0;
+	int value;
+	int rev_same=0,for_same=0,npos;
 	int save_for;
 #ifdef DEBUG
 	printf("entering par_search_for_word\n");
@@ -5350,7 +5314,7 @@ int par_match_digits(unsigned char *current_rule,
 										* is still in the range found so far */
 	int	satisfied_start= -1;			/* holds the starting value of the number in satisfied_min_cond */
 	int temp_num=0;						/* a temporary variable to hold the current number being processes */
-	//int end_of_type=0;					/* flag that signals the end of the type specifier has been reached in the rule */
+	int end_of_type=0;					/* flag that signals the end of the type specifier has been reached in the rule */
 	register int i=0;
 	int counter;          
 	//int find_type= -2;						/* the type that par_look_ahead found */
@@ -5976,7 +5940,7 @@ int par_match_set(unsigned char *current_rule,
 		rule_p++; /* go to the next section */
 		while ((new_ret.rule<=current_rule[rule_p]) && (a_success==FAIL))
 		{
-			if ((new_char_type=(current_rule[new_ret.rule] & BIN_OPERATION_MASK)))
+			if (new_char_type=(current_rule[new_ret.rule] & BIN_OPERATION_MASK))
 			{
 				num_chars_matched=par_match_string(current_rule,new_char_type,input_array,match_array,&new_ret,range_value,0,0);
 				length+=num_chars_matched;

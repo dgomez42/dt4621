@@ -1,9 +1,8 @@
 /*
  ***********************************************************************
  *
- *                           Coyright ©
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
- *    Copyright © 2000 Force Computers Inc., a Solectron Company. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -27,9 +26,6 @@
  *
  ***********************************************************************
  *    Revision History:
- * 	  Rev	Date		Who		Description
- *    ---   ----		---		-------------
- *	  001	09/21/00	CAB		Fixed copyright info
  */
 
 #ifndef VFMFILTR_H
@@ -452,10 +448,10 @@
 
 /**********************************************************************/
 /*                                                                    */
-/*  Macro: MINIMUM_ONE_ZERO_FILTER                                    */
+/*  Macro: MINIMUM_ONE_POLE_FILTER                                    */
 /*  Author: Bill Hallahan                                             */
 /*  Date: February 17, 1992                                           */
-/*	Eab changed to one zero filter 9/00								  */
+/*                                                                    */
 /*  Abstract:                                                         */
 /*                                                                    */
 /*    This macro defines a first order canonic section which          */
@@ -491,12 +487,12 @@
 /*                                                                    */
 /**********************************************************************/
 
-#define MINIMUM_ONE_ZERO_FILTER( Yout, \
+#define MINIMUM_ONE_POLE_FILTER( Yout, \
                                  Xin, \
                                  Delay_1, \
                                  a1 ) \
   Yout = a1 * Delay_1 + Xin; \
-  Delay_1 = Xin;
+  Delay_1 = Yout;
 
 /**********************************************************************/
 /*                                                                    */

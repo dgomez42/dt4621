@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -33,23 +32,16 @@
  *  003 SIK		07/12/1996  Cleaning up and maintenance
  *  004	EAB		07/31/1996	Fixed typo with silence for single vowel phrases 
  *  005	GL		10/30/1996  Merge the changes from V43 code base.
- * 	006 EAB     02/06/1997 Isolated problem that was causing spa and pa to have the same VOT time.
+ * 	006 EAB     2/6/97      Isolated problem that was causing spa and pa to have the same VOT time.
  *  007 EDB		10/19/1997	use phTTS handler to replace pDph_t
- *  008 EAB		05/23/1998	The BATS660 found a problem with the level of the silenced glotal
+ *  008 EAB		5/23/98		The BATS660 found a problem with the level of the silenced glotal
  *							stop in SLOWTALK in US ENGLISH too
- *  009 EAB		05/18/1998  BATS249 removed unused variable pholm2.
- *	010  EAB	05/20/1998  BATS681  Remove unneeded code--debugforward && debugbackwards
- *  010 EAB	    			Reduced level of hardcoded voicebar and modified aspiration levels for new voice
- *  011 EAB 	02/03/1999 	Added in code suggested by Dennis including supplyinfg a weak burst for df and th
- *  012 EAB 	03/26/1999 	BATS 878 Fixed the burst-plosive and plosive-plosive problem 
- *  013	MGS		04/13/2000	Changes for integrated phoneme set 
- *  014 NAL		06/12/2000	Warning removal
- *  015 EAB     06/28/2000  Unified Phoneme Set Changes     
- *  016 CHJ		07/20/2000	Removed & PVALUE when comparing to USP_*. The language bits need to be set.
- *  017 CAB		10/18/2000	Changed copyright info and formmated comments
- *	018	MGS		12/13/2000	Further optimization on gettar
- *	019	MGS		01/18/2001	Removed arg1 arg2 and arg3 from calculations
+ *  009 EAB		5/18/98  	BATS249 removed unused variable pholm2.
+ *	010  EAB	5/20/98     BATS681  Remove unneeded code--debugforward && debugbackwards
+ *  010 EAB	Reduced level of hardcoded voicebar and modified aspiration levels for new voice
+ *
  */
+
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 /* C.                      G E T T A R                              	 */
@@ -57,10 +49,11 @@
  
  
 /*
- *      Function Name: gettar()      
+ *      Function Name:       
  *
  *  	Description: Get target value (or a pointer to first value of diphthong specification 
  * 					 (do not compute any coarticulatory influences of adjacent phones)         
+ *
  *      Arguments: PDPH_T pDph_t, 
  *				   short nphone_temp
  *
@@ -68,63 +61,45 @@
  *
  *      Comments:
  *
+ *	
  */
-extern short us_place[];
 
-short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
+static short gettar (LPTTS_HANDLE_T phTTS, short nphone_temp)
 {
-	short                   phone_temp , phlas_temp , phnex_temp, tartemp, pphotr, begtypnex, npar;
+	short                   phone_temp, phlas_temp, phnex_temp, tartemp, pphotr, begtypnex, npar;
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
 
-	if( PFUSA != pDph_t->last_lang)
-	{
-		pDph_t->last_lang = PFUSA;
-		if(pDph_t->malfem == MALE)
-		{
-			pDph_t->p_locus = us_maleloc;	   			/* Use MALE tables */
-			pDph_t->p_diph = us_maldip;
-			pDph_t->p_tar = us_maltar;
-			pDph_t->p_amp = us_malamp;
-		}
-		else
-		{
-			pDph_t->p_locus = us_femloc;	   			/* Use FEMALE tables */
-			pDph_t->p_diph = us_femdip;
-			pDph_t->p_tar = us_femtar;
-			pDph_t->p_amp = us_malamp;
-		}
-	}
-
 	npar = pDphsettar->np - &PF1;
 	if (pDphsettar->np < &PFZ)                      
-		pphotr = (npar) * US_TOT_ALLOPHONES;
+		pphotr = (npar) * TOT_ALLOPHONES;
 	else
-		pphotr = (npar - 1) * US_TOT_ALLOPHONES;
+		pphotr = (npar - 1) * TOT_ALLOPHONES;
 		/* No table entries for PAP parameter */
 
-	phlas_temp = get_phone(pDph_t,nphone_temp - 1);
-	phone_temp = get_phone(pDph_t,nphone_temp);
-	phnex_temp = get_phone(pDph_t,nphone_temp + 1);
+	phlas_temp = get_phone (pDph_t, nphone_temp - 1);
+	phone_temp = get_phone (pDph_t, nphone_temp);
+	phnex_temp = get_phone (pDph_t, nphone_temp + 1);
 
 	/* GETTAR:  F1, F2, F3, B1, B2, B3 */
 	if ((pDphsettar->par_type = partyp[npar]) IS_FORM_FREQ_OR_BW)
 	{
-		if ((tartemp = pDph_t->p_tar[(phone_temp & PVALUE)  + pphotr]) < -1)
+		if ((tartemp = pDph_t->p_tar[phone_temp + pphotr]) < -1)
 		{
+			/* printf("tartem1 %d of %d \n",*tartemp,phone_temp); */
 			return (tartemp);		   /* Pointer to diph info in p_diph[] */
 		}
 		else if (tartemp == -1)
 		{
 			/* Tar undefined, use tarval of next segment */
-			if ((tartemp = pDph_t->p_tar[(phnex_temp & PVALUE) + pphotr]) == -1)
+			if ((tartemp = pDph_t->p_tar[phnex_temp + pphotr]) == -1)
 			{
 				/* Tar still undefined, use tarval of second-next segment */
-				if ((tartemp = pDph_t->p_tar[(get_phone (pDph_t, nphone_temp + 2) & PVALUE) + pphotr]) == -1)
+				if ((tartemp = pDph_t->p_tar[get_phone (pDph_t, nphone_temp + 2) + pphotr]) == -1)
 				{
 					/* Tar still undefined, use previous phone */
-					if ((tartemp = pDph_t->p_tar[(phlas_temp & PVALUE) + pphotr]) < -1)
+					if ((tartemp = pDph_t->p_tar[phlas_temp + pphotr]) < -1)
 					{
 						/* Diphthonized seg, use last target value */
 						while (pDph_t->p_diph[-tartemp] != -1)
@@ -147,27 +122,27 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 		}
 		/* Fricatives have higher F1 if preceeded by a vowel */
 		if ((npar == F1 - 1)
-			&& ((phone_feature( pDph_t,phone_temp ) & FOBST) IS_PLUS)
-			&& ((phone_feature( pDph_t,phone_temp ) & FSTOP) IS_MINUS)
-			&& ((phone_feature( pDph_t,phlas_temp ) & FSYLL) IS_PLUS))
+			&& ((featb[phone_temp] & FOBST) IS_PLUS)
+			&& ((featb[phone_temp] & FSTOP) IS_MINUS)
+			&& ((featb[phlas_temp] & FSYLL) IS_PLUS))
 		{
 			tartemp += 40;
 		}
 		/* Special rule for B2 of \n/ before non-front vowels */
-		if ((((phone_temp) == USP_N) || ((phone_temp) == USP_EN))
+		if (((phone_temp == N) || (phone_temp == EN))
 			&& (npar == B2 - 1))
 		{
-			if (begtyp(phnex_temp) != 1)
+			if (begtyp[phnex_temp] != 1)
 			{
 				tartemp += 60;
 			}
 		}
 		/* Special rule for B3 of \n/ adjacent to high-front vowels */
-		if ((((phone_temp) == USP_N) || ((phone_temp) == USP_EN) || ((phone_temp) == USP_NX))
+		if (((phone_temp == N) || (phone_temp == EN) || (phone_temp == NX))
 			&& (npar == B3 - 1))
 		{
-			if (((us_place[phnex_temp & PVALUE] & F2BACKI) IS_PLUS)
-				|| ((us_place[(phlas_temp & PVALUE)] & F2BACKF) IS_PLUS))
+			if (((place[phnex_temp] & F2BACKI) IS_PLUS)
+				|| ((place[phlas_temp] & F2BACKF) IS_PLUS))
 			{
 				tartemp = 1600;
 			}
@@ -181,12 +156,13 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 	/* GETTAR:  FZ */
 	else if (pDphsettar->par_type IS_NASAL_ZERO_FREQ)
 	{
-		tartemp = NON_NASAL_ZERO;				   /* Default for non-nasalized, cancel FP=280 */
-		if ((phone_feature( pDph_t  ,phone_temp) & FNASAL) IS_PLUS)
+		tartemp = 290;				   /* Default for non-nasalized, cancel FP=280 */
+		if ((featb[phone_temp] & FNASAL) IS_PLUS)
 		{
-			tartemp = NASAL_ZERO_CONS;			   /* Value dur nasal murmur (527=max) */
+			tartemp = 400;			   /* Value dur nasal murmur (527=max) */
 		}
-    /* if ((pDphsettar->phonex == N  || pDphsettar->phonex == M) && ((phone_temp & PVALUE) != R )) { tartemp = 300; }        */
+		pDphsettar->nasvowel = 0;
+/* if ((pDphsettar->phonex == N  || pDphsettar->phonex == M) && (phone_temp != R )) { tartemp = 300; pDphsettar->nasvowel=1; }        */
 	}
 	/* GETTAR:  AV, AP */
 	else if (pDphsettar->par_type IS_AV_OR_AH)
@@ -194,28 +170,29 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 		/* Rules for voicing amplitude */
 		if (npar == AV - 1)
 		{
-			tartemp = pDph_t->p_tar[(phone_temp & PVALUE) + pphotr];
-
+			tartemp = pDph_t->p_tar[phone_temp + pphotr];
+#ifdef SLOWTALK
 			/* 5/13/98 EAB The glotal stop in this instance goes all the way to perceived silence
 			for some reason it was too strong so I fixed it*/
 
 			if(pKsd_t->sprate <100)
-				if ((phone_temp) == USP_Q) 
+				if (phone_temp == Q)
 					tartemp -=30;
+#endif
 			/* Dummy vowel has less intensity */
-			if ((pDph_t->allofeats[nphone_temp ] & FDUMMY_VOWEL) IS_PLUS)
+			if ((pDph_t->allofeats[nphone_temp] & FDUMMY_VOWEL) IS_PLUS)
 			{
 				tartemp -= 7;
 			}
 			/* Voiced stop devoiced if preceding seg voiceless */
-			if (((phone_feature( pDph_t,phone_temp) & FPLOSV) IS_PLUS)
-				&& ((phone_feature( pDph_t,phlas_temp) & FVOICD) IS_MINUS))
+			if (((featb[phone_temp] & FPLOSV) IS_PLUS)
+				&& ((featb[phlas_temp] & FVOICD) IS_MINUS))
 			{
 				tartemp = 0;
 			}
 			/* Voice [h] if unstressed and preceeded by voiced seg */
-			if (((phone_temp) == USP_HX)
-				&& ((phone_feature( pDph_t,(phlas_temp)) & FVOICD) IS_PLUS)
+			if ((phone_temp == HX)
+				&& ((featb[phlas_temp] & FVOICD) IS_PLUS)
 				&& ((pDph_t->allofeats[nphone_temp] & FSTRESS_1) IS_MINUS))
 			{
 				tartemp = 54;
@@ -227,7 +204,7 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 				/* Reduce amplitudes if unstressed */
 		/*	eab 2/96 This only handles stressted unstress and doesn't
 			accomadate other stress levels today*/
-		if ((pDph_t->allofeats[nphone_temp ] & FSTRESS) IS_MINUS)
+		if ((pDph_t->allofeats[nphone_temp] & FSTRESS) IS_MINUS)
 		{
 			tartemp -= 4;
 			if (tartemp < 0)
@@ -237,10 +214,10 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 		/* Rules for aspiration amplitude */
 		else
 		{
-			if ((phone_temp) == USP_HX)
+			if (phone_temp == HX)
 			{
 				tartemp = 53;
-				if (begtyp(phnex_temp)  != 1)
+				if (begtyp[phnex_temp] != 1)
 				{
 					tartemp = 60;	   /* Stronger asp before +back */
 				}
@@ -256,13 +233,14 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 	else if (pDphsettar->par_type IS_PARALLEL_FORM_AMP)
 	{
 		/* If ptram >0, it is a pointer in obstruent array taram */
-		if ((pDphsettar->np != &PTILT) && ((tartemp = ptram(phone_temp)) > 0))
+		if ((pDphsettar->np != &PTILT) && ((tartemp = ptram[phone_temp]) > 0))
 		{
-			begtypnex = begtyp(phnex_temp) - 1;
-			if (phnex_temp  == GEN_SIL)
-				begtypnex = endtyp(phlas_temp ) - 1;
+			begtypnex = begtyp[phnex_temp] - 1;
+			if (phnex_temp == SIL)
+				begtypnex = endtyp[phlas_temp] - 1;
 			if (begtypnex == 4)
 				begtypnex = 2;
+
 			tartemp += (npar - A2 + 1 + (6 * begtypnex));
 			tartemp = pDph_t->p_amp[tartemp];
 
@@ -282,12 +260,12 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 		if (pDphsettar->np == &PTILT)
 		{
 			tartemp = 0;
-			if ((phone_temp ) == GEN_SIL)
+			if (phone_temp == SIL)
 			{
 				tartemp = 0;
 			}
 			/* eab hx energy too high at high frequency try controling with tilt */
-			if ((phone_temp ) == USP_HX)
+			if (phone_temp == HX)
 			{
 				tartemp = 20;
 			}
@@ -296,41 +274,39 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
 			{
 				tartemp = 20;
 			}
-			else if ((phone_feature( pDph_t,phone_temp ) & FOBST) IS_PLUS)
+			else if ((featb[phone_temp] & FOBST) IS_PLUS)
 			{
 				tartemp = 7;
-				if (((phone_feature( pDph_t,phone_temp) & FVOICD) IS_PLUS)
-					&& (((phone_feature( pDph_t,phone_temp) & FPLOSV) IS_PLUS)
-						|| (pDphsettar->phcur == USP_JH)))
+				if (((featb[phone_temp] & FVOICD) IS_PLUS)
+					&& (((featb[phone_temp] & FPLOSV) IS_PLUS)
+						|| (pDphsettar->phcur == JH)))
 				{
 					tartemp = 40;	   /* Max tilt for [b,d,g] */
 				}
 			}
-			else if ((phone_feature( pDph_t,phone_temp ) & FNASAL) IS_PLUS)
+			else if ((featb[phone_temp] & FNASAL) IS_PLUS)
 			{
 				tartemp = 6;		   /* Tilt down nasal murmurs */
-				//EAB 1/26/99 This is ph88 code that hsould be able to be removed when nasals correct
-				if(begtyp(phnex_temp) == 1) 
-				{
-					tartemp = 16;	/* Tilt more before front vowel to */
-				}			        
-									/* compensate for wrong FZ placement */
+			}
 
-			    if(phnex_temp == USP_IY)
-					tartemp = 26;
-			}
-/*	      Female front vowels should be tilted down slightly */
-			else if 
-			((begtyp(phone_temp ) == 1) || (endtyp(phone_temp) == 1)) 
+			/* Female front vowels should be tilted down slightly */
+			else if ((begtyp[phone_temp] == 1) || (endtyp[phone_temp] == 1))
 			{
-				tartemp += 5;
+				if (pDph_t->malfem == FEMALE)
+				{
+					tartemp += 6;
+				}
+				else
+				{
+					tartemp += 3;
+				}
 			}
+
 		}
 	}
-	
 	return (tartemp);
 }
-
+
 /*
  *      Function Name: special_coartic()      
  *
@@ -345,14 +321,14 @@ short us_gettar (LPTTS_HANDLE_T phTTS, int nphone_temp)
  *      Comments:
  *
  */
-static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
+static short special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
 {
 	/* Note: Gen coartic of 5% with adjacent segs elsewhere, so stuff here is big */
 	/* This routine is only called if the current segment is diph (i.e. a vowel) */
 
 	short                   temp, fonnex, foncur, fonlas;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
-	extern short us_place[];
+
 	temp = 0;
 	foncur = get_phone(pDph_t, nfon);
 	fonnex = get_phone(pDph_t, nfon + 1);
@@ -361,10 +337,10 @@ static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
 	/* F3 target of selected vowels */
 	if (pDphsettar->np == &PF3)
 	{
-		if (((phone_feature( pDph_t,foncur) & FVOWEL) IS_PLUS) && (foncur != USP_RR))
+		if (((featb[foncur] & FVOWEL) IS_PLUS) && (foncur != RR))
 		{
-			if (((fonlas == USP_W) || (fonlas == USP_R) || (fonlas == USP_RX))
-				|| ((fonnex == USP_W) || (fonnex == USP_R) || (fonnex == USP_RX)))
+			if (((fonlas == W) || (fonlas == R) || (fonlas == RX))
+				|| ((fonnex == W) || (fonnex == R) || (fonnex == RX)))
 			{
 				temp = -150;
 			}
@@ -374,18 +350,18 @@ static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
 	if (pDphsettar->np == &PF2)
 	{
 		/* Front vowel F2 target lowered before [LX] */
-		if (fonnex == USP_LX)
+		if (fonnex == LX)
 		{
-			if (((foncur >= USP_IY) && (foncur <= USP_AE)) || (foncur == USP_IX))
+			if (((foncur >= IY) && (foncur <= AE)) || (foncur == IX))
 			{
 				temp = -150;
 			}
-			if (((foncur == USP_AY) || (foncur == USP_OY))
+			if (((foncur == AY) || (foncur == OY))
 				&& (diphpos == 1))
 			{
 				temp = -250;
 			}
-			if (((foncur == USP_AY) || (foncur == USP_OY))
+			if (((foncur == AY) || (foncur == OY))
 				&& (diphpos > 1))
 			{
 				temp = -350;
@@ -393,25 +369,25 @@ static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
 			}
 		}
 		/* Front vowel F2 target lowered after [W], [L] (DO ALSO FOR F3 of [W] */
-		if ((fonlas == USP_W) || (fonlas == USP_LL) || (fonlas == USP_LX))
+		if ((fonlas == W) || (fonlas == LL) || (fonlas == LX))
 		{
-			if (((foncur >= USP_IY) && (foncur <= USP_AE)) || (foncur == USP_IX))
+			if (((foncur >= IY) && (foncur <= AE)) || (foncur == IX))
 			{
 				temp = -150;		   /* las and nex effects not cumulative */
 			}
 		}
 		/* [UW] F2 target raised adjacent to an alveolar */
-		if (foncur == USP_UW)
+		if (foncur == UW)
 		{
-			if ((us_place[fonlas & PVALUE] & FALVEL) IS_PLUS)
+			if ((place[fonlas] & FALVEL) IS_PLUS)
 			{
 				temp = 200;
 			}
 		}
-		if ((foncur == USP_UW)
-			|| ((foncur == USP_YU) && (diphpos > 0)))
+		if ((foncur == UW)
+			|| ((foncur == YU) && (diphpos > 0)))
 		{
-			if ((us_place[fonnex  & PVALUE] & FALVEL) IS_PLUS)
+			if ((place[fonnex] & FALVEL) IS_PLUS)
 			{
 				temp += 200;
 			}
@@ -422,7 +398,7 @@ static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
 			temp += (temp >> 1);
 
 			/* Unstressed YU has a fronted U part */
-			if ((foncur == USP_YU) && (diphpos > 0))
+			if ((foncur == YU) && (diphpos > 0))
 			{
 				temp = 400;
 			}
@@ -441,7 +417,7 @@ static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
 
 	return (temp);
 }
-
+
 /*
  *      Function Name: forw_smooth_rules()      
  *
@@ -461,7 +437,7 @@ static short us_special_coartic (PDPH_T pDph_t, short nfon, short diphpos)
  *      Comments:
  *
  */
-static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short pholas,
+static void forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short pholas,
 				   			   short fealas, short feacur, short struclas,
 				   			   short struccur, short feanex)
 {
@@ -485,12 +461,12 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 					/* 1. Soncon-vowel transition, use 25-75% rule */
 					pDphsettar->bouval = (pDphsettar->bouval + pDphsettar->np->tarlas) >> 1;
 					/* Make F1 discontinuous for light /l/ */
-					if ((pholas == USP_LL) && (pDphsettar->np == &PF1))
+					if ((pholas == LL) && (pDphsettar->np == &PF1))
 					{
 						pDphsettar->bouval += 80;
 					}
 					/* Make F3 & F2 transitions slower out of /r/ */
-					if ((pholas == USP_R) && (pDphsettar->np != &PF1))
+					if ((pholas == R) && (pDphsettar->np != &PF1))
 					{
 						pDphsettar->durtran = NF70MS;
 					}
@@ -499,7 +475,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 				{
 					/* 2. Vowel-[vowel/h] transition */
 					/* Preceeding seg has strong influence on [h] init val */
-					if (pDphsettar->phcur == USP_HX)
+					if (pDphsettar->phcur == HX)
 					{
 						pDphsettar->bouval = (pDphsettar->bouval + pDphsettar->np->tarlas) >> 1;
 					}
@@ -523,7 +499,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		}
 		/* Bound value = previous target if current phone is sil */
 		/* eab not if it's the first sil EAB 4/apr/95 I've fixed this once before */
-		if (pDphsettar->phcur == GEN_SIL)
+		if (pDphsettar->phcur == SIL)
 		{
 			/*Eab 7/31/96 changed > 2 to >1 for ending sil*/
 			if (pDph_t->nphone > 1)
@@ -539,12 +515,12 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		else
 		{
 			/* 5. pholas=obst, pDphsettar->phcur=sonor transition */
-			if (setloc (phTTS, (short)(pDph_t->nphone - 1), pDph_t->nphone, 'i', (short)(pDph_t->nphone - 2), feanex)) // NAL warning removal
+			if (setloc (phTTS, pDph_t->nphone - 1, pDph_t->nphone, 'i', pDph_t->nphone - 2, feanex))
 			{
 				//debugforward (" Use locus,percent", pDphsettar->np);
 			}
 			/* 6. pholas=sonor, pDphsettar->phcur=obst transition */
-			if (setloc (phTTS, pDph_t->nphone, (short)(pDph_t->nphone - 1), 'f', (short)(pDph_t->nphone + 1),feanex)) // NAL warning removal
+			if (setloc (phTTS, pDph_t->nphone, pDph_t->nphone - 1, 'f', pDph_t->nphone + 1,feanex))
 			{
 				//debugforward (" Use locus,percent", pDphsettar->np);
 			}
@@ -584,13 +560,13 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 					pDphsettar->durtran = 0;
 				}
 				/* Lower F2 & F3 of [n] nasal murmur after front vowels */
-				else if (((pDphsettar->phcur == USP_N) || (pDphsettar->phcur == USP_EN))
-						 && (endtyp(pholas) == 1))
+				else if (((pDphsettar->phcur == N) || (pDphsettar->phcur == EN))
+						 && (endtyp[pholas] == 1))
 				{
 					if (pDphsettar->np == &PF2)
 					{
 						pDphsettar->bouval -= 100;
-						if ((us_place[pholas  & PVALUE] & F2BACKF) IS_PLUS)
+						if ((place[pholas] & F2BACKF) IS_PLUS)
 						{
 							pDphsettar->bouval -= 100;
 						}
@@ -599,8 +575,8 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 						pDphsettar->bouval -= 100;;
 				}
 				/* Lower F2 of [m] nasal murmur near [i,e] */
-				else if ((pDphsettar->np == &PF2) && (pDphsettar->phcur == USP_M)
-						 && ((us_place[pholas  & PVALUE] & F2BACKF) IS_PLUS))
+				else if ((pDphsettar->np == &PF2) && (pDphsettar->phcur == M)
+						 && ((place[pholas] & F2BACKF) IS_PLUS))
 				{
 					pDphsettar->bouval -= 150;
 				}
@@ -608,12 +584,12 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		}
 		/* Shrink transition dur inside sonor if sonor short */
 		if (((feacur & FOBST) IS_MINUS)
-			&& (endtyp(pholas) != OBSTRUENT)   /* Unless prev seg is obst */
+			&& (endtyp[pholas] != OBSTRUENT)   /* Unless prev seg is obst */
 			&& (pDphsettar->durtran > 0))
 		{
-			//pDph_t->arg1 = pDphsettar->durtran;
-			//pDph_t->arg2 = shrif;
-			pDphsettar->durtran = mlsh1 (pDphsettar->durtran, shrif) + 1;
+			pDph_t->arg1 = pDphsettar->durtran;
+			pDph_t->arg2 = shrif;
+			pDphsettar->durtran = mlsh1 (pDph_t->arg1, pDph_t->arg2) + 1;
 		}
 	}
 	/* FORWARD SMOOTH:  FN */
@@ -623,7 +599,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		if (((fealas & FNASAL) IS_PLUS)
 			&& ((feacur & FNASAL) IS_MINUS))
 		{
-			pDphsettar->bouval = NASAL_ZERO_BOUNDARY;
+			pDphsettar->bouval = 400;
 			pDphsettar->durtran = NF80MS;
 		}
 	}
@@ -648,15 +624,15 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 			pDphsettar->durtran = NF20MS;
 		}
 		/* Treat boundary with silence */
-		if (pholas == GEN_SIL)
+		if (pholas == SIL)
 		{
 			pDphsettar->bouval = pDphsettar->np->tarcur + ((&PB3 - pDphsettar->np) * 50);
 			pDphsettar->durtran = NF50MS;
 		}
-		else if (pDphsettar->phcur == GEN_SIL)
+		else if (pDphsettar->phcur == SIL)
 		{
 			pDphsettar->bouval = pDphsettar->np->tarlas + ((&PB3 - pDphsettar->np) * 50);
-			if (((phone_feature( pDph_t,pDph_t->allophons[pDph_t->nphone - 2]) & FVOICD) IS_MINUS)
+			if (((featb[pDph_t->allophons[pDph_t->nphone - 2]] & FVOICD) IS_MINUS)
 				&& ((struclas & FDUMMY_VOWEL) IS_PLUS)
 				&& (pDphsettar->np == &PB1))
 			{
@@ -664,14 +640,20 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 			}
 			pDphsettar->durtran = NF50MS;
 		}
+		/* eab narrow b2 somewhat to compensate for volume drop in nasalizing vowel klugy way for now. */
+
+		if (pDphsettar->nasvowel)
+		{
+			pDphsettar->bouval -= 20;
+		}
 
 		/* BW1 widen, to nasalize transition out of previous nasal */
 		if ((fealas & FNASAL) IS_PLUS)
 		{
 			pDphsettar->bouval = pDphsettar->np->tarcur;	/* B2,B3 not influ by nasal */
 			/* Except F2 of [n], which is wider in a non-front vowel */
-			if ((pDphsettar->np == &PB2) && ((pholas == USP_N) || (pholas == USP_EN))
-				&& (begtyp(pDphsettar->phcur) != 1))
+			if ((pDphsettar->np == &PB2) && ((pholas == N) || (pholas == EN))
+				&& (begtyp[pDphsettar->phcur] != 1))
 			{
 				pDphsettar->bouval += 60;
 				pDphsettar->durtran = NF60MS;
@@ -699,7 +681,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		/* See if onset, i.e. plosive or large source intensity increase */
 		temp = pDphsettar->np->tarcur - 10;
 		if ((pDphsettar->bouval < temp) || ((fealas & FPLOSV) IS_PLUS)
-			|| (pholas == USP_JH))
+			|| (pholas == JH))
 		{
 			pDphsettar->bouval = temp;
 			if ((feacur & FOBST) IS_MINUS)
@@ -708,7 +690,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 			if (pDphsettar->np == &PAV)
 			{
 				/* Gradual buildup of voicing */
-				if (pholas == GEN_SIL)
+				if (pholas == SIL)
 				{
 					if ((feacur & FVOICD) IS_PLUS)
 					{
@@ -753,7 +735,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 			/* of next phoneme */
 			pDphsettar->bouval = temp - 3;
 			/* Source amplitudes fall gradually into silence */
-			if (pDphsettar->phcur == GEN_SIL)
+			if (pDphsettar->phcur == SIL)
 				pDphsettar->durtran = NF70MS;
 			/* Except voicing offset is abrupt */
 			if (pDphsettar->np == &PAV)
@@ -763,7 +745,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		/* Buildup A3 gradually in [C, J] */
 		if (pDphsettar->np == &PA3)
 		{
-			if ((pDphsettar->phcur == USP_CH) || (pDphsettar->phcur == USP_JH))
+			if ((pDphsettar->phcur == CH) || (pDphsettar->phcur == JH))
 			{
 				pDphsettar->durtran = pDph_t->durfon - NF15MS;
 				pDphsettar->bouval = pDphsettar->np->tarcur - 30;
@@ -773,13 +755,13 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		/* Offset of a vowel into voiceless open vocal tract is breathy */
 		if (pDphsettar->np == &PAP)
 		{
-			if ((pDphsettar->phcur == GEN_SIL) || (pDphsettar->phcur == USP_F) || (pDphsettar->phcur == USP_TH)
-				|| (pDphsettar->phcur == USP_S) || (pDphsettar->phcur == USP_SH))
+			if ((pDphsettar->phcur == SIL) || (pDphsettar->phcur == F) || (pDphsettar->phcur == TH)
+				|| (pDphsettar->phcur == S) || (pDphsettar->phcur == SH))
 			{
 				if (((fealas & FVOICD) IS_PLUS)
 					&& ((fealas & FOBST) IS_MINUS))
 				{
-					if (pDphsettar->phcur == GEN_SIL)
+					if (pDphsettar->phcur == SIL)
 					{
 						pDphsettar->bouval = 52;
 						pDphsettar->durtran = NF80MS;
@@ -798,11 +780,11 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 		if (pDphsettar->np == &PTILT)
 		{
 			pDphsettar->durtran = NF25MS;
-			if (pholas == GEN_SIL)
+			if (pholas == SIL)
 			{
 				pDphsettar->bouval = pDphsettar->np->tarcur;
 			}
-			if (pDphsettar->phcur == GEN_SIL)
+			if (pDphsettar->phcur == SIL)
 			{
 				/* Reach into par buffer to get actual previous value */
 				pDphsettar->bouval = pDph_t->parstochip[OUT_TLT];
@@ -824,11 +806,10 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
 	if (pDphsettar->bouval < 0)
 		pDphsettar->bouval = 0;
 }
-
-
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 /* I. Determine parameters of backward smoothing  f(pDphsettar->phcur,pDphsettar->phonex) */
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+
 /*
  *      Function Name: back_smooth_rules()      
  *
@@ -846,7 +827,7 @@ static void us_forw_smooth_rules (LPTTS_HANDLE_T phTTS, short shrif, short phola
  *      Comments:
  *
  */
-static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacur,
+static void back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacur,
 				   			   short feanex, short strucnex)
 {
 	short                   temp;	   /* MVP MI : This varaible is made local */
@@ -854,7 +835,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
 
-	//debugbackward ("Set default", pDphsettar->np);
+	//debugfackward ("Set default", pDphsettar->np);
 
 	/* BACKWARD SMOOTH:  F1, F2, F3 */
 	if (pDphsettar->par_type IS_FORM_FREQ)
@@ -875,7 +856,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 						pDphsettar->durtran = NF64MS;
 					}
 					/* First formant jumps down 80 Hz in /l/ */
-					if ((pDphsettar->phonex == USP_LL) && (pDphsettar->np == &PF1))
+					if ((pDphsettar->phonex == LL) && (pDphsettar->np == &PF1))
 					{
 						pDphsettar->bouval += 80;
 					}
@@ -884,7 +865,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 				{
 					/* 2. Vowel-[vowel/h] transition */
 					/* Following [h] has little influence on pDphsettar->bouval */
-					if (pDphsettar->phonex == USP_HX)
+					if (pDphsettar->phonex == HX)
 					{
 						pDphsettar->bouval = (pDphsettar->bouval + pDphsettar->np->tarend) >> 1;
 					}
@@ -907,21 +888,21 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 			}
 		}
 		/* No backward smoothing if next phone is silence */
-		if (pDphsettar->phonex == GEN_SIL)
+		if (pDphsettar->phonex == SIL)
 		{
 			pDphsettar->durtran = 0;
 		}
 		else
 		{
 			/* 5. pDphsettar->phcur=sonor, pDphsettar->phonex=obst transition */
-			if (setloc (phTTS, (short)(pDph_t->nphone + 1), pDph_t->nphone, 'f', (short)(pDph_t->nphone + 2),feanex)) // NAL warning removal
+			if (setloc (phTTS, pDph_t->nphone + 1, pDph_t->nphone, 'f', pDph_t->nphone + 2,feanex))
 			{
-				//debugbackward (" Use locus,percent", pDphsettar->np);
+				//debugfackward (" Use locus,percent", pDphsettar->np);
 			}
 			/* 6. pDphsettar->phcur=obst, pDphsettar->phonex=sonor transition */
-			if (setloc (phTTS, pDph_t->nphone, (short)(pDph_t->nphone + 1), 'i', (short)(pDph_t->nphone - 1),feanex)) // NAL warning removal
+			if (setloc (phTTS, pDph_t->nphone, pDph_t->nphone + 1, 'i', pDph_t->nphone - 1,feanex))
 			{
-				//debugbackward (" Use locus,percent", pDphsettar->np);
+				//debugfackward (" Use locus,percent", pDphsettar->np);
 			}
 			/* Transitions slow inside obstruents */
 			if ((feacur & FOBST) IS_PLUS)
@@ -949,13 +930,13 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 					pDphsettar->durtran = 0;
 				}
 				/* Lower F2 & F3 of [n] nasal murmur before front vowels */
-				else if (((pDphsettar->phcur == USP_N) || (pDphsettar->phcur == USP_EN))
-						 && (begtyp(pDphsettar->phonex) == 1))
+				else if (((pDphsettar->phcur == N) || (pDphsettar->phcur == EN))
+						 && (begtyp[pDphsettar->phonex] == 1))
 				{
 					if (pDphsettar->np == &PF2)
 					{
 						pDphsettar->bouval -= 100;
-						if ((us_place[pDphsettar->phonex  & PVALUE] & F2BACKI) IS_PLUS)
+						if ((place[pDphsettar->phonex] & F2BACKI) IS_PLUS)
 						{
 							pDphsettar->bouval -= 100;
 						}
@@ -964,8 +945,8 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 						pDphsettar->bouval -= 100;
 				}
 				/* Lower F2 of [m] murmur near [i,y,yu,ir] */
-				else if ((pDphsettar->np == &PF2) && (pDphsettar->phcur == USP_M)
-						 && ((us_place[pDphsettar->phonex & PVALUE] & F2BACKI) IS_PLUS))
+				else if ((pDphsettar->np == &PF2) && (pDphsettar->phcur == M)
+						 && ((place[pDphsettar->phonex] & F2BACKI) IS_PLUS))
 				{
 					pDphsettar->bouval -= 150;
 				}
@@ -973,12 +954,12 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		}
 		/* Shrink tran dur inside sonorant if sonorant short */
 		if (((feacur & FOBST) IS_MINUS)
-			&& (begtyp(pDphsettar->phonex) != 4)	/* Unless next seg is obst */
+			&& (begtyp[pDphsettar->phonex] != 4)	/* Unless next seg is obst */
 			&& (pDphsettar->durtran > 0))
 		{
-			//pDph_t->arg1 = pDphsettar->durtran;
-			//pDph_t->arg2 = shrib;
-			pDphsettar->durtran = mlsh1 (pDphsettar->durtran, shrib) + 1;
+			pDph_t->arg1 = pDphsettar->durtran;
+			pDph_t->arg2 = shrib;
+			pDphsettar->durtran = mlsh1 (pDph_t->arg1, pDph_t->arg2) + 1;
 		}
 	}
 	/* BACKWARD SMOOTH:  FN */
@@ -989,9 +970,9 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		if (((feanex & FNASAL) IS_PLUS)
 			&& ((feacur & FNASAL) IS_MINUS))
 		{
-			pDphsettar->bouval = NASAL_ZERO_BOUNDARY;
+			pDphsettar->bouval = 400;
 			pDphsettar->durtran = NF80MS;
-			if (pDphsettar->phonex == USP_EN)
+			if (pDphsettar->phonex == EN)
 				pDphsettar->durtran = NF130MS;
 		}
 	}
@@ -1023,12 +1004,12 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		}
 		/* Treat boundary with silence */
 		/* OUT ??? */
-		if (pDphsettar->phonex == GEN_SIL)
+		if (pDphsettar->phonex == SIL)
 		{
 			pDphsettar->bouval = pDphsettar->np->tarend + ((&PB3 - pDphsettar->np) * 50);
 			pDphsettar->durtran = NF50MS;
 		}
-		else if (pDphsettar->phcur == GEN_SIL)
+		else if (pDphsettar->phcur == SIL)
 		{
 			pDphsettar->bouval = pDphsettar->np->tarnex + ((&PB3 - pDphsettar->np) * 50);
 			pDphsettar->durtran = NF50MS;
@@ -1038,8 +1019,8 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		{
 			pDphsettar->bouval = pDphsettar->np->tarend;
 			/* Except F2 of [n], which is wider before a non-front vowel */
-			if ((pDphsettar->np == &PB2) && ((pDphsettar->phonex == USP_N) || (pDphsettar->phonex == USP_EN))
-				&& (endtyp(pDphsettar->phcur) != 1))
+			if ((pDphsettar->np == &PB2) && ((pDphsettar->phonex == N) || (pDphsettar->phonex == EN))
+				&& (endtyp[pDphsettar->phcur] != 1))
 			{
 				pDphsettar->bouval += 60;
 				pDphsettar->durtran = NF60MS;
@@ -1054,7 +1035,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		if ((feacur & FNASAL) IS_PLUS)
 		{
 			pDphsettar->durtran = 0;
-			//debugbackward (" Nasal has const. par val", pDphsettar->np);
+			//debugfackward (" Nasal has const. par val", pDphsettar->np);
 		}
 	}
 	/* BACKWARD SMOOTH:  AV, AP, A2, A3, A4, A5, A6, AB */
@@ -1067,27 +1048,27 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		{
 			pDphsettar->bouval = temp;
 			/* Onset of an init fricative or /h/ is very gradual */
-			if (pDphsettar->phcur == GEN_SIL)
+			if (pDphsettar->phcur == SIL)
 			{
 				pDphsettar->durtran = NF70MS;
 			}
-			//debugbackward (" Onset", pDphsettar->np);
+			//debugfackward (" Onset", pDphsettar->np);
 		}
 		/* Voicing is special:  onset is abrupt, except if a voiced fric */
 		if ((pDphsettar->np == &PAV) && (pDphsettar->bouval < pDphsettar->np->tarnex)
-			&& (pDphsettar->phcur != USP_V) && (pDphsettar->phcur != USP_DH)
-			&& (pDphsettar->phcur != USP_JH) && (pDphsettar->phcur != USP_ZH) && (pDphsettar->phcur != USP_Z))
+			&& (pDphsettar->phcur != V) && (pDphsettar->phcur != DH)
+			&& (pDphsettar->phcur != JH) && (pDphsettar->phcur != ZH) && (pDphsettar->phcur != Z))
 		{
 			pDphsettar->durtran = 0;
-			//debugbackward (" Make next onset abrupt", pDphsettar->np);
+			//debugfackward (" Make next onset abrupt", pDphsettar->np);
 			/* Voicebar dies out in a voiced plosive */
-			if (((feacur & FPLOSV) IS_PLUS) || (pDphsettar->phcur == USP_CH))
+			if (((feacur & FPLOSV) IS_PLUS) || (pDphsettar->phcur == CH))
 			{
 				if ((feacur & FVOICD) IS_PLUS)
 				{
 					pDphsettar->bouval = pDphsettar->np->tarend - 3;
 					pDphsettar->durtran = NF45MS;
-					//debugbackward (" Voicebar dies out", pDphsettar->np);
+					//debugfackward (" Voicebar dies out", pDphsettar->np);
 				}
 				/* Do not allow prevoicing in a voiceless plosive */
 				else
@@ -1112,7 +1093,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 				&& ((strucnex & FDUMMY_VOWEL) IS_MINUS))
 			{
 				pDphsettar->durtran = 0;
-				//debugbackward (" Make murmur const AV", pDphsettar->np);
+				//debugfackward (" Make murmur const AV", pDphsettar->np);
 			}
 			else
 			{
@@ -1122,10 +1103,10 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		/* See if offset, i.e. source intensity decreasing */
 		temp = pDphsettar->np->tarend - 10;
 		/* Plosive burst does not get attenuated during offset */
-		if (pDphsettar->phcur >= USP_P)
+		if (pDphsettar->phcur >= P)
 		{
 			pDphsettar->durtran = NF15MS;
-			if (pDphsettar->phcur < USP_CH)
+			if (pDphsettar->phcur < CH)
 			{
 				temp = pDphsettar->np->tarend;
 			}
@@ -1143,7 +1124,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 												&& (pDphsettar->np == &PAV) && ((strucnex & FDUMMY_VOWEL) IS_PLUS)))
 			{
 				pDphsettar->bouval = temp + 3;
-				if ((pDphsettar->phonex == GEN_SIL)
+				if ((pDphsettar->phonex == SIL)
 					|| ((strucnex & FDUMMY_VOWEL) IS_PLUS))
 				{
 					pDphsettar->durtran = NF75MS;
@@ -1151,22 +1132,22 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 			}
 			else if (pDphsettar->np == &PAP)
 				pDphsettar->bouval = PAP.tarend - 6;
-			//debugbackward (" Offset to noise", pDphsettar->np);
+			//debugfackward (" Offset to noise", pDphsettar->np);
 		}
 		/* No smoothing of source amps if next segment has burst */
-		if ((pDphsettar->phonex >= USP_P)
+		if ((pDphsettar->phonex >= P)
 			&& (((feacur & FNASAL) IS_MINUS) || (pDphsettar->np != &PAV)))
 		{
 			pDphsettar->durtran = 0;
-			//debugbackward (" Stop closure next", pDphsettar->np);
+			//debugfackward (" Stop closure next", pDphsettar->np);
 		}
 		/* Onset of a vowel from voiceless open vocal tract is breathy */
 		if (pDphsettar->np == &PAP)
 		{
 			if (
-			/* OUT                    (pDphsettar->phcur == GEN_SIL) ||                         END OUT */
-				   (pDphsettar->phcur == USP_F) || (pDphsettar->phcur == USP_TH)
-				   || (pDphsettar->phcur == USP_S) || (pDphsettar->phcur == USP_SH))
+			/* OUT                    (pDphsettar->phcur == SIL) ||                         END OUT */
+				   (pDphsettar->phcur == F) || (pDphsettar->phcur == TH)
+				   || (pDphsettar->phcur == S) || (pDphsettar->phcur == SH))
 			{
 				if (((feanex & FVOICD) IS_PLUS)
 					&& ((feanex & FOBST) IS_MINUS))
@@ -1177,7 +1158,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 			}
 			/* Offset of a vowel into silence is breathy */
 			if (((feacur & FSYLL) IS_PLUS)
-				&& (pDphsettar->phonex == GEN_SIL))
+				&& (pDphsettar->phonex == SIL))
 			{
 				pDphsettar->bouval = 52;
 				pDphsettar->durtran = NF130MS;
@@ -1189,11 +1170,11 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		if (pDphsettar->np == &PTILT)
 		{
 			pDphsettar->durtran = NF25MS;
-			if (pDphsettar->phonex == GEN_SIL)
+			if (pDphsettar->phonex == SIL)
 			{
 				pDphsettar->bouval = pDphsettar->np->tarend;
 			}
-			if (pDphsettar->phcur == GEN_SIL)
+			if (pDphsettar->phcur == SIL)
 			{
 				pDphsettar->bouval = pDphsettar->np->tarnex;
 			}
@@ -1206,7 +1187,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 			if (((feacur & FVOICD) IS_PLUS)
 				&& ((feacur & FNASAL) IS_MINUS))
 			{
-				if (pDphsettar->phonex == GEN_SIL)
+				if (pDphsettar->phonex == SIL)
 				{
 					pDphsettar->bouval = 15;
 					pDphsettar->durtran = NF130MS;
@@ -1227,7 +1208,7 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
 		pDphsettar->bouval = 0;
 }
 
-
+
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 /* J.              S P E C I A L - R U L E S                        */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -1250,63 +1231,33 @@ static void us_back_smooth_rules (LPTTS_HANDLE_T phTTS, short shrib, short feacu
  *      Comments:
  *
  */
-static void us_special_rules (LPTTS_HANDLE_T phTTS, short fealas,
+static void special_rules (LPTTS_HANDLE_T phTTS, short fealas,
 			   				short feacur, short feanex, short struclm2,
 			   				short struccur, short pholas, short struclas)
 {
 	short                   bdur, vot; /* MVP made as a local variable */
 	short                   closure_dur;	/* MVP made as a local variable */
-	short tmp;
+	
 
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
 
 	/* SPECIAL RULE 1: Burst duration for plosives and affricates             */
-	tmp = pDphsettar->phcur & PVALUE;
-	bdur = burdr(pDphsettar->phcur);   /* Look up inher. burst dur in msec in table */
+
+	bdur = burdr[pDphsettar->phcur];   /* Look up inher. burst dur in msec in table */
 
 	if ((feacur & FBURST) IS_PLUS)
 	{
 		bdur = mstofr (bdur);		   /* Convert to frames         */
 
 		/* Don't release burst in homorganic plosiv-nasal & plos-plos sequence */
-		/* bats 878 EAB 4/2/99*/
-
-
-/* 
-	Dennis had a rule that said in homorganic (meaning
-in this case the same place of articulation) nasal plosives
-and plosive plosive one should not release the burst of the 
-initial plosive. This is incorrect place because a nasal
-doesn't have a place of articulation so it can never match 
-plus the homorganic I don't believe really means exact same 
-place of articulation. A plosive followed by a nasal will 
-not be realeased-period. Secondly, a plosive that has 
-similiar place of artculation should follow the rule.
-i=(i.e an aveloar or a dental are equivalent)
-	So, I added new masks to group places into "homorganic
-groupings"
-
-*/
-
 		if ((feanex & (FNASAL | FPLOSV)) IS_PLUS)
 		{
-			//EAB Don't release a plosive followed by a nasal period
-			// The former comment is not quite correct becaue the place of articulation
-			//between a nasal and a plosive can't be the same becuase the nasal's
-			// doesn't have a place of articulation 2/26/99
-			if((feacur & FPLOSV ) IS_PLUS)
-				bdur=0;
-			if ((us_place[pDphsettar->phcur & PVALUE] | MASKFRONT )== (us_place[pDphsettar->phonex & PVALUE] | MASKFRONT ))
-			{		/* yes they're both done up front */
+			if (place[pDphsettar->phcur] == place[pDphsettar->phonex])
+			{						   /* Was >= */
 				bdur = 0;
 			}
-			else if ((us_place[pDphsettar->phcur  & PVALUE] )== (us_place[pDphsettar->phonex & PVALUE] ))
-			{		
-				bdur = 0;
-			}
-
 		}
 
 	
@@ -1327,7 +1278,7 @@ groupings"
 
 		closure_dur = pDph_t->durfon - bdur;
 
-		if ((pDphsettar->phcur == USP_CH) || (pDphsettar->phcur == USP_JH))
+		if ((pDphsettar->phcur == CH) || (pDphsettar->phcur == JH))
 		{
 			if (closure_dur > NF80MS)
 				closure_dur = NF80MS;
@@ -1338,19 +1289,6 @@ groupings"
 			pDphsettar->np->pspesh = 0;
 		}
 	}
-
-		/*    Special hack to give /th,dh/ a weak burst */
-		// EAB  1/26/99 Migrate to others??
-		if ((pDphsettar->phcur == USP_TH) || (pDphsettar->phcur == USP_DH)) 
-		{
-			for (pDphsettar->np = &PA6; pDphsettar->np <= &PAB; pDphsettar->np++) 
-			{		/* All fric gains to */
-				pDphsettar->np->tspesh = pDph_t->durfon - 2;		/* zero during closur*/
-				pDphsettar->np->pspesh = 30;
-			}
-        }
-
-	
 	/* SPECIAL RULE 2: Voice onset time for aspirated plosives */
 
 	vot = 0;
@@ -1359,7 +1297,7 @@ groupings"
 		 && ((feacur & FSONOR) IS_PLUS ))) 
 	{
 		PAP.pspesh = 57-5;			   /* Amplitude of aspiration in dB     */
-		if (begtyp(pDphsettar->phonex) != 1)
+		if (begtyp[pDphsettar->phonex] != 1)
 		{
 			PAP.pspesh = 61-6;		   /* Stronger asp before +back */
 		}
@@ -1372,7 +1310,7 @@ groupings"
 			vot = NF25MS;			   /* Vot shorter if vowel not stressed */
 			PAP.pspesh -= 3;
 		}
-		if (((feacur & FSONCON) IS_PLUS) || (pDphsettar->phcur == USP_RR))
+		if (((feacur & FSONCON) IS_PLUS) || (pDphsettar->phcur == RR))
 		{
 			PAP.pspesh += 3;		   /* Aspiration stronger in sonor cons */
 		}
@@ -1383,7 +1321,7 @@ groupings"
 		this problem affect all languages but in fact the code didn't exist in German
 		at all but was needed don't know is struclm2 is working either*/
 
-		if ( phone_feature( pDph_t,pDph_t->allophons[pDph_t->nphone -2]) == (FOBST+FCONSON ))          
+		if ( featb[pDph_t->allophons[pDph_t->nphone -2]] == (FOBST+FCONSON ))          
 		{
 			if ((struclm2 & FBOUNDARY) IS_MINUS )
 			{
@@ -1434,8 +1372,8 @@ groupings"
 		/* Widen 1st and 2nd formant bws when glottis open for aspir */
 		PB1.tspesh = vot;
 		PB2.tspesh = vot;
-		PB1.pspesh = PB1.tarcur + 250 +250;
-		PB2.pspesh = PB2.tarcur + (70 -20);
+		PB1.pspesh = PB1.tarcur + 250;
+		PB2.pspesh = PB2.tarcur + 70;
 	}
 	/* SPECIAL RULE 3: Create realistic voicebar, avoid pops and clicks */
 	/* Amp of voicebar set here, AV target in table invalid */
@@ -1447,7 +1385,7 @@ groupings"
 		&& ((feacur & FVOICD) IS_PLUS)
 		&& ((fealas & FVOICD) IS_PLUS)
 		&& ((feanex & FVOICD) IS_MINUS)		/* Voicebar only if next -V */
-		&& (pDphsettar->phcur != USP_TX))
+		&& (pDphsettar->phcur != TX))
 	{
 		PAV.tspesh = pDph_t->durfon - NF15MS;
 		PB1.tspesh = pDph_t->durfon;

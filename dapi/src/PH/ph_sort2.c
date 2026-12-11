@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997 All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -29,18 +28,14 @@
  *
  * Rev  Who     Date            Description
  * ---  -----   -----------     -------------------------------------------- 
- * 000	??		??			    Initial creation
- * 001	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
- * 002	DR		09/30/1997		UK BUILD: added UK STUFF
- * 003	EAB		04/21/1998		Remove bad rule from German
- * 004	EAB		06/28/2000		Unified Phoneme Set Changes
- * 005	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 006 	CAB		10/18/2000		Changed copyright info
- * 007  CAB		01/15/2001		Merged Michel Divay changes for French
+ * 01	??		??			    Initial creation
+ * 01	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
+ * 0002 DR		09/30/1997		UK BUILD: added UK STUFF
+ * 003  EAB		04/21/98		Remove bad rule from German
  */
-//#define  MSDBG8
-#if defined ENGLISH || defined GERMAN
 
+#if defined ENGLISH || defined GERMAN
+ 
 /*
  *      Function Name: init_med_final()      
  *
@@ -54,12 +49,8 @@
  *
  */
 
-static void init_med_final(LPTTS_HANDLE_T phTTS, short msym)
+static void init_med_final (PDPH_T pDph_t, short msym)
 {
-	
-	//PKSD_T                  pKsd_t = phTTS->pKernelShareData;
-	PDPH_T                  pDph_t = phTTS->pPHThreadData;
-	//PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;	
 	short m, sylltype;
 
 	sylltype = FMONOSYL;			   /* Assume curr word is monosyllabic */
@@ -71,27 +62,27 @@ static void init_med_final(LPTTS_HANDLE_T phTTS, short msym)
 		{
 			break;					   /* Beginning of word found */
 		}
-		else if ((phone_feature(pDph_t,pDph_t->phonemes[m]) & FSYLL) IS_PLUS)
+		else if ((featb[pDph_t->phonemes[m]] & FSYLL) IS_PLUS)
 		{
-			sylltype = FFINALSYL;	   /* Syll exists before this one */
+			sylltype = FFINALSYL;	   /* Syll exists befor this one */
 		}
 	}
 	/* Examine input string to see if any sylls in remainder of word */
 	for (m = msym + 1; m < pDph_t->nsymbtot; m++)
 	{
-		if ((pDph_t->symbols[m]  >= WBOUND)
+		if ((pDph_t->symbols[m] >= WBOUND)
 			&& (pDph_t->symbols[m] <= EXCLAIM))
 		{							   /* Look for next boundary */
 			if (sylltype != FMONOSYL)
 			{
-				add_feature (pDph_t, sylltype, (short)(CURRPHONE) ); // NAL warning removal
+				add_feature (pDph_t, sylltype, CURRPHONE);
 #ifdef MSDBG8
 				printf ("add_feature(sylltype,CURRPHONE) sylltype=%d\n", sylltype);
 #endif
 			}
 			return;
 		}
-		else if ((phone_feature(pDph_t,pDph_t->symbols[m]) & FSYLL) IS_PLUS)
+		else if ((featb[pDph_t->symbols[m]] & FSYLL) IS_PLUS)
 		{
 			if (sylltype == FFINALSYL)
 			{
@@ -122,11 +113,12 @@ static void init_med_final(LPTTS_HANDLE_T phTTS, short msym)
  *
  */
 
-static void find_syll_to_stress (LPTTS_HANDLE_T phTTS, short *locend, short nstartphrase)
+static void find_syll_to_stress (LPTTS_HANDLE_T phTTS, short *locend,
+					 short nstartphrase)
 {
 	short                   m, locbeg = 0;	// MVP: Initialized 
 
-	//PKSD_T                  pKsd_t = phTTS->pKernelShareData;
+	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 
 #ifndef  GERMAN
@@ -155,7 +147,7 @@ static void find_syll_to_stress (LPTTS_HANDLE_T phTTS, short *locend, short nsta
 	}
 	for (m = locbeg; m < *locend; m++)
 	{
-		if ((phone_feature(pDph_t,pDph_t->symbols[m]) & FSYLL) IS_PLUS)
+		if ((featb[pDph_t->symbols[m]] & FSYLL) IS_PLUS)
 		{
 
 			insertphone (phTTS, m, S1);		/* Insert S1 at location m */
@@ -167,10 +159,11 @@ static void find_syll_to_stress (LPTTS_HANDLE_T phTTS, short *locend, short nsta
 
 }
 
+
 #endif /* #if defined ENGLISH || defined GERMAN */
 
-
-#if defined ENGLISH || defined SPANISH 
+#if defined ENGLISH || defined SPANISH
+ 
 /*
  *      Function Name: get_next_bound_type()      
  *
@@ -184,25 +177,23 @@ static void find_syll_to_stress (LPTTS_HANDLE_T phTTS, short *locend, short nsta
  *
  */
  
-static void get_next_bound_type (LPTTS_HANDLE_T phTTS, short msym)
+static void get_next_bound_type (PDPH_T pDph_t, short msym)
 {
-	//PKSD_T  pKsd_t = phTTS->pKernelShareData;
-	PDPH_T  pDph_t = phTTS->pPHThreadData;
 	extern short bounftab[];		/* MVP : defined in PHROM.C (a Look up table) */
 	short        m;
 
 	for (m = msym + 1; m < pDph_t->nsymbtot; m++)
 	{
-		if (((pDph_t->symbols[m] & PVALUE) >= SBOUND)
-			&& ((pDph_t->symbols[m]& PVALUE) <= EXCLAIM))
+		if ((pDph_t->symbols[m] >= SBOUND)
+			&& (pDph_t->symbols[m] <= EXCLAIM))
 		{							   /* Look for next boundary */
-			add_feature (pDph_t, bounftab[pDph_t->symbols[m] - SBOUND], (short)(CURRPHONE) ); // NAL warning removal
+			add_feature (pDph_t, bounftab[pDph_t->symbols[m] - SBOUND], CURRPHONE);
 #ifdef MSDBG8
 			printf ("add_feature(bounftab[symbols[m] - SBOUND], CURRPHONE) bounftab[%d]=%d\n", pDph_t->symbols[m] - SBOUND, bounftab[pDph_t->symbols[m] - SBOUND]);
 #endif
 			return;
 		}
-		else if (((phone_feature(pDph_t,pDph_t->symbols[m])) & FSYLL) IS_PLUS)
+		else if ((featb[pDph_t->symbols[m]] & FSYLL) IS_PLUS)
 		{
 			return;					   /* Abort if see vowel first */
 		}
@@ -210,6 +201,7 @@ static void get_next_bound_type (LPTTS_HANDLE_T phTTS, short msym)
 
 }
 
+ 
 /*
  *      Function Name: move_stdangle()      
  *
@@ -229,10 +221,10 @@ static void get_next_bound_type (LPTTS_HANDLE_T phTTS, short msym)
 static void move_stdangle (LPTTS_HANDLE_T phTTS, short msym)
 {
 	short   m, stdangle, durdangle, f0dangle;
-	//PKSD_T  pKsd_t = phTTS->pKernelShareData;
+	PKSD_T  pKsd_t = phTTS->pKernelShareData;
 	PDPH_T  pDph_t = phTTS->pPHThreadData;
 
-	stdangle = pDph_t->symbols[msym]& PVALUE;
+	stdangle = pDph_t->symbols[msym];
 	durdangle = pDph_t->user_durs[msym];
 	f0dangle = pDph_t->user_durs[msym];
 
@@ -316,12 +308,12 @@ static void move_stdangle (LPTTS_HANDLE_T phTTS, short msym)
 			printf ("delete rule 5\n");
 #endif
 
-			delete_symbol (phTTS, (short)(m - 1) ); // NAL warning removal
+			delete_symbol (phTTS, m - 1);
 			return;
 		}
-		if (((pDph_t->symbols[m]& PVALUE) >= S2) && ((pDph_t->symbols[m]& PVALUE) <= SEMPH))
+		if ((pDph_t->symbols[m] >= S2) && (pDph_t->symbols[m] <= SEMPH))
 		{
-			if ((pDph_t->symbols[m]& PVALUE) < stdangle)
+			if (pDph_t->symbols[m] < stdangle)
 			{
 				pDph_t->symbols[m] = stdangle;
 				pDph_t->user_durs[m] = durdangle;
@@ -332,10 +324,10 @@ static void move_stdangle (LPTTS_HANDLE_T phTTS, short msym)
 			printf ("delete rule 6\n");
 #endif
 
-			delete_symbol (phTTS, (short)(m - 1) ); // NAL warning removal
+			delete_symbol (phTTS, m - 1);
 			return;
 		}
-		else if ((phone_feature(pDph_t, pDph_t->symbols[m]) & FSYLL) IS_PLUS)
+		else if ((featb[pDph_t->symbols[m]] & FSYLL) IS_PLUS)
 		{
 			pDph_t->symbols[m - 1] = stdangle;	/* Found syllabic, put stress here */
 			pDph_t->user_durs[m - 1] = durdangle;

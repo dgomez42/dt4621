@@ -1,18 +1,3 @@
-/* ********************************************************************************* 
- *                                 Copyright ©
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
- *
- *    Restricted Rights: Use, duplication, or disclosure by the U.S.
- *    Government is subject to restrictions as set forth in subparagraph
- *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
- *    52.227-14 Alt. III, as applicable.
- *
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
- *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
- * ********************************************************************************** */
 // FILE NAME : vtminst.h 
 // Author    : Murthy Parakala
 
@@ -26,27 +11,23 @@
  *								                               
  *  All the variables are grouped in a Thread specific structure to                             
  *	support multiple instances of speech object.		                               
- *	********************************************************************							                              
+ *								                              
  *  edit history:						                                
- *  001		08-Oct-96 		EDB/TEK  	Add ldspdef variable in VTM_T                                        
- *  002		21-May-1997		EAB 		Added variable icnt for initalization of vtm                         
- *										after a speaker def load.				
- *  003?	23mar98			tek			modified for FP_VTM integration			       
- *  004   	03-Apr-97 		JL 			Added AutoTuner Variable TunerData[7]			                
- *  005		10/9/98			EAB 		added new variables for new ad stuff  
- *  006		28oct98			tek			add var to enable tuning taps 
- *  007   	10nov98 		ETT 		added Tom's compression define
- *  008   	12nov98			ETT 		change vtm_fdef.h to vtm_f.h 
- *  009		12nov98			ETT 		fix include for osf. 
- *  010  	19nov98			GL			BATS#826 define vtdTuneResults in FPVTM section
- *  011		25nov98 		ETT			fixed comments for linux AGAIN
- *  012									Added new variables for upgrade code (UPGRADES1999)-not used yet
- *  013		1/19/99 		EAB 		sgain for compression deinfed twice once within ifdef once outside 
- *										removed
- *  014		26jul00 		NAL			Moved "rampdown" to the bottom of the struct - they HAVE to be in this same order!
- *  015 	9/21/00			EAB			Modified for use in the world. 
- *	016		16oct00			CAB			Added copyright info and formatted comment section.
- *  017		02/12/2001		CAB			Updated copright info
+ *  1   08-Oct-96 EDB/TEK  Add ldspdef variable in VTM_T                                        
+ *  2   21-May-1997	EAB Added variable icnt for initalization of vtm                         
+ *					after a speaker def load.				
+ *  3?	23mar98		tek	modified for FP_VTM integration			       
+ *  4   03-Apr-97 JL Added AutoTuner Variable TunerData[7]			                
+ *  5	10/9/98	EAB added new variables for new ad stuff  
+ *  6	28oct98	tek	add var to enable tuning taps 
+ *  7   10nov98 ETT added Tom's compression define
+ *  8   12nov98	ETT change vtm_fdef.h to vtm_f.h 
+ *  09	12nov98	ETT fix include for osf. 
+ *  10  19nov98	GL	BATS#826 define vtdTuneResults in FPVTM section
+ *  11	25nov98 ETT	fixed comments for linux AGAIN
+ *  12	Added new variables for upgrade code (UPGRADES1999)-not used yet
+ *  13	1/19/99 EAB sgain for compression deinfed twice once within ifdef once outside 
+ *				removed
  *
  *****************************************************************************************/
 
@@ -80,6 +61,14 @@ extern S32 ranadd ;    /*  Magic constant to make next random number          */
 /*  Declare and initialize the sample rate scaling parameters.        */
 /**********************************************************************/
 
+#ifndef VTM_STATE_T_DEFINED
+#define VTM_STATE_T_DEFINED
+#ifdef HSFIX_WIDE
+typedef S32 VTM_STATE_T;   /* head-size fix (as in the DTC-03 app): resonator states keep their full value */
+#else
+typedef S16 VTM_STATE_T;
+#endif
+#endif
 typedef struct VTD_T {
 	S16 rnpmax;			/*maximum value within filter of casade rnp*/
 	S16 rnzmax;			/*maximum value within filter of casade rnz*/
@@ -106,7 +95,6 @@ typedef struct VTD_T {
 	S16 rnpd2;    /*  Second-previous output sample                       */
 	S16 rnzd2;    /*  Second-previous output sample                       */
 	S16 rlpd2;    /*  Second-previous output sample                       */
-
 } VTM_TUNER_DATA;
 
 // private definitions of function codes for 
@@ -148,7 +136,7 @@ S16 inv_rate_scale ;
   UINT uiNumberOfSamplesPerFrame ;
 #endif
 
-int SampleRate;
+double SampleRate;
 
 /**********************************************************************/
 /*  Flag to test for sample rate conversion. (Not currently used)     */
@@ -157,7 +145,7 @@ int SampleRate;
 BOOL bEightKHz; 
 
 #ifdef FP_VTM // things used by the FP vocal tract
-double fSampleRateScale;
+FLTPNT_T fSampleRateScale;
 FLTPNT_T fFormantScale;
 FLTPNT_T fInverseSampleRateScale;
 /**********************************************************************/
@@ -182,10 +170,10 @@ FLTPNT_T PartialCascadePathGain;
   /********************************************************************/
 
   int iNumOpenSamples;  /*  Number of samples in open phase of period   */
-  unsigned int uiPositionToStartNoiseModulation;
+  int iPositionToStartNoiseModulation;
 
 
-  double fMaximumFrequency;
+  FLTPNT_T fMaximumFrequency;
 
   /********************************************************************/
   /*  Signals.                                                        */
@@ -196,10 +184,10 @@ FLTPNT_T PartialCascadePathGain;
 
 
   FLTPNT_T k1;        /*  Equals nopen1 for glottal period duration.    */
-  int k2;        /*  Equals nopen2 for glottal period duration.    */
+  FLTPNT_T k2;        /*  Equals nopen2 for glottal period duration.    */
   int T0Jitter;  /*  Alternating jitter for voicing period         */
- FLTPNT_T a; /*  Makes glottal pulse when open */
- FLTPNT_T b; /*  Makes glottal pulse when open */
+  FLTPNT_T a; /*  Makes glottal pulse when open          */
+  FLTPNT_T b; /*  Makes glottal pulse when open          */
 
 
 /**********************************************************************/
@@ -253,7 +241,6 @@ FLTPNT_T NasalResonator_a2;
   FLTPNT_T NoiseDelay_2;
   FLTPNT_T VoiceTiltDelay;
   FLTPNT_T NoiseTiltDelay;
-
 
   /********************************************************************/
   /*  Coefficients of parallel resonators for formants 2 through 6.   */
@@ -310,7 +297,7 @@ FLTPNT_T c5_a2;
   /*  Variables used to generate the glottal waveform.                */
   /********************************************************************/
 
-  unsigned int T0; /* Fundamental period in output samples times 4 */
+  int T0; /* Fundamental period in output samples times 4 */
   FLTPNT_T b0; /*  Makes glottal pulse when open          */
 
   /********************************************************************/
@@ -325,9 +312,7 @@ FLTPNT_T c5_a2;
 /*                remember Alpha NT use FPVTM!!!*/
 /* Used for testing of VTM overloads */
 VTM_TUNER_DATA vtdTuneResults;
-#ifdef COMPRESSION
-S16     sGain;  // tek 12oct98 for compression
-#endif //COMPRESSION
+
 #else // FP_VTM
 /**********************************************************************/
 /*  VARIABLES TO HOLD SPEAKER DEFINITION FROM HOST:                   */
@@ -355,43 +340,41 @@ S16     sGain;  // tek 12oct98 for compression
 
 /* MURTHY : START FROM HERE .......START....START FROM HERE */
 
-S16 r2pd1;    /*  Last output sample from parallel 2nd formant        */
-S16 r2pd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r2pd1;    /*  Last output sample from parallel 2nd formant        */
+VTM_STATE_T r2pd2;    /*  Second-previous output sample                       */
 
-S16 r3pd1;    /*  Last output sample from parallel 3rd formant        */
-S16 r3pd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r3pd1;    /*  Last output sample from parallel 3rd formant        */
+VTM_STATE_T r3pd2;    /*  Second-previous output sample                       */
 
-S16 r4pd1;    /*  Last output sample from parallel 4th formant        */
-S16 r4pd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r4pd1;    /*  Last output sample from parallel 4th formant        */
+VTM_STATE_T r4pd2;    /*  Second-previous output sample                       */
 
-S16 r5pd1;    /*  Last output sample from parallel 5th formant        */
-S16 r5pd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r5pd1;    /*  Last output sample from parallel 5th formant        */
+VTM_STATE_T r5pd2;    /*  Second-previous output sample                       */
 
-S16 r6pd1;    /*  Last output sample from parallel 6th formant        */
-S16 r6pd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r6pd1;    /*  Last output sample from parallel 6th formant        */
+VTM_STATE_T r6pd2;    /*  Second-previous output sample                       */
 
-S16 r1cd1;    /*  Last output sample from cascade 1st formant         */
-S16 r1cd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r1cd1;    /*  Last output sample from cascade 1st formant         */
+VTM_STATE_T r1cd2;    /*  Second-previous output sample                       */
 
-S16 r2cd1;    /*  Last output sample from cascade 2nd formant         */
-S16 r2cd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r2cd1;    /*  Last output sample from cascade 2nd formant         */
+VTM_STATE_T r2cd2;    /*  Second-previous output sample                       */
 
-S16 r3cd1;    /*  Last output sample from cascade 3rd formant         */
-S16 r3cd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r3cd1;    /*  Last output sample from cascade 3rd formant         */
+VTM_STATE_T r3cd2;    /*  Second-previous output sample                       */
 
-S16 r4cd1;    /*  Last output sample from cascade 4th formant         */
-S16 r4cd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r4cd1;    /*  Last output sample from cascade 4th formant         */
+VTM_STATE_T r4cd2;    /*  Second-previous output sample                       */
 
-S16 r5cd1;    /*  Last output sample from cascade 5th formant         */
-S16 r5cd2;    /*  Second-previous output sample                       */
+VTM_STATE_T r5cd1;    /*  Last output sample from cascade 5th formant         */
+VTM_STATE_T r5cd2;    /*  Second-previous output sample                       */
 
-S16 rnpd1;    /*  Last output sample from cascade nasal pole          */
-S16 rnpd2;    /*  Second-previous output sample                       */
-S16 rnppd1;
-S16 rnppd2;
+VTM_STATE_T rnpd1;    /*  Last output sample from cascade nasal pole          */
+VTM_STATE_T rnpd2;    /*  Second-previous output sample                       */
 
-S16 rnzd1;    /*  Last output sample from cascade nasal zero          */
-S16 rnzd2;    /*  Second-previous output sample                       */
+VTM_STATE_T rnzd1;    /*  Last output sample from cascade nasal zero          */
+VTM_STATE_T rnzd2;    /*  Second-previous output sample                       */
 
 S16 rlpd1;    /*  Last output sample from low-pass filter             */
 S16 rlpd2;    /*  Second-previous output sample                       */
@@ -410,6 +393,7 @@ S16 vlast;    /*  Last output sample of the tilt filter.              */ /*29*/
 /* Used for testing of VTM overloads */
 VTM_TUNER_DATA vtdTuneResults;
 
+
 /**********************************************************************/
 /*  MEMORY VARIABLES FOR ONE-POLE and ONE-ZERO FILTERING              */
 /**********************************************************************/
@@ -418,8 +402,6 @@ S16 f1last;
 S16 anorm;
 S16 logf1;
 S16 logf1l;
-
-
 #endif
 S16 noalast;/*	New noise parameters eventually need to eliminate nolast
 	but left in for now so I can compile VTM either way with a define in vtm for 
@@ -468,10 +450,6 @@ S16 R5cc;      /*  "c" coefficient                                    */
 S16 rnpa;      /*  "a" coef for nasal pole                            */
 S16 rnpb;      /*  "b" coefficient                                    */
 S16 rnpc;      /*  "c" coefficient                                    */
-
-S16 rnppa;      /*  "a" coef for nasal pole                            */
-S16 rnppb;      /*  "b" coefficient                                    */
-S16 rnppc;      /*  "c" coefficient                                    */
 
 S16 rnza;      /*  "a" coefficient for nasal zero                     */
 S16 rnzb;      /*  "b" coefficient                                    */
@@ -524,8 +502,6 @@ S16 k2;        /*  Equals nopen2 for glottal period duration.         */
 /**********************************************************************/
 
 S16 nper;      /*  Current loc in voicing period   40000 samp/s       */
-S32 par_count;
-S32 cas_count;
 
 /**********************************************************************/
 /*  COUNTER LIMITS                                                    */
@@ -557,8 +533,13 @@ S16 icnt;		/* EAB 05/21/97 Added for initalization of vtm after a speaker def lo
 /**********************************************************************/
 BOOL bDoTuning; // tek 28oct98 
 S16 TunerData[7];
-S16 rampdown;	
-
+#ifdef DT499
+S16 r6pb;	/* 4.99 restoration: parallel 6th formant "b" and "c" coefficients */
+S16 r6pc;
+S32 osgain;	/* output gain from the speaker definition (kept, not used by the VTM) */
+S16 fade;	/* silence fade-out, Q12 */
+#endif
+	
 } VTM_T,*PVTM_T, **PPVTM_T;
 
 #endif				  /* End of #ifndef _VTM_INST_H */

@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -30,28 +29,48 @@
  *	---	-----	-----------	--------------------------------------------
  *	001	MGS		06/06/1996	Initial creation
  *  002	GL		04/21/1997	BATS#360  remove spaces before "#define" or "#if" 
- *  003 DR		09/30/1997	UK BUILD: added UK STUFF
+ * 0003 DR		09/30/1997		UK BUILD: added UK STUFF
  *  004 EAB		01/16/98    Moved language independent parameters to common file
 							Needed for Bats 577
  *							This is needed for phedit when complete no ifdef will be needed
 							as all versions will share these common files. Cosine  values are the same
 							for all languages. 
- *  005 EAB		07/14/98    For AD we've reached the point of no ifdef's required everything
+ *  005 EAB		7/14/98     For AD we've reached the point of no ifdef's required everything
 							is to PHEDIT for rom code.
- *  006 EAB		07/20/98	Needs SPANISH_LA and SPANISH_SP to differentiate rom files.
- *  007 EAB 	10/11/00 	Merge Spaniush to one fbountab
- *  008 CAB		10/18/00	Changed copyright info and formatted comments
+ *  006 EAB		7/20/98		Needs SPANISH_LA and SPANISH_SP to differentiate rom files.
  */
 
 /* Arrays used by the phonetic component                  */
 
 #include "ph_def.h"            
+#ifdef ENGLISH_US
 #include "p_us_rom.c"
+#endif
+#ifdef ENGLISH_UK
 #include "p_uk_rom.c"
+#endif
+#ifdef SPANISH_SP
 #include "p_sp_rom.c"
+#endif
+#ifdef SPANISH_LA
 #include "p_la_rom.c"
+#endif
+#ifdef GERMAN
 #include "p_gr_rom.c"
-#include "p_fr_rom.c"
+#endif
+
+
+
+
+#ifdef SPANISH
+
+short                   bdgtilt[] =
+{
+	  /* E_BH    E_DH    E_GH                                            */
+	20 + 16, 24, 24
+};
+
+#endif
 
 short                   getcosine[64] =
 {
@@ -154,11 +173,11 @@ short                   parini[] =
 };
 
 
-#ifdef SPANISH_not //with merged bits
+#ifdef SPANISH
 
 /* Feature value bits for each boundary symbol in input */
 
-U32                   bounftab[EXCLAIM - SBOUND + 1] =
+short                   bounftab[EXCLAIM - SBOUND + 1] =
 {
 	FSBOUND,						   /* SBOUND       */
 	FMBNEXT,						   /* MBOUND       */
@@ -195,277 +214,6 @@ short bounftab[] =
 
 
 #endif
-
-
-short *all_featb[32] = {
-/* 00 */	us_featb,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_featb,
-/* 1A */	la_featb,
-/* 1B */	sp_featb,
-/* 1C */	gr_featb,
-/* 1D */	uk_featb,
-/* 1E */	us_featb,
-/* 1F */	NULL
-};
-
-short *all_place[32] = {
-/* 00 */	us_place,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_place,
-/* 1A */	la_place,
-/* 1B */	sp_place,
-/* 1C */	gr_place,
-/* 1D */	uk_place,
-/* 1E */	us_place,
-/* 1F */	NULL
-};
-
-short *all_begtyp[32] = {
-/* 00 */	us_begtyp,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_begtyp,
-/* 1A */	la_begtyp,
-/* 1B */	sp_begtyp,
-/* 1C */	gr_begtyp,
-/* 1D */	uk_begtyp,
-/* 1E */	us_begtyp,
-/* 1F */	NULL
-};
-
-short *all_endtyp[32] = {
-/* 00 */	us_endtyp,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_endtyp,
-/* 1A */	la_endtyp,
-/* 1B */	sp_endtyp,
-/* 1C */	gr_endtyp,
-/* 1D */	uk_endtyp,
-/* 1E */	us_endtyp,
-/* 1F */	NULL
-};
-
-short *all_ptram[32] = {
-/* 00 */	us_ptram,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_ptram,
-/* 1A */	la_ptram,
-/* 1B */	sp_ptram,
-/* 1C */	gr_ptram,
-/* 1D */	uk_ptram,
-/* 1E */	us_ptram,
-/* 1F */	NULL
-};
-
-
-short *all_burdr[32] = {
-/* 00 */	us_burdr,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_burdr,
-/* 1A */	la_burdr,
-/* 1B */	sp_burdr,
-/* 1C */	gr_burdr,
-/* 1D */	uk_burdr,
-/* 1E */	us_burdr,
-/* 1F */	NULL
-};
-
-short *all_plocu[32] = {
-/* 00 */	us_plocu,
-/* 01 */	NULL,
-/* 02 */	NULL,
-/* 03 */	NULL,
-/* 04 */	NULL,
-/* 05 */	NULL,
-/* 06 */	NULL,
-/* 07 */	NULL,
-/* 08 */	NULL,
-/* 09 */	NULL,
-/* 0A */	NULL,
-/* 0B */	NULL,
-/* 0C */	NULL,
-/* 0D */	NULL,
-/* 0E */	NULL,
-/* 0F */	NULL,
-/* 10 */	NULL,
-/* 11 */	NULL,
-/* 12 */	NULL,
-/* 13 */	NULL,
-/* 14 */	NULL,
-/* 15 */	NULL,
-/* 16 */	NULL,
-/* 17 */	NULL,
-/* 18 */	NULL,
-/* 19 */	fr_plocu,
-/* 1A */	la_plocu,
-/* 1B */	sp_plocu,
-/* 1C */	gr_plocu,
-/* 1D */	uk_plocu,
-/* 1E */	us_plocu,
-/* 1F */	NULL
-};
-
-
-
-
-//short *inhdr              = uk_inhdr;
-//short *mindur             = uk_mindur;
-//short *burdr              = uk_burdr;
-//short *f0segtars          = uk_f0segtars;
-//short *begtyp             = uk_begtyp;
-//short *endtyp             = uk_endtyp;
-//short *place              = uk_place;
-//short *featb              = uk_featb;
-//short *femtar             = uk_femtar;
-//short *maldip             = uk_maldip;
-//short *femdip             = uk_femdip;
-//short *ptram              = uk_ptram;
-//short *malamp             = uk_malamp;
-//short *femamp             = uk_femamp;
-//short *plocu              = uk_plocu;
-//short *maleloc            = uk_maleloc;
-//short *femloc             = uk_femloc;
-//short *f0glstp            = uk_f0glstp;
-//short *f0_phrase_position = uk_f0_phrase_position;
-//short *f0_stress_level    = uk_f0_stress_level;
 
 
 

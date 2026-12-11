@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -53,7 +52,7 @@
  * 011  DGC 	06/19/1985	    Enforce limits for ":ra", ":cp", ":pp".
  * 012  DGC		07/26/1985	    "outpar" isn't  structure anymore.
  * 013  DGC		08/08/1985	    "haltsw" (FLAG) => "halting" (short), new sync.
- *    							Released as C5005 V1.0 firmware.
+ * ------------------   Released as C5005 V1.0 firmware.
  * 014  DGC 	10/21/1985   	Changes for KRM.
  * 015  DGC 	11/07/1985	    Fixed a bug in indexing found by Kurzweil.
  * 016  EAB 	01/12/1990  	Put in changes for NKR and SENT.(compile changes)
@@ -67,29 +66,22 @@
  * 024	MGS		05/31/1996		Merged spanish with english
  * 025	MGS		06/06/1996		Changed file name from phmain.c ph_main.c
  * 026	SIK		07/08/1996  	Cleaning up and maintenance
- * 027  GL		10/26/1996		merge the TEK 8/13/96 change into the code
- * 028  GL		12/05/1996		remove the language pipe hack for DTEX.
- * 029  GL		12/11/1996		initialize the lang_curr only for MSDOS
+ * 030  GL		10/26/1996		merge the TEK 8/13/96 change into the code
+ * 031  GL		12/05/1996		remove the language pipe hack for DTEX.
+ * 032  GL		12/11/1996		initialize the lang_curr only for MSDOS
  *								also remove the WIN32 language pipe hack
- * 030	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
- * 031	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
- * 032  DR		09/30/1997		UK BUILD: added UK STUFF
- * 033	MGS		10/14/1997		BATS #470 Fixed crashing due to reset
- * 034	ET		06/04/1998		Merged in code from PHEDIT2
- * 035	MGS		06/17/1998		phedit2 changes
- * 036	mfg		06/22/1998		Added support for LANG_latin_american
- * 037  ETT		10/05/1998      Added Linux code.
- * 038  EAB		02/03/1999		Added change from NWSNOAA->NWS_US for multi language NOA
+ * 033	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
+ * 034	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
+ * 035  DR		09/30/1997		UK BUILD: added UK STUFF
+ * 036	MGS		10/14/1997		BATS #470 Fixed crashing due to reset
+ * 037	ET		06/04/1998		Merged in code from PHEDIT2
+ * 038	MGS		06/17/1998		phedit2 changes
+ * 039	mfg		06/22/1998		Added support for LANG_latin_american
+ * 040  ETT		10/05/1998      Added Linux code.
+ * 041  EAB		2/3/99			Added change from NWSNOAA->NWS_US for multi language NOA
 								and new code for evan ballaban to allow multiple vtm frame 
 								file outputs
  * 042	mfg		07/22/1999		included  cemm.h
- * 043	NAL		01/20/2000		Added initialization of speaker param arrays
- * 044	MGS		04/13/2000		Changes for integrated phoneme set 
-								tunedef,tunedef_8 
- * 045  NAL		06/12/2000		Added function prototype (warning removal)
- * 045  NAL     06/13/2000		Fixed val to use proper offsets BATS #930
- * 046	CHJ		07/20/2000		French added
- * 047 	CAB		10/18/2000		Changed copyright info and formatted comments
  */
 
 #include "ph_def.h"		/* the new all inclusive include file for ph */
@@ -108,18 +100,14 @@ struct share_data      *kernel_share;
 #endif
 
 #ifdef PHEDIT2 /* ET merged from PHEDIT2 */
-#ifdef ENGLISH_US
-short TOT_ALLOPHONES = 59;
-#elif defined ENGLISH_UK
+#ifdef ENGLISH
 short TOT_ALLOPHONES = 57;
-#elif defined SPANISH_SP
+#else
+#ifdef SPANISH
 short TOT_ALLOPHONES = 39;
-#elif defined SPANISH_LA
-short TOT_ALLOPHONES = 39;
-#elif defined FRENCH
-short TOT_ALLOPHONES = 41;
 #else
 short TOT_ALLOPHONES = (PH_LAST_PH+1);  /* total number of phones */
+#endif
 #endif
 #endif /* PHEDIT2 */
 											
@@ -183,9 +171,9 @@ extern void spcfree(unsigned short *);
 
 #ifndef MSDOS
 void FreePHInstanceData (PDPH_T pDph_t);
-void spcfree(unsigned short *); // NAL warning removal
-#endif
 
+#endif
+
 /* Static function declarations */
 
 /*
@@ -372,7 +360,24 @@ OP_THREAD_ROUTINE(ph_main, LPTTS_HANDLE_T phTTS)
 	pDph_t->PHSwapCnt=0; //Foe evan balaban
 #endif
 
+#ifdef SPANISH
+		pDph_t->th_to_s=0;			/* From p_sp_st1.c 						*/
+	    pDph_t->istrill=0;	  		/* TRUE if curr. phoneme is /rr/  		*/
+	    pDph_t->trillcount=0;	   	/* Modulation index for /rr/ trill      */
+	    pDph_t->trillend=0;	   		/* Stop trill 25 msec. before durphon   */
+		pDph_t->trillclosed = 0;	/* The trill is gone                    */
+		// from sphdrwt0.c
+		pDph_t->special_phrase = 0;
+		pDph_t->delta_special = 0;
+		pDph_t->lastf0 = 0;
+		pDph_t->evryoth = 0;
+		pDph_t->emphasisflag = 0;
+		pDph_t->pbvalue = NULL;	    /* Pointer into boundary value table  	*/
+		pDph_t->p_bvalue = NULL;    /* Pointer into boundary value table  	*/
+	    pDph_t->specdur=0;
+#endif
 #ifdef GERMAN
+		pDph_t->curr_insph=0;
 		pDph_t->modulcount=0;	 	/* for uvular /R/ modulation 			*/
 		pDph_t->new_sentence=0;  	/* for german sentence intonation 		*/
 		pDph_t->old_delay=0;	   	/* for intonation 						*/	
@@ -394,8 +399,6 @@ OP_THREAD_ROUTINE(ph_main, LPTTS_HANDLE_T phTTS)
 #endif
 
 	/* MVP : Initialize the speaker param arrays voidef,voidef_8 here */
-	/* NAL : Initialize the speaker param arrays tunedef,tunedef_8 here */
-
 	pDph_t->voidef_8[0] = paul_8;
 	pDph_t->voidef_8[1] = betty_8;
 	pDph_t->voidef_8[2] = harry_8;
@@ -418,28 +421,6 @@ OP_THREAD_ROUTINE(ph_main, LPTTS_HANDLE_T phTTS)
 	pDph_t->voidef[8] = wendy;
 	pDph_t->voidef[9] = pDph_t->var_val;
 
-	pDph_t->tunedef_8[0] = paul_8_tune;
-	pDph_t->tunedef_8[1] = betty_8_tune;
-	pDph_t->tunedef_8[2] = harry_8_tune;
-	pDph_t->tunedef_8[3] = frank_8_tune;
-	pDph_t->tunedef_8[4] = dennis_8_tune;
-	pDph_t->tunedef_8[5] = kit_8_tune;
-	pDph_t->tunedef_8[6] = ursula_8_tune;
-	pDph_t->tunedef_8[7] = rita_8_tune;
-	pDph_t->tunedef_8[8] = wendy_8_tune;
-	pDph_t->tunedef_8[9] = val_tune;
-
-	pDph_t->tunedef[0] = paul_tune;
-	pDph_t->tunedef[1] = betty_tune;
-	pDph_t->tunedef[2] = harry_tune;
-	pDph_t->tunedef[3] = frank_tune;
-	pDph_t->tunedef[4] = dennis_tune;
-	pDph_t->tunedef[5] = kit_tune;
-	pDph_t->tunedef[6] = ursula_tune;
-	pDph_t->tunedef[7] = rita_tune;
-	pDph_t->tunedef[8] = wendy_tune;
-	pDph_t->tunedef[9] = val_tune;
-
 #ifdef MSDOS
 	pKsd_t->lang_curr = LANG_none;	/* KM added for initilizing lang tables */
 #endif
@@ -459,9 +440,6 @@ OP_THREAD_ROUTINE(ph_main, LPTTS_HANDLE_T phTTS)
 #endif
 #ifdef GERMAN                        
 		default_lang (LANG_german, LANG_ph_ready);
-#endif
-#ifdef FRENCH
-		default_lang (LANG_french, LANG_ph_ready);
 #endif
 
 	create_process (kltask, 4, data_seg, stack_start, 0);

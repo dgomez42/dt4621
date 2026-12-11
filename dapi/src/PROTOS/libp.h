@@ -3,11 +3,7 @@ extern	int putstring(unsigned char *str);
 extern	unsigned short p_putstring(unsigned char *str);
 extern	void logclaus(short *sym,short nsym,short *ud,short *uf0);
 extern	void logitem(short *buf);
-#ifdef MSDOS
 extern	void dologphoneme(short phone,short dur,short f0);
-#else
-extern void dologphoneme (LPTTS_HANDLE_T phTTS, short phone, short dur, short f0);
-#endif
 extern	int putseq(struct SEQ __far *sp);
 extern	void putc(unsigned int c);
 extern	unsigned short p_putc(unsigned int c);

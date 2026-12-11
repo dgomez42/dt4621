@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -27,13 +26,10 @@
  ***********************************************************************
  *    Revision History:
  *
-Rev		Who     Date            Description
----  	-----   -----------     -------------------------------------------- 
-001		MGS		06/17/1998		Added code for PHEDIT2
-002		GL		09/01/1998	    BATS#758 change PFD to PFGR.
-003 	CAB		10/16/2000		Changed copyright info
-004		EAB		02/28/2001		Changed AE comment
-004  	CAB		03/01/2001		Added copyright info
+ * Rev  Who     Date            Description
+ * ---  -----   -----------     -------------------------------------------- 
+ * 001	MGS		06/17/1998		Added code for PHEDIT2
+ * 002	GL		09/01/98	    BATS#758 change PFD to PFGR.
  */ 
  
 #ifndef L_GR_PHH
@@ -60,7 +56,7 @@ Rev		Who     Date            Description
 #define SIL                                      0              /* Silence, must be zero        */
 #define A                                        1              /* mAnn                         */
 #define E                                        2              /* Englisch                     */
-#define AE                                       3              /* cAt(american)                       */
+#define AE                                       3              /* hAEtte                       */
 #define EX                                       4              /* gabE                         */
 #define I                                        5              /* mIt                          */
 #define O                                        6              /* pOst                         */
@@ -143,6 +139,6 @@ extern short int TOT_ALLOPHONES;
 #define PH_END                          G_LAST
 #define PH_ORTHO_LAST   PH_END  /* Last orthographic                    */
 
-//#define PHO_SYM_TOT             (PH_END+1)      /* # of symbols in this table   */
+#define PHO_SYM_TOT             (PH_END+1)      /* # of symbols in this table   */
 
 #endif /* #ifndef L_GR_PHH */

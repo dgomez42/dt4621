@@ -1,19 +1,4 @@
-/* **********************************************************************
- *    						Copyright ©
- *    Copyright © Force Computers Incorporated 2000. All rights reserved.
- *
- *    Restricted Rights: Use, duplication, or disclosure by the U.S.
- *    Government is subject to restrictions as set forth in subparagraph
- *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
- *    52.227-14 Alt. III, as applicable.
- *
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
- *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
- * **********************************************************************/
-
+/**********************************************************************/
 /**********************************************************************/
 /*                                                                    */
 /*  Include File: pipe.h                                              */
@@ -21,14 +6,7 @@
 /*  Date: March 19, 1993                                              */
 /*                                                                    */
 /**********************************************************************/
-/*    Revision History:
- *
- * Rev  Who     Date            Description
- * ---  -----   -----------     --------------------------------------------  
- * 001	MGS		08/22/2000		BATS #935, fixed 2 concurrency problems
- * 002 	CAB		10/16/00		Changed copyright info
- *
- **********************************************************************/
+/**********************************************************************/
 
 #ifndef _PIPE_H_
 
@@ -91,6 +69,10 @@ void UnlockPipe( LPPIPE_T );
 // tek 04sep96 add FlushPipe.
 void SWFlushPipe( LPPIPE_T pPipe );
 
-#define READ_WORD_PIPE_PACKET 0xFEEDC0DE
 
+
+#endif
+
+#ifndef READ_WORD_PIPE_PACKET
+#define READ_WORD_PIPE_PACKET 0xFEEDC0DE	/* WRAPCOMPAT: 4.6x pipe.c */
 #endif

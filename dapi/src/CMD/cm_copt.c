@@ -1,8 +1,7 @@
  /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -88,26 +87,12 @@
  * 0040	gl		12/02/1998		BATS#751 add more language support for [:lang] command 
  * 0041	GL		12/17/1998		BATS#846 add say_fletter mode to skip control character 
  * 0042	MGS		10/14/1999		BATS#876 fix for UK phone numbers (part of it) 
- * 0043	EAB		10/28/99		Modified to support Lookheed-Martin chnages with ifdef SW_VOLUME
- * 0044	MGS		04/13/2000		Changes for integrated phoneme set 
- * 0045	MGS		07/14/2000		Sapi 5 additions
- * 0046 NAL		07/14/2000		Added additional :pron flags for homographs
- * 0047	MGS		07/26/2000		Realtime rate
- * 0048 CHJ     07/20/2000      French Added
- * 0049 CAB		08/04/2000		Removed () from _flushall() for CEdll. 
- * 0050	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 0051	MFG		10/10/2000		include cemm.h for windows CE build		
- * 0052 CAB		10/16/2000		Changed copyright info
- * 0053	MFG		02/27/2001		Fixed flushalll to build under all Win CE enviorments
+ *
  ************************************************************************************************/
   
 #include        "cm_def.h"
 #include        "cm_cdef.h"
 #include        "cm_copt.h"
-
-#ifdef UNDER_CE
-#include		"cemm.h"
-#endif
 
 /* GL 04/21/1997  change this for OSF build */
 #ifdef DTEX
@@ -119,9 +104,6 @@
 
 #ifdef MSDOS
 #include        "hardw.h"
-#ifdef SW_VOLUME
-void vol_tone(int volume);
-#endif
 #endif
 
 extern short tlitone0[];    /* added 4/22/96 MGS */
@@ -136,12 +118,12 @@ extern short tlitone1[];
 #ifdef __osf__
 #include <opthread.h>
 #include  "tts.h"
-#endif //__osf__
+#endif
 
 #ifdef __linux__
 #ifdef __cplusplus
 extern "C" { 
-#endif //__cplusplus
+#endif
 #include <ctype.h>
 #include <opthread.h>
 #include <stdlib.h>
@@ -149,11 +131,8 @@ extern "C" {
 void wait_semaphore( P_SEMAPHORE ); 
 #ifdef __cplusplus
 }
-#endif //__cplusplus
-#else
-extern void wait_semaphore( P_SEMAPHORE ); 
-#endif //__linux__
-
+#endif
+#endif
 
 #ifndef MSDOS
 
@@ -170,10 +149,6 @@ static int OpenDbgLogFile(LPTTS_HANDLE_T phTTS);
 static void CloseDbgLogFile(LPTTS_HANDLE_T phTTS);
 
 
-#endif
-
-#ifdef SAPI5DECTALK
-extern int GetSapiRealtimeRate(LPTTS_HANDLE_T phTTS);
 #endif
 
 /*
@@ -454,7 +429,7 @@ static void CloseDbgLogFile(LPTTS_HANDLE_T phTTS)
 	
 	if(pKsd_t->dbglog)
 	{
-	fclose((FILE *)pKsd_t->dbglog);
+	fclose(pKsd_t->dbglog);
 	}
 
 }
@@ -604,13 +579,7 @@ void CloseLogFile(LPTTS_HANDLE_T phTTS)
 
 #ifdef WIN32
   EnterCriticalSection( phTTS->pcsLogFile );
-
-#if (UNDER_CE == 211) || (UNDER_CE == 200)
-	_flushall; 
-#else
-	_flushall();
-#endif // (UNDER_CE == 211) || (UNDER_CE == 200)
-
+  _flushall;
 #endif
 /* GL 04/21/1997  change this for OSF build */
 #if defined __osf__ || defined __linux__
@@ -812,7 +781,7 @@ int cm_cmd_say(LPTTS_HANDLE_T phTTS)
 int cm_cmd_error(LPTTS_HANDLE_T phTTS)
 {
 	int     value;
-	//PKSD_T pKsd_t = phTTS->pKernelShareData;
+	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
 
 	value = cm_util_string_match(error_options,pCmd_t->pString[0]);
@@ -882,11 +851,9 @@ int cm_cmd_pause(LPTTS_HANDLE_T phTTS)
 #if defined (WIN32) || defined (__osf__) || defined (__linux__)
   /*LPTTS_HANDLE_T phTTS; */
   DWORD dwDelay;
-#ifdef WIN32
   DWORD dwStartTime;
   DWORD dwElapsedTime;
   DWORD dwRemainingTime;
-#endif
 
 /* GL 10/30/1996, comment out this as V43 code
   if( cm_cmd_sync(phTTS) == CMD_flushing )
@@ -975,8 +942,9 @@ int cm_cmd_pause(LPTTS_HANDLE_T phTTS)
 	
 int cm_cmd_resume(LPTTS_HANDLE_T phTTS)
 {
-#ifdef MSDOS
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
+#ifdef MSDOS
+
 	pKsd_t->pause = FALSE;
 	START_SAMPCLK;
 #endif
@@ -1009,9 +977,7 @@ int cm_cmd_resume(LPTTS_HANDLE_T phTTS)
 
 int cm_cmd_flush(LPTTS_HANDLE_T phTTS)
 {   
-#ifdef MSDOS
-	unsigned short int old_flags;
-#endif
+	unsigned short int old_flags;                             
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
 
@@ -1391,8 +1357,8 @@ int cm_cmd_timeout(LPTTS_HANDLE_T phTTS)
 
 int cm_cmd_cpu_rate(LPTTS_HANDLE_T phTTS)
 {   
-#ifdef MSDOS    
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
+#ifdef MSDOS    
 	if(pCmd_t->defaults[0] == TRUE)
 		pCmd_t->params[0] = 10;
 	if(pCmd_t->params[0] <= 0 || pCmd_t->params[0] > 25)
@@ -1419,7 +1385,7 @@ int cm_cmd_cpu_rate(LPTTS_HANDLE_T phTTS)
 int cm_cmd_setv(LPTTS_HANDLE_T phTTS)
 {   
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
-    //short cmd_number = pCmd_t->params[0]; /*MVP MI New*/
+    short cmd_number = pCmd_t->params[0]; /*MVP MI New*/
 	
 	if(pCmd_t->params[0] < 0 || pCmd_t->params[0] > 9)
 		return(CMD_bad_value);
@@ -1463,7 +1429,7 @@ int cm_cmd_loadv(LPTTS_HANDLE_T phTTS)
    unsigned char temp[60];
    int j=0;
    int flag=1;
-   //short cmd_number = pCmd_t->params[0];  /* MVP MI new */
+   short cmd_number = pCmd_t->params[0];  /* MVP MI new */
    
    if(pCmd_t->params[0] < 0 || pCmd_t->params[0] > 9)
 		return(CMD_bad_value);
@@ -1505,9 +1471,10 @@ int cm_cmd_loadv(LPTTS_HANDLE_T phTTS)
 
 int cm_cmd_code_page(LPTTS_HANDLE_T phTTS)
 {   
-#ifdef MSDOS    
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
+
+#ifdef MSDOS    
 	volatile struct dtpc_code_pages _far *cp;
 	int     i;
 
@@ -1687,12 +1654,6 @@ int cm_cmd_volume(LPTTS_HANDLE_T phTTS)
 
 			break;
 
-		case DCS_VOLUME_ATT:
-
-			phTTS->pKernelShareData->vol_att=cmd_value;
-
-			break;
-
 		default :
 			return(CMD_bad_value);
 	};
@@ -1743,14 +1704,6 @@ int cm_cmd_volume(LPTTS_HANDLE_T phTTS)
 
 			vol_down(cmd_value);
 			break;
-#ifdef SW_VOLUME
-		/* 10/6/99 eab the tone volume offset is added as part of this.. */
-			//already in and ifdef MSODS environment
-		case	DCS_VOLUME_TONE :
-			vol_tone(cmd_value);
-			break;
-#endif /*SW_VOLUME*/
-
 
 		default :
 			return(CMD_bad_value);
@@ -2332,31 +2285,6 @@ int cm_cmd_pronounce(LPTTS_HANDLE_T phTTS)
 
 				pipe_value[1] = LTS_DIC_PRIMARY;
 				break;
-
-			case    3       :                               /* noun */
-
-				pipe_value[1] = LTS_DIC_NOUN;
-				break;
-
-			case    4       :                               /* verb */
-
-				pipe_value[1] = LTS_DIC_VERB;
-				break;
-
-			case    5       :                               /* adjective */
-
-				pipe_value[1] = LTS_DIC_ADJECTIVE;
-				break;
-
-			case    6       :                               /* function */
-
-				pipe_value[1] = LTS_DIC_FUNCTION;
-				break;
-
-			case    7       :                               /* interjection */
-
-				pipe_value[1] = LTS_DIC_INTERJECTION;
-				break;
 		}
                 cm_util_write_pipe(pKsd_t,pKsd_t->lts_pipe,pipe_value,2);
 	}
@@ -2382,12 +2310,6 @@ int cm_cmd_rate(LPTTS_HANDLE_T phTTS)
 	DT_PIPE_T pipe_value[2];
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
-#ifdef SAPI5DECTALK
-	int sapi_realtime_rate;
-	
-	sapi_realtime_rate=GetSapiRealtimeRate(phTTS);
-	pCmd_t->params[0]+=sapi_realtime_rate;
-#endif
 	
 	pipe_value[0] = (1<<PSNEXTRA) + RATE;
 	pipe_value[1] = pCmd_t->params[0];
@@ -2604,16 +2526,6 @@ int cm_cmd_mark(LPTTS_HANDLE_T phTTS)
 			pipe_value[0] = (2<<PSNEXTRA) | INDEX_STOP;
 			pipe_value[2] = pCmd_t->params[2];//N?
 			break;
-
-		case DCS_INDEX_SENTENCE:
-			pipe_value[0] = (2<<PSNEXTRA) | INDEX_SENTENCE;
-			pipe_value[2] = pCmd_t->params[2];//N?
-			break;
-
-		case DCS_INDEX_VOLUME:
-			pipe_value[0] = (2<<PSNEXTRA) | INDEX_VOLUME;
-			pipe_value[2] = pCmd_t->params[2];//N?
-			break;
 #endif
 
 		default                 :
@@ -2741,30 +2653,6 @@ int cm_cmd_plang(LPTTS_HANDLE_T phTTS)
 	int     i;
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
-	int phoneme_code_add=0;
-
-	switch (pKsd_t->lang_curr)
-	{
-	case LANG_english:
-		phoneme_code_add=(PFUSA<<PSFONT);
-		break;
-	case LANG_british:
-		phoneme_code_add=(PFUK<<PSFONT);
-		break;
-	case LANG_german:
-		phoneme_code_add=(PFGR<<PSFONT);
-		break;
-	case LANG_spanish:
-		phoneme_code_add=(PFSP<<PSFONT);
-		break;
-	case LANG_latin_american:
-		phoneme_code_add=(PFLA<<PSFONT);
-		break;
-	case LANG_french:					//chj 7/20/00
-		phoneme_code_add=(PFFR<<PSFONT);
-		break;
-	}
-
 	
 	if(cm_cmd_sync(phTTS) == CMD_flushing)
 		return(CMD_flushing);
@@ -2777,9 +2665,9 @@ int cm_cmd_plang(LPTTS_HANDLE_T phTTS)
 				printf("\n  %d arpabet (%c%c)  asky (%c)",
 					i,pKsd_t->arpabet[i*2],pKsd_t->arpabet[i*2+1],pKsd_t->ascky[i]);
 				SIGNAL_PRINT;
-				pipe_value = phoneme_code_add | i;
+				pipe_value = (PFUSA<<PSFONT) | i;
                                 cm_util_write_pipe(pKsd_t,pKsd_t->ph_pipe,&pipe_value,1);
-				pipe_value = phoneme_code_add | COMMA;
+				pipe_value = (PFUSA<<PSFONT) | COMMA;
                                 cm_util_write_pipe(pKsd_t,pKsd_t->ph_pipe,&pipe_value,1);
 				/* GL 04/21/1997  change this for OSF build */
 #ifdef MSDOS
@@ -2805,9 +2693,9 @@ int cm_cmd_plang(LPTTS_HANDLE_T phTTS)
 		printf("\n  %d arpabet (%c%c)  asky (%c)",
 				i,pKsd_t->arpabet[i*2],pKsd_t->arpabet[i*2+1],pKsd_t->ascky[i]);
 		SIGNAL_PRINT;
-		pipe_value = phoneme_code_add | i;
+		pipe_value = (PFUSA<<PSFONT) | i;
                 cm_util_write_pipe(pKsd_t,pKsd_t->ph_pipe,&pipe_value,1);
-		pipe_value = phoneme_code_add | COMMA;
+		pipe_value = (PFUSA<<PSFONT) | COMMA;
                 cm_util_write_pipe(pKsd_t,pKsd_t->ph_pipe,&pipe_value,1);
 	}
 	return(CMD_success);
@@ -2840,7 +2728,11 @@ int cm_cmd_stress(LPTTS_HANDLE_T phTTS)
 	return(CMD_success);
 }
 #ifndef MSDOS
+#ifdef LANG_TONE_AMP
+#define  TONE_AMPLITUDE  LANG_TONE_AMP   /* other-language modules: [:tone] at the original start-up beep level */
+#else
 #define  TONE_AMPLITUDE  32767
+#endif
 /*
  *      Function Name: cm_cmd_tone()
  *
@@ -3029,6 +2921,11 @@ int cm_cmd_dial(LPTTS_HANDLE_T phTTS)
   /********************************************************************/
 
   pChar = pCmd_t->pString[0];
+#ifdef DT499
+  /* 4.99 restoration: [:dial:1234] (no space) leaves no string - don't crash */
+  if ( pChar == NULL )
+	return( CMD_bad_string );
+#endif
 
   while ( *pChar != '\0' )
   {
@@ -3286,9 +3183,9 @@ int cm_cmd_dial(LPTTS_HANDLE_T phTTS)
 
 int cm_cmd_digitized(LPTTS_HANDLE_T phTTS)
 {   
+	PKSD_T pKsd_t = phTTS->pKernelShareData; 
 	
 #ifdef MSDOS
-	PKSD_T pKsd_t = phTTS->pKernelShareData; 
 	DT_PIPE_T pipe_value;
 
 #ifndef DTEX
@@ -3347,8 +3244,9 @@ int cm_cmd_debug(LPTTS_HANDLE_T phTTS)
 
 int cm_cmd_gender(LPTTS_HANDLE_T phTTS)
 {
-	int cmd_type;
-	
+	int cmd_type, cmd_value;
+	DT_PIPE_T pipe_value[2];
+
 	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
 
@@ -3408,17 +3306,4 @@ int cm_cmd_dbgv(LPTTS_HANDLE_T phTTS)
 }
 
 #endif
-#ifdef SW_VOLUME
-/* tek 08aug99
- * deal with "tone volume" commands
- */
-void vol_tone(int volume)
-{
-	if (volume>100)
-		volume=100;
-	if (volume<0)
-		volume=0;
-	KS.ToneVolume = volume;
-}
-#endif /*SW_VOLUME*/
 

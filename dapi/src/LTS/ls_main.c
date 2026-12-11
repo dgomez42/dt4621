@@ -1,10 +1,8 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996. All rights reserved.
- *
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -12,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -40,8 +38,6 @@
  * 008	mfg		06/22/1998		Added support for LANG_latin_american
  * 009	GL		11/12/1998		BATS#800  need to initialize some Spanish variables 
  * 010	GL		11/30/1998		BATS#800  use the right symbol 
- * 011  CHJ		07/20/2000		FRENCH added
- * 012 	CAB		10/18/2000		Changed copyright info
  */
 
 #include "ls_def.h"
@@ -119,7 +115,10 @@ int main(unsigned int data_seg,unsigned int stack_start)
 #ifdef FRENCH               
 		default_lang (LANG_french, LANG_lts_ready);
 #endif
-
+	/* made local */            /*-DR 7/10/97 IF THIS CODE IS EVER ADDED IT MUST BE MADE to MERGE with UK code*/
+	/* linp = pKsd_t->lang_lts[LANG_english];
+	kinp = pKsd_t->lang_ph[LANG_english]; */
+	
 	create_process(ls_task_main,4,data_seg,stack_start,0);
 	return (0);
 }	

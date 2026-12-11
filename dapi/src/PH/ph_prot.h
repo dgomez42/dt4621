@@ -1,7 +1,6 @@
 /***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -35,7 +34,6 @@
  * 004	GL		03/25/1998		Added DBGV command for PH debug variable passing
  *								For BATS#639 to change phinton() to use argument phTTS instead of pDph_t
  * 005  ETT		10/05/1998      Added Linux code.
- * 006  CAB		10/18/2000		Changed copyright info
  */
 
 /* GL 04/21/1997  add this for OSF build */
@@ -56,14 +54,6 @@ extern void adjust_index (unsigned int which, int direction, int del);
 extern void adjust_allo (unsigned int which, int direction);
 
 #else
-extern __inline short phone_feature(PDPH_T pDph_t, int phone);	   /* Phonetic features            */
-extern __inline short begtyp(int phone);
-extern __inline short endtyp(int phone);
-extern __inline short ptram(int phone);
-extern __inline short burdr(int phone);
-extern __inline short plocu(int index);
-extern __inline short place(int);
-
 extern void *spcget (unsigned short spc_type);
 extern int  spcwrite (PKSD_T pKsd_t, unsigned short __far * spc_data);
 extern void save_index (PKSD_T pKsd_t, unsigned int sym, unsigned int type, unsigned int value, unsigned int how);
@@ -157,7 +147,7 @@ extern void  phtiming (LPTTS_HANDLE_T phTTS);
 
 extern void  prdurs (PDPH_T pDph_t, short phocur, short durinh, short durmin, short deldur, short prcnt, int n);
 extern void  prphdurs (PDPH_T pDph_t);
-extern void  setparam (LPTTS_HANDLE_T phTTS, int which, int value);
+extern void  setparam (PDPH_T pDph_t, int which, int value);
 extern void  usevoice (LPTTS_HANDLE_T phTTS, int voice);
 extern void  saveval (PDPH_T pDph_t);
 extern void  setspdef (LPTTS_HANDLE_T phTTS);

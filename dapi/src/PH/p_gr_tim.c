@@ -1,10 +1,8 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997,1998. All rights reserved.
- *    © SMART Modular Technologies 1999, 2000. All rights reserved.
-  *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -12,10 +10,11 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
+ *
  ***********************************************************************
  *    File Name:    p_gr_tim.c
  *    Author:       Ed Bruckert
@@ -90,21 +89,10 @@
  * 0037 EAB		7/13/98			Found redundant tcumdur code that was not needed. It's calculated
  *								in phinton1/2 now.BATS 713 tcumdur addition removed
  * 0038 EAB		8/5/98			BATS 734
- * 0039 EAB		2/3/99          Did some more work on syllable timed rythm
- * 0040	MGS		04/13/2000		Changes for integrated phoneme set 
- * 0041 EAB		08/02/2000		Unified Phoneme Set Changes
- * 0042 CAB		10/16/2000		Changed copyright info
- * 0043 EAB		10/26/2000		Modifiy adjust timing
- * 0044 EAB		02/23/2001		Updated copyright info
-   0045 EAB		3/13/01 Modify per work with Winfried - final r in word shortened
+
+
  */						
-
-
-extern int min_timing(LPTTS_HANDLE_T phTTS, int phone);
-extern int inh_timing(LPTTS_HANDLE_T phTTS, int phone);
-extern __inline short phone_feature(PDPH_T pDph_t, int phone);
-
- 
+ 
 /*
  *      Function Name: phtiming()      
  *
@@ -117,8 +105,6 @@ extern __inline short phone_feature(PDPH_T pDph_t, int phone);
  *      Comments:
  *
  */
-
-//#define DEBUGPHT
 void phtiming (LPTTS_HANDLE_T phTTS)
 {
 	short                   psonsw = 0, posvoc = 0;
@@ -134,14 +120,11 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 	short					vowcnt=0;
 	short                     adjust = 0;
 	short                   emphasissw = FALSE;/* Made local and initialized */
-	short                   pholas = GEN_SIL;	   /* Made local and initialized */
+	short                   pholas = SIL;	   /* Made local and initialized */
 	short                   struclas = 0;	   /* Made local and initialized */
-	short                   fealas = phone_feature( pDph_t,GEN_SIL); /* Made local and initialized */
+	short                   fealas = featb[SIL]; /* Made local and initialized */
 	short                   prcnt = 0, durinh = 0, durmin = 0, deldur = 0, nphon = 0;
 	short                   phocur = 0, feacur = 0, feasyllabiccur = 0;
-#ifdef _DEBUG
-	short					phontmp;
-#endif
 	short                   struccur = 0, strucboucur = 0, strucstresscur = 0;
 	short                   dpause = 0;
 	short					arg1,arg2;	/* arguments for the phmath routines. */
@@ -166,8 +149,8 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 	numbersonor=0;
 	for (nphon = 0; nphon < pDph_t->nallotot; nphon++)
 	{
-		feacur=phone_feature( pDph_t,pDph_t->allophons[nphon]];
-		if((feacur & FSONOR) IS_PLUS && pDph_t->allophons[nphon] != GEN_SIL)
+		feacur=featb[pDph_t->allophons[nphon]];
+		if((feacur & FSONOR) IS_PLUS && pDph_t->allophons[nphon] != SIL)
 			numbersonor +=1;
 	}
 #endif
@@ -180,40 +163,26 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		{
 			pholas = pDph_t->allophons[nphon - 1];
 			struclas = pDph_t->allofeats[nphon - 1];
-			fealas = phone_feature( pDph_t,pholas);
+			fealas = featb[pholas];
 		}
 		phocur =  pDph_t->allophons[nphon];
-#ifdef _DEBUG
-		phontmp = phocur & PVALUE;
-#endif
 		struccur = pDph_t->allofeats[nphon];
 		strucboucur = struccur & FBOUNDARY;
 		if (strucboucur & FWBNEXT)
 		{
 			/*wboundary zero vowcnt*/
 			vowcnt=0;
-		}
-		// This code recognizes that stres is set on non-syll's in german and therefore
-		//we need to hold stress value until after a syllable nucleus
-		if(strucstresscur)
-			//had stress phone was a syllablic 
-			if(feacur)
-				//reset strucstresscur to zero
-				strucstresscur=0;
 
-		feacur = phone_feature( pDph_t,phocur);
-		//Note this is NOT equiv to an else on the ablove code
-		if(!strucstresscur)
-			feasyllabiccur = feacur & FSYLL;
-		
-			
+		}
+		feacur = featb[phocur];
+		feasyllabiccur = feacur & FSYLL;
 		strucstresscur = struccur & FSTRESS;
 
 		if (nphon < (pDph_t->nallotot - 1))
 		{
 			pDphsettar->phonex_timing = pDph_t->allophons[nphon + 1];
 			pDphsettar->strucnex = pDph_t->allofeats[nphon + 1];
-			pDphsettar->feanex = phone_feature( pDph_t,pDphsettar->phonex_timing);
+			pDphsettar->feanex = featb[pDphsettar->phonex_timing];
 		}
 		if((struccur & FSTRESS) IS_PLUS)
 		{
@@ -239,18 +208,14 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 
 			goto break3;
 		}
-
 		/* Convert inherent and minimum duration in msec to frames.   */
 		/* Fixed overflow in 16 bits is not possible on these ones.   */
 		/* EAB fix this for German normalization, my guess is the plus 50 is
-		a rounding thing         */
-		/* eab 6/9/98 Prentke-Romich feel default should be slower so I changed
-		(inhdr[phocur] * 11) to ... BATS709  */
-
-		durinh = (((inh_timing(phTTS,phocur) * 10) + 50) >> 6)+2;
-		durmin = (((min_timing(phTTS,phocur) * 10) + 50) >> 6)+2;
-
-
+		a rounding thing*/
+		/* eab 6/9/98 Prentke-Romich fel default should be slower so I changed
+		(inhdr[phocur] * 11) to ... BATS709*/
+		durinh = (((inhdr[phocur] * 11) + 50) >> 6)+2;
+		durmin = (((mindur[phocur] * 11) + 50) >> 6)+2;
 
 		/* Additive increment */
 		deldur = 0;
@@ -267,7 +232,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		 *         we go do 7...
 		 */
 
-		if (phocur == GEN_SIL)
+		if (phocur == SIL)
 		{
 			if (((pDphsettar->feanex & FVOICD) && (pDphsettar->feanex & FOBST)) || (pDphsettar->feanex & FPLOSV))
 				/* GL 10/30/1996, merge the change from V43 code base */
@@ -276,7 +241,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 			else
 				/* dpause = 0; */
 				dpause = 3; /* EAB BATS 667 When the previous thing spoken (by anybody) was a high
-							front vowel and the next thing (new clause) begins with an H
+							front vowel and the next thing (new clause)begins with an H
 							then the effect is to ramp f2 too rapidly later this can
 							possibly be fixed by better initalization code but for now this is good*/
 
@@ -341,7 +306,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 			if (dpause < NF7MS)
 				dpause = NF7MS;
 
-			/* Skip over remaining duration rules if input is GEN_SIL */
+			/* Skip over remaining duration rules if input is SIL */
 
 			pDphsettar->durxx = dpause;
 #ifdef MSDBG5
@@ -358,12 +323,13 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		/* Rule 2: Lengthening of segments in clause-final rime */
 		if (strucboucur >= FCBNEXT)
 		{
-			deldur = NF20MS;
+			deldur = 0; /*eab don't lengthen ich i.e unvoiced fricatives.
+			BATS 734*/
 			/* Except for plosives and voiced fricatives */
 			if (((feacur & FVOICD) IS_PLUS)
 				&& ((feacur & FOBST) IS_PLUS))
 			{
-				deldur = NF15MS;
+				deldur = NF20MS;
 			}
 			if ((feacur & FPLOSV) IS_PLUS)
 			{
@@ -375,7 +341,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 				&& (feasyllabiccur IS_PLUS)
 				&& (strucstresscur IS_PLUS))
 			{
-				deldur += (NF20MS - (pDph_t->nallotot >> 1));
+				deldur += (NF30MS - (pDph_t->nallotot >> 1));
 			}
 			/* Less lengthening if next seg is sonorant in same rime */
 			if ((pDphsettar->feanex & FSON1) IS_PLUS)
@@ -409,10 +375,10 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		 if (((feacur & FNASAL) IS_PLUS) && (strucstresscur IS_MINUS) && 
 		  (strucboucur >= FVPNEXT)) 
 		 {
-			 deldur = deldur + NF40MS;
+			 deldur = deldur + NF20MS;
 		 }
 
-		 /* prdurs(pDph_t,phocur,durinh,durmin,deldur,prcnt,3);  
+		 /* prdurs(pDph_t,phocur,durinh,durmin,deldur,prcnt,3); } } 
 		 * END OUT 
 		 */
 
@@ -503,9 +469,54 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 			}
 			
 		}
-/* Rule 7: Shortening of unstressed segs */
+#ifdef OLDRULE
+		/* Rule 7: Shortening of unstressed segs */
+		if ((strucstresscur & FSTRESS_1) IS_MINUS)
+		{
+			if ((durmin < durinh) && ((feacur & FOBST) IS_MINUS))
+			{
+				/* eab 4/21/98 changed duration stress effect per oliver MAJOR CHNAGE 
+				compare with prev dll.*/
+				/* Non-stressed segs more compressible (except obstruents) */
+				if (strucstresscur IS_MINUS)
+				{
+					durmin -= durmin >> 2;
+				}
+				else
+				{
+					durmin -= (durmin >> 3);	/* 2-stress */
+				}
+			}
+			/* Non-primary-stressed syllabic segments shorter */
+			if (feasyllabiccur IS_PLUS)
+			{
+				/* Shorten word - medial syllable more */
+				if ((struccur & FTYPESYL) == FMEDIALSYL)
+				{
+
+					prcnt = prcnt >> 1;
+				}
+				else
+				{
+					/* Multiply by 0.7 */
+
+					arg1 = prcnt;
+					arg2 = N70PRCNT;
+					prcnt = mlsh1 (arg1, arg2);
+				}
+				/* Special case: Schwa next to a flap or followed by HX */
+				if ((phocur == EX) )
+				{
+					if ( pDphsettar->phonex_timing == H)
+					{
+						deldur += NF25MS;
+					}
+				}
+			}
+#else
+		/* Rule 7: Shortening of unstressed segs */
 					
-		/* if there is stress is it secondary in which case shorten less so*/
+				/* if there is stress is it secondary in which case shorten less so*/
 		if ((strucstresscur & FSTRESS_2) IS_PLUS)
 			{
 				arg1 = prcnt;
@@ -520,7 +531,15 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 				/* Non-stressed segs more compressible (except obstruents) */
 				if (strucstresscur IS_MINUS)
 				{
-					durmin = durmin >> 1;
+					if(vowcnt <= 4)
+					{
+						durmin = durmin >> 1;
+					}
+					else
+					{
+						durmin = (durmin >> 1)+NF20MS;
+					}
+				
 				}
 				else
 				{
@@ -545,22 +564,17 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 					prcnt = mlsh1 (arg1, arg2);
 				}
 				/* Special case: Schwa next to a flap or followed by HX */
-				if ((phocur == GRP_EX) )
+				if ((phocur == EX) )
 				{
-					if( pDphsettar->phonex_timing == GRP_H)
+					if ( pDphsettar->phonex_timing == H)
 					{
 						deldur += NF25MS;
 					}
 				}
 			}
-		}
-		//Rule 7A eab 3/14/01 Rule to shorten r at end of word...
 
-		if (phocur == GRP_R
-			&& (struccur & FBOUNDARY) >= FWBNEXT)
-		{
-			prcnt -= 50;
-		}
+#endif /* oldrule else*/
+
 
 		/* Rule 8: Lengthen each seg of an emphasized syllable, including rime */
 		if (((struccur & FWINITC) IS_PLUS)
@@ -579,18 +593,18 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 				deldur = deldur + NF40MS;
 			
 		}
-		//EAB This rule must be modified for German for the code to operate 
-		//correctly so let's start now 12/29/99
+#ifdef REWRITERULEFORGERMAN
 		/* Rule 9: Influence of final conson on vowels and postvoc sonor */
 		/* Switch to indicate presence of a postvocalic sonorant */
-		psonsw = 0;	/* Set to 1 if +syl is followed by sonor */
-		arg1 = FRAC_ONE; /* Default if posvoc not obst */
-		posvoc = GEN_SIL; /* Default postvocalic consonant */
+		psonsw = 0;					   /* Set to 1 if +syl is followed by sonor */
+		arg1 = FRAC_ONE;	   /* Default if posvoc not obst */
+		posvoc = SIL;				   /* Default postvocalic consonant */
 		/* Does rule apply ? */
 
 		if ((feasyllabiccur IS_PLUS)
+			|| ((phocur >= RX) && (phocur <= NX)
 				&& ((struccur & (FSTRESS | FWINITC)) IS_MINUS)
-				&& ((pDphsettar->feanex & FOBST) IS_PLUS))
+				&& ((pDphsettar->feanex & FOBST) IS_PLUS)))
 		{
 			/* Determine whether next segment is postvocalic consonant */
 			if (((pDphsettar->feanex & FSYLL) IS_MINUS)
@@ -599,32 +613,29 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 				posvoc = pDphsettar->phonex_timing;
 				/* See if postvocalic consonant is a sonorant */
 				/* or if postvoc sonor is followed by an obst cons */
-				if ( (((phone_feature( pDph_t,pDph_t->allophons[nphon + 1]) & FCONSON) IS_PLUS)
-					&& ((phone_feature( pDph_t,pDph_t->allophons[nphon + 1]) & FSONOR) IS_PLUS))
-					&& ((phone_feature( pDph_t,pDph_t->allophons[nphon + 2]) & FOBST) IS_PLUS)
+				if (((posvoc >= RX) && (posvoc <= NX))
+					&& ((featb[pDph_t->allophons[nphon + 2]] & FOBST) IS_PLUS)
 					&& ((pDph_t->allofeats[nphon + 2] & (FSTRESS | FWINITC)) IS_MINUS))
 				{
 					psonsw = 1;
 					posvoc = pDph_t->allophons[nphon + 2];
 				}
 				/* If posvoc is now voicless or obst or nasal, do something */
-				if (posvoc != GEN_SIL)
+				if (posvoc != SIL)
 				{
-					if ((phone_feature( pDph_t,posvoc) & FVOICD) IS_MINUS)
+					if ((featb[posvoc] & FVOICD) IS_MINUS)
 					{
 						deldur = deldur - (deldur >> 1);
 						/* Multiply by 0.8 if a voiceless fric */
 
 						arg1 = N80PRCNT;
-						if (((phone_feature( pDph_t,posvoc) & FPLOSV) IS_PLUS)
-							|| (posvoc == GRP_CH))
+						if (((featb[posvoc] & FPLOSV) IS_PLUS)
+							|| (posvoc == CH))
 						{
 							/* Multiply by 0.7 if a voiceless plosive */
 
 							arg1 = N70PRCNT;
 						}
-#ifdef NEVER_USED // EAB Found the reason it was commented out
-						//was that it was redundant to rule 4 and was coded incorrectly
 						if ((strucstresscur == FSTRESS_1) &&
 							((phocur != AE) || ((struccur & FTYPESYL) == FMONOSYL)))
 						{
@@ -635,7 +646,6 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 							/* this was commented out why?*/
 							 prcnt = mlsh1(arg1,arg2); 
 						}
-#endif
 					}
 					/* Postvocalic segment is voiced */
 					else
@@ -645,14 +655,14 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 						/*EAB found that this rule lenghthened syallbic n by
 						too much in final position 11/13/97 This I left in
 						because it is very specific and safe */
-						if ((phone_feature( pDph_t,posvoc) & FOBST) IS_PLUS && phocur != GRP_EN)
+						if ((featb[posvoc] & FOBST) IS_PLUS && phocur != EN)
 						{
 
 							arg1 = N120PRCNT;
 							/* Voiced fricative, add 25 ms to +syl */
-							if (((phone_feature( pDph_t,posvoc) & FPLOSV) IS_MINUS)
+							if (((featb[posvoc] & FPLOSV) IS_MINUS)
 							/* OUT                && (strucboucur >= FVPNEXT)   END OUT */
-
+								&& (posvoc != DX)
 								&& ((feacur & FSYLL) IS_PLUS))
 							{
 								deldur = deldur + NF25MS;
@@ -660,15 +670,22 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 
 						}
 						/* Nasal, multiply by 0.85 */
-						else if ((phone_feature( pDph_t,posvoc) & FNASAL) IS_PLUS)
+						else if ((featb[posvoc] & FNASAL) IS_PLUS)
 						{
 							arg1 = N85PRCNT;
 						}
 					}
 				}
 			}
+#endif
 
-			
+
+/* EAB 4/15/98 This rule shouldn't be firing it was mistakenly allowed in- However
+things have been tuned WITH this rule in place so that it's removal now would require too much
+re-tuning to meet the deadline ideally it should be removed or modified later it sounds worse
+			with the rule out */
+
+
 			/* Attenuate effect if not phrase-final or +syl followed by sonor */
 			/* or if postvoc sonor next */
 			if ((strucboucur < FVPNEXT) || (psonsw == 1))
@@ -676,22 +693,24 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 				arg1 = FRAC_HALF + (arg1 >> 1);
 			}
 			/* Multiply by 0.1 if [nt] is  postvocalic cluster (T non word init) */
-			if (((phocur == GRP_N) && (pDphsettar->phonex_timing == GRP_T))
+			if (((phocur == N) && (pDphsettar->phonex_timing == T))
 				&& ((pDphsettar->strucnex & (FWINITC | FSTRESS)) IS_MINUS))
 			{
 
 				arg1 = N10PRCNT;
-				if (((phone_feature( pDph_t,pDph_t->allophons[nphon + 2]) & FSYLL) IS_PLUS)
+				if (((featb[pDph_t->allophons[nphon + 2]] & FSYLL) IS_PLUS)
 					&& ((pDph_t->allofeats[nphon + 2] & FMEDIALSYL) IS_MINUS))
 				{
-					pDph_t->allophons[nphon + 1] = GRP_D;	/* Change to [d] after durs */
+					pDph_t->allophons[nphon + 1] = D;	/* Change to [d] after durs */
 
 					arg1 = N70PRCNT;
 				}
 			}
+
 			arg2 = prcnt;
 			prcnt = mlsh1 (arg1, arg2);
 			if (arg1 != FRAC_ONE);
+//#endif
 				
 		}
 		/* Rule 10: Lengthen first vowel of a two vowel sequence */
@@ -733,7 +752,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 					else
 						durmin -= (durmin >> 2);
 					/* Shorten [S,TH] followed by a plosive or [SH] */
-					if ((phocur == GRP_S) )
+					if ((phocur == S) )
 					{
 					
 						if ((pDphsettar->feanex & FPLOSV) IS_PLUS)
@@ -742,7 +761,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 							arg1 = FRAC_HALF;
 							
 						}
-						if (pDphsettar->phonex_timing == GRP_SH)
+						if (pDphsettar->phonex_timing == SH)
 						{
 							pDphsettar->durxx = NF15MS;
 #ifdef MSDBG5
@@ -751,7 +770,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 							goto break3;
 						}
 						/* eab 3/27/98 if phonex == s (double s) then shorten it because full double s is too LONG*/
-					if(pDph_t->allophons[nphon+1] == GRP_S)
+					if(pDph_t->allophons[nphon+1] == S)
 						{
 							durmin=0;
 							arg1 = N10PRCNT;
@@ -770,7 +789,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 				{
 					/* Second consonant of a two-consonant sequence */
 					/* Multiply by 0.7 */
-					if((phocur == GRP_M || phocur == GRP_N ) && (pholas == GRP_M || pholas == GRP_N ))
+					if((phocur == M || phocur == N ) && (pholas == M || pholas == N ))
 					{
 						arg1=N80PRCNT;
 					}
@@ -784,7 +803,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 					{
 						/* Shorten plosive if preceded by [s] */
 						/* Multiply by 0.6 */
-						if (pholas == GRP_S)
+						if (pholas == S)
 						{
 							arg1 = N60PRCNT;
 						}
@@ -817,7 +836,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		/* Rule 15: Increase duration of phrase-initial vowels (following silence) */
 		if ((feacur & FVOWEL) IS_PLUS)
 		{
-			if (pholas == GEN_SIL)
+			if (pholas == SIL)
 			{
 				deldur = deldur + NF20MS;
 				
@@ -830,7 +849,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		{
 			if (((fealas & FSON2) IS_PLUS)
 				&& ((fealas & FNASAL) IS_MINUS) 
-				&& pholas != GRP_RR)
+				&& pholas != RR)
 			{
 				if (deldur == 0)
 					deldur = NF20MS;
@@ -841,10 +860,10 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		and therefore if they precede a back or rounded vowel they're duration needs to be increased
 		to allow time for vowel stabilization and perception but not fully studied first attempt will
 		be the most general lengthening a voewl after TS*/
-		if(pDph_t->allophons[nphon-1] == GRP_TS
+		if(pDph_t->allophons[nphon-1] == TS
 			&& (feacur & FVOWEL) IS_PLUS  )
 		{
-			if(pDph_t->allophons[nphon] == GRP_OH)
+			if(pDph_t->allophons[nphon] == OH)
 			{
 				prcnt +=75; 
 			}
@@ -936,11 +955,21 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 			prcnt = mlsh1 (arg1, arg2);
 			
 		}
+#ifdef REWRITERULEFORGERMAN
+		/* rule 23  shorten vowel if phonex == df writing versus riding */
+		if (pDphsettar->phonex_timing == DF)
+		{
+			arg1 = prcnt;
+			arg2 = N35PRCNT;
+			prcnt = mlsh1 (arg1, arg2);
+			
+		}
 
+#endif
 		/*EAB		7/8/98		BATS 709*/
 	/* EAB GRBUG2 If plosive followed by a plosive then duration of second plosive longer this should be true for ALL
 	languages */
-		if (((phone_feature( pDph_t,pDph_t->allophons[nphon]) & FPLOSV) IS_PLUS) && ((phone_feature( pDph_t,pDph_t->allophons[nphon-1]) & FPLOSV) IS_PLUS))
+		if (((featb[pDph_t->allophons[nphon]] & FPLOSV) IS_PLUS) && ((featb[pDph_t->allophons[nphon-1]] & FPLOSV) IS_PLUS))
 		{
 			durmin += NF40MS;
 		}
@@ -952,7 +981,7 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 		if((pDph_t->allofeats[nphon+1] & FDOUBLECONS)
 			&& ((struccur & FTYPESYL) != FMONOSYL))
 		{
-			
+			durmin -=3;
 			prcnt -= 40;
 			if(prcnt <=0)
 				prcnt=1;
@@ -976,12 +1005,12 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 
 	/* Rule for slow speaking lengthen inserted glotal stop*/
 
+#ifdef SLOWTALK
 
-
-		if(phocur == USP_Q && pKsd_t->sprate< 75) 
+		if(phocur == Q && pKsd_t->sprate< 75)
 			pDphsettar->durxx = 1+((80-pKsd_t->sprate) );
 
-
+#endif
 
 		/* Effect of speaking rate */
 		if ((pDphsettar->sprat0 != 180) && (pDphsettar->durxx != 0))
@@ -1006,10 +1035,10 @@ void phtiming (LPTTS_HANDLE_T phTTS)
 
 	if (pDphsettar->durxx < 0 ) /*eab oct 93 found dur could get set =0 compromise*/
 		pDphsettar->durxx=1;    /*over putting command later(safer) see comment above*/
-break3:  //Need to change this location for stressed timed and singing to both work correctly eab 12/1/98
+
 
 		pDph_t->allodurs[nphon] = pDphsettar->durxx;	   /* Save in array for phonetic comp */
-		if (pDph_t->allophons[nphon] != GEN_SIL)	   			   /* don't count silence 			  */
+		if (pDph_t->allophons[nphon] != 0)	   			   /* don't count silence 			  */
 		{
 		/*   printf("add %d for phon %d\n",pDphsettar->durxx,pDph_t->allophons[nphon]); 	  */
 			syldur += pDphsettar->durxx;
@@ -1022,73 +1051,54 @@ break3:  //Need to change this location for stressed timed and singing to both w
 		}
 
 		/* Instead of counting vowels now count sonorants */
-		if ((feacur & FSON1) IS_PLUS && pDph_t->allophons[nphon] != 0)
+		if ((feacur & FSONOR) IS_PLUS && pDph_t->allophons[nphon] != 0)
 		{
 			/* printf("+voe on  %d sonocnt=%d\n",pDph_t->allophons[nphon],sonocnt); */
 			sonocnt++;
 		}
-	if( ((struccur & FSTRESS) IS_PLUS))
-			if((feasyllabiccur IS_PLUS) )
+//		if ((((struccur & FISBOUND) == FISBOUND) && nphon != 0 || nphon == pDph_t->nallotot - 2))
+		if((struccur & FSTRESS) IS_PLUS)
 		{
 			/* printf("strucc=%o of phon %d at %d",struccur,pDph_t->allophons[nphon],nphon); */
 #ifdef DEBUGPHT
 			printf (" 2fbound struccur%o, p= %d\n", struccur, pDph_t->allophons[nphon]);
-			printf ("syldur = %d \n ", (syldur * 64) / 10);
-			printf ("vowcnt=%d\n", vowcnt);
+			printf ("syldur = %d \n ", syldur );
+			printf ("sonocnt=%d\n", sonocnt);
 #endif
 			switch (sonocnt)
 			{
 			case 1:
 
-				adjust = (pDph_t->timeref - (syldur ));
+				adjust = (pDph_t->timeref - (syldur >> 1));
 				break;
 			case 2:
-				adjust = ((pDph_t->timeref - (syldur )) >> 1);
+				adjust = ((pDph_t->timeref - (syldur >> 1)) >> 1);
 				break;
 			case 3:
 				/* do 3/8 instead of divide by 3 */
-				adjust = ((pDph_t->timeref - (syldur )) >> 3) * 3+1;
+				adjust = ((pDph_t->timeref - (syldur >> 1)) >> 3) * 3;
 				break;
 			case 4:
-				adjust = ((pDph_t->timeref - (syldur )) >> 3);
+				adjust = ((pDph_t->timeref - (syldur >> 1)) >> 2);
 				break;
 			case 5:
-				adjust = ((pDph_t->timeref - (syldur )) >> 4);
-				break;
-			case 6:
-				adjust = ((pDph_t->timeref - (syldur )) >> 5 );
-				break;
-			case 7:
-				adjust = ((pDph_t->timeref - (syldur )) >> 5);
-				break;
-			case 8:
-				adjust = ((pDph_t->timeref - (syldur )) >> 6);
-				break;
-			case 9:
-				adjust = ((pDph_t->timeref - (syldur )) >> 6);
-				break;
-			case 10:
-				adjust = ((pDph_t->timeref - (syldur )) >> 7);
+				adjust = ((pDph_t->timeref - (syldur >> 1)) >> 3);
 				break;
 
 			default:
-				adjust = ((pDph_t->timeref - (syldur )) >> 7);
+				adjust = ((pDph_t->timeref - (syldur >> 1)) >> 4);
 #ifdef DEBUGPHT
 				printf ("WHY HERE??");
 				printf ("sonocnt=%d phon= %d nphon= %d\n", sonocnt, pDph_t->allophons[nphon], nphon);
 #endif
 
 			
-			//	WINprintf("%d vcnt %d\n ",adjust,vowcnt);
+			//	WINprintf("%d vcnt %d\n ",adjust,sonocnt);
 				break;
 			}
 
-
-#ifdef FASTTALK
-			/* 0015 EAB     06/11/97	Added in Fasttalk time alignement feature   */
-
-
-		if (pDphsettar->sprat0 <= 250) /*note above 250 sprat0=250+(sprat-250)>>1 */
+			/* 0015 EAB     06/11/97		Added in Fasttalk time alignement feature */
+		if (pDphsettar->sprat0 <= 250) /* note above 250 sprat0=250+(sprat-250)>>1 */
 			{
 			adjust=0;
 			}
@@ -1097,12 +1107,7 @@ break3:  //Need to change this location for stressed timed and singing to both w
 		else if(pDphsettar->sprat0 >= 250)
 			adjust=adjust>>2;
 		
-#endif
-		if(nphon <=3) //first stress at begining vowel of a stessed word reduce effect
-			adjust=adjust>>2;
-		else
-			//ROund Up
-			adjust =  (adjust+1)>>1;
+
 			if (pDph_t->user_durs[nphon] != 0 || pDph_t->f0mode == SINGING)
 			{
 				adjust = 0;
@@ -1110,9 +1115,9 @@ break3:  //Need to change this location for stressed timed and singing to both w
 
 			//WINprintf("stcnt %d endcnt %d \n",stcnt,nphon);
 
-			//adjust = 0;
+		//	adjust = 0;
 
-			for (endcnt = nphon-1; stcnt - (endcnt); endcnt--)
+			for (endcnt = nphon; stcnt - (endcnt); endcnt--)
 			{
 				/* dologphoneme(pDph_t->allophons[endcnt],0,0); */
 				// WINprintf("nphon %d ",endcnt); printf("p=%d ",pDph_t->allophons[endcnt]);
@@ -1124,7 +1129,7 @@ break3:  //Need to change this location for stressed timed and singing to both w
                                         //dologphoneme(phTTS,pDph_t->allophons[endcnt],0,0);
 					 
 
-				if ((phone_feature( pDph_t,pDph_t->allophons[endcnt]) & FSONOR) IS_PLUS)
+				if ((featb[pDph_t->allophons[endcnt]] & FSONOR) IS_PLUS)
 				{
 					
 					  /* WINprintf(" dur %d syldur=%d adj=%d \n"
@@ -1133,7 +1138,7 @@ break3:  //Need to change this location for stressed timed and singing to both w
 					
 
 #ifdef DEBUGPHT
-					WINprintf ("set  %d dur %d syldur=%d adj=%d", pDph_t->allophons[endcnt], pDph_t->allodurs[endcnt], syldur , adjust);
+					Winprintf ("set  %d dur %d syldur=%d adj=%d", pDph_t->allophons[endcnt], pDph_t->allodurs[endcnt], syldur , adjust);
 #endif
 
 					pDph_t->allodurs[endcnt] += adjust;
@@ -1142,7 +1147,7 @@ break3:  //Need to change this location for stressed timed and singing to both w
 
 					
 #ifdef DEBUGPHT
-					printf ("to  %d \n", pDph_t->allodurs[endcnt] );
+					printf ("to  %d \n", ((pDph_t->allodurs[endcnt] * NSAMP_FRAME) / 10));
 #endif
 					ncnt++;
 				}
@@ -1165,19 +1170,27 @@ break3:  //Need to change this location for stressed timed and singing to both w
 
 #endif
 
-	  //break3:
+	  break3:
 
 	
-		if(phocur == GRP_EU || phocur == GRP_EI || phocur == GRP_AU)
+		if(phocur == EU || phocur == EI || phocur == AU)
 		{
-			if (pDphsettar->durxx <= (((min_timing(phTTS,phocur) * 11) + 50) >> 6) -8)
+			if (pDphsettar->durxx <= (((mindur[phocur] * 11) + 50) >> 6) -8)
 			{
-				pDphsettar->durxx = (((min_timing(phTTS,phocur) * 11) + 50) >> 6)-8;
+				pDphsettar->durxx = (((mindur[phocur] * 11) + 50) >> 6)-8;
 			}
 		}
-	
+		
 
+		/* ccc change for 1/2 sample */
 
+		if (NSAMP_FRAME == 128)
+			pDphsettar->durxx = (pDphsettar->durxx >> 1);	/* Save in array for phonetic comp */
+
+		if (pDphsettar->durxx <= 0)
+			pDphsettar->durxx = 1;
+
+		pDph_t->allodurs[nphon] = pDphsettar->durxx;	/* Save in array for phonetic comp */
 
 #ifdef NEWTYPING_MODE
 	/* Note to CARL we need to check this with TOM it's a bettter algorithm
@@ -1189,7 +1202,7 @@ break3:  //Need to change this location for stressed timed and singing to both w
 			minsize= 30/numbersonor;
 			if (minsize < 6)
 				minsize=6;
-			if((feacur & FSONOR) IS_PLUS && phocur != GEN_SIL) 
+			if((feacur & FSONOR) IS_PLUS && phocur != SIL) 
 			{
 				pDph_t->allodurs[nphon]= minsize;
 			}
@@ -1217,11 +1230,11 @@ break3:  //Need to change this location for stressed timed and singing to both w
 			minsize= 30/(pDph_t->nallotot-1);
 			if (minsize < 6)
 				minsize=6;
-			if((feacur & FSONOR) IS_PLUS && phocur != GEN_SIL) 
+			if((feacur & FSONOR) IS_PLUS && phocur != SIL) 
 				pDph_t->allodurs[nphon]= minsize;
 			else
 			{
-				if(pDph_t->allophons[nphon] == GRP_S)
+				if(pDph_t->allophons[nphon] == S)
 
 						pDph_t->allodurs[nphon]=5;
 					else
@@ -1235,10 +1248,8 @@ break3:  //Need to change this location for stressed timed and singing to both w
 #ifdef MSDBG4
 		printf ("allodurs[nphon] = durxx allodurs[%d]=%d\n", nphon, pDph_t->allodurs[nphon]);
 #endif
-		
 		pDph_t->longcumdur += (pDphsettar->durxx * NSAMP_FRAME);	/* Cum dur in waveform samples     */
 
 	}
 	
-
 }

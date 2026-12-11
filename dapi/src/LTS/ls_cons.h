@@ -1,20 +1,19 @@
-/*
+ /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.   
- *                                                                     
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                           
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:	ls_cons.h
@@ -39,15 +38,13 @@
  *	008	DR		07/21/1997		UK BUILD: Changed ENGLISH_US to ENGLISH
  *	009	GL		10/31/1997		add pthe[] and pof[]
  *  010	GL		04/29/1998		BATS#661 add ptexr[] pstxr[] for German
- *  011 EAB		09/29/1998	 	Added a variable
+ *  011 EAB		9/29/98	 EAB		Added a variable
  *  012	GL		10/21/1998		BATS#770 change pthe[] pof[] for both US and UK
  *  013	GL		11/03/1998		BATS#783 add p1_uno[] for two digits number in date, time
  *	014	MGS		11/23/1998		BATS #329 fixed 02-apr-2001 
- *  015 EAB		02/02/1999 		Fixed BATS 863 which corrected the number before 
-								a quatitiy (hudred thousand ect ) from stressed to unstressed
+ *  015 EAB		2/2/99 Fixed BATS 863 which corrected the number before 
+				a quatitiy (hudred thousand ect ) from stressed to unstressed
  *  016 GL		05/14/1999		BATS#865 create OHpunits[] for NWS_US 
- *  017 CHJ		07/20/2000		French added
- *  018 CAB		10/18/2000		Changed copyright info
  */
 
 #ifndef LS_CONSH
@@ -168,10 +165,6 @@ extern unsigned char phalves[];
 extern unsigned char pthe[];
 extern unsigned char pof[];
 #endif
-#ifdef FRENCH
-extern unsigned char ptiers[];
-extern unsigned char pquart[];
-#endif
 extern U16 feats[];
 extern U16 pfeat[];
 extern unsigned char preftab[];
@@ -193,7 +186,6 @@ extern U16 far lswtab[];
 #ifdef ENGLISH
 extern unsigned char ls_fold[];
 #endif
-
 extern unsigned char ls_upper[];
 extern unsigned char ls_lower[];
 extern unsigned char ls_char_feat[];

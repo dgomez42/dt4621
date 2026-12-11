@@ -2,7 +2,6 @@
  ***********************************************************************
  *
  *                           Copyright (c)
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -34,7 +33,6 @@
  *  003 MGS		02/08/1997	Add STATUS_STATE and related code
  *	004	MGS		08/29/1997	Added #ifdef code for NWS
  *	005	MGS		11/20/1997	Fixed bug in ranges for types D<2-34,54-72> was not supported
- *  006 CAB		10/17/00	Changed copyright info
  */
 
 #include <stdio.h>
@@ -708,9 +706,9 @@ rule_node reverse_rule_list(rule_node list)
  */
 int par_get_char_type(unsigned char c)
 {
-#ifdef DEBUG
-	printf("in par_get_char_type type=%d\n",c);
-#endif
+	#ifdef DEBUG
+		printf("in par_get_char_type type=%d\n",c);
+	#endif
 	switch(c)
 	{
 		case 	DIGIT_CHAR_DELIM:
@@ -780,9 +778,9 @@ int par_get_char_type(unsigned char c)
  */
 int par_get_state(unsigned char c)
 {
-#ifdef DEBUG
-	printf("in par_get_state state=%d\n",c);
-#endif
+	#ifdef DEBUG
+		printf("in par_get_state state=%d\n",c);
+	#endif
 	switch(c)
 	{
 

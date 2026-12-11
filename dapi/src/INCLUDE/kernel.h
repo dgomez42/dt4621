@@ -1,20 +1,19 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers, a Solectron Company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *		Copyright, Digital Equipment Corporation, 1995
- * 
+ *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -56,40 +55,17 @@
  * 021	MFG		06/18/1998		Added LANG_latin_american changed MAX_langages to 7 
  * 022	tek		24aug98			ConvertToPhoneme support
  * 023	ETT		10/12/1998		Added some linux code
- * 024	ETT		11/19/1998		fixed stuff for osf...
- * 025	MGS		03/08/1999		Added NEW_TRANSPORT code
- * 026  EAB		10/28/99		Modified to support Lookheed-Martin chnages with ifdef SW_VOLUME
- * 027	MGS		06/12/2000		Dictionary reduction
- * 028	MGS		07/14/2000		Sapi 5 additions
- * 029  MFG		07/29/2000		added fdicMapObject,fdicFileHandle and fdicMapStartAddr to share data struct
- * 030	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 031 	CAB		10/16/00		Added copyright info
- * 032	MGS		01/11/2001		Added Foreigh langauge dictioanry
- * 033	MGS		02/28/2001		Merged in base changes needed for ACCESS32 merge
- *								Added volume attenuator
-
- * 033	CAB		03/01/2001		Updated copyright info.	
- * 034	MGs		03/27/2001		Fix compiler issues woth Tru64
- * 035	MFG		02/27/2003		Merged in DECtalk version 5.00 changes
+ * 024	ETT		11/19/1998	fixed stuff for osf...
+ *	
  ********************************************************************/
 
 #ifndef  kernel_defs
 #define  kernel_defs 1
 
-#include "dectalkf.h"
-
 #include "port.h"
 #ifdef MSDOS
 #include "libp.h"
 #include "kernp.h"
-#endif
-
-#if defined __linux__ 
-#include "dtmmedefs.h"
-#endif
-#ifdef __osf__
-#include "mmsystem.h"
-#include "dtmmedefs.h"
 #endif
 
 #define VOID_FP volatile void _far *
@@ -238,6 +214,10 @@ extern FILE *fpODS_File;
 #else //DEBUG
 #undef OutputDebugString
 #define OutputDebugString(x)
+#ifdef __linux__
+#undef timeGetTime()
+#define timeGetTime()
+#endif
 #endif // _DEBUG
 #endif // __osf__ || __linux__
 
@@ -286,18 +266,18 @@ typedef struct RING_struct      {
  *  flush index max flag ...
  */
 
-#define PHONE_HUGE    (9999)           /* Bigger then NPHON_MAX   */
+#define HUGE    (9999)           /* Bigger then NPHON_MAX   */
 
 /*
  *  spc control structures, defines, etc ...
  */
-//#ifdef _WIN32 //tek 01aug97 bats 404 index transport
+#ifdef _WIN32 //tek 01aug97 bats 404 index transport
 // break the packet type field down into two parts; the 
 // low nibble is the actual packet type, and the high 
 // nibble is the subtype. Define the subtypes here, so we
 // don't lose track..
 #define SPC_TYPE_MASK			(0x00ff) 
-//#endif //_WIN32
+#endif //_WIN32
 
 #define SPC_type_voice                  0
 #define SPC_type_speaker                1
@@ -312,8 +292,9 @@ typedef struct RING_struct      {
 #define		SPC_subtype_wordpos		(0x0200)
 #define		SPC_subtype_start		(0x0300)
 #define		SPC_subtype_stop		(0x0400)
-#define		SPC_subtype_sentence	(0x0500) // this is already shifted.
-#define		SPC_subtype_volume		(0x0600) // this is already shifted.
+/* WRAPCOMPAT: index subtypes used by the 4.6x wrapper */
+#define		SPC_subtype_sentence	(0x0500)
+#define		SPC_subtype_volume		(0x0600)
 #endif //_WIN32
 #define SPC_type_sync                   8
 #define SPC_type_flush                  9
@@ -408,13 +389,13 @@ struct  dgt_packet      {
 /* GL 09/25/1997 add LANG_british also change MAX_langages to 6 */
 /* added LANG_latin_american changed MAX_langages to 7 mfg 6/18/98 */
 #define LANG_english            0x0000
-#define LANG_french             0x0001
-#define LANG_german             0x0002
+#define LANG_french                     0x0001
+#define LANG_german                     0x0002
 #define LANG_spanish            0x0003
 #define LANG_japanese           0x0004
 #define LANG_british            0x0005
 #define LANG_latin_american		0x0006
-#define LANG_none               0xffff
+#define LANG_none                       0xffff
 #define MAX_languages           7
 
 #define LANG_lts_ready          0x1
@@ -537,30 +518,24 @@ struct share_data {
 /*
  * GL 06/19/1997 use array structure for all dictionary entry data
  */
-	volatile        S32                *fdic_index[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        unsigned char      *fdic_data[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        S32                fdic_entries[MAX_languages];            /*   total entries in dictionarys */
-	volatile        S32                fdic_bytes[MAX_languages];            /*   total entries in dictionarys */
-	volatile        S32                *udic_index[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        unsigned char      *udic_data[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        S32                udic_entries[MAX_languages];            /*   total entries in dictionarys */
-	volatile        S32                udic_bytes[MAX_languages];            /*   total entries in dictionarys */
-	volatile        S32                *adic_index[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        unsigned char      *adic_data[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        S32                adic_entries[MAX_languages];             /*   total entries in dictionarys */
-	volatile        S32                adic_bytes[MAX_languages];             /*   total entries in dictionarys */
-	volatile        S32                *foreigndic_index[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        unsigned char      *foreigndic_data[MAX_languages];                   /* pointer to installed dictionarys */
-	volatile        S32                foreigndic_entries[MAX_languages];            /*   total entries in dictionarys */
-	volatile        S32                foreigndic_bytes[MAX_languages];            /*   total entries in dictionarys */
-
-	volatile		HANDLE fdicMapObject[MAX_languages];		// Handle for dictionary mapped object
-	volatile		HANDLE fdicFileHandle[MAX_languages];		// File Handle for mapped dictionary	
-	volatile		LPVOID fdicMapStartAddr[MAX_languages];	// Starting address of mapped dictionary view
-
-	volatile		HANDLE foreigndicMapObject[MAX_languages];		// Handle for dictionary mapped object
-	volatile		HANDLE foreigndicFileHandle[MAX_languages];		// File Handle for mapped dictionary	
-	volatile		LPVOID foreigndicMapStartAddr[MAX_languages];	// Starting address of mapped dictionary view
+	volatile        unsigned int far     *fdic[MAX_languages];                   /* pointer to installed dictionarys */
+#ifdef MSDOS
+	volatile        long                 fdic_entries[MAX_languages];            /*   total entries in dictionarys */
+#else
+	volatile        S32                  fdic_entries[MAX_languages];            /*   total entries in dictionarys */
+#endif
+	volatile        unsigned int far     *udic[MAX_languages];                   /* pointer to installed dictionarys */
+#ifdef MSDOS
+	volatile        long                 udic_entries[MAX_languages];            /*   total entries in dictionarys */
+#else
+	volatile        S32                  udic_entries[MAX_languages];            /*   total entries in dictionarys */
+#endif
+	volatile        unsigned int far     *adic[MAX_languages];                   /* pointer to installed dictionarys */
+#ifdef MSDOS
+    volatile		long 				 adic_entries[MAX_languages];
+#else
+	volatile        S32                  adic_entries[MAX_languages];             /*   total entries in dictionarys */
+#endif
 
 /*
  *  character i/o control ...
@@ -586,12 +561,7 @@ struct share_data {
 	P_PIPE          sync_pipe;              /* sync input */
 	P_PIPE          buffer_pipe;            /* Used to pass buffers */
 /* MGS 09/08/1997 change this for the osf build */
-#ifdef NEW_TRNASPORT
-	P_PIPE	new_lts_pipe;
-#endif
-
-/* MGS 02/15/2001 for all now */
-//#ifdef WIN32
+#ifdef WIN32
 	// 16jun97 tek bats385 (delay return of "remaining buffers"
 	P_PIPE			buffer_delay_pipe;		/* holding tank for returning buffers */
 	// tek 21nov97 BATS 530 provide a secondary interlock on the
@@ -599,7 +569,7 @@ struct share_data {
 	volatile BOOL	bVtmDrainRequested;		/* EmptyVTMPipe wants the pipe.*/
 	volatile BOOL	bVtmIsReadingPipe;		/* VTM is in the pipe critical section */
 	LPCRITICAL_SECTION	pcsVtmPipeRead;		/* tek 16may97 for atomic read of vtm pkts*/
-//#endif
+#endif
 #endif
 
 /*
@@ -628,9 +598,9 @@ struct share_data {
  */
 #ifndef MSDOS
 	volatile        struct spc_packet * spc_pkt_save;
-//#ifdef WIN32
+#ifdef WIN32
 	LPCRITICAL_SECTION	pcsSpcPktSave;	/* tek 6mar97 bats 278 protect this linked list */
-//#endif
+#endif
 #endif
 	volatile        QUEUE_SEMAPHORE                         index_pending;                          /* indexes waiting for flush */
 	volatile        QUEUE_SEMAPHORE                         index_active;                           /* indexes waiting to print*/
@@ -674,8 +644,7 @@ struct share_data {
 	volatile        unsigned int                            phoneme_mode;                                   /* how to interpret user phonemes */
 	volatile        unsigned int                            wbreak;                                         /* generate wbound pauses */
 	volatile        unsigned int                            input_timeout;                          /*      input character timeout */
-	volatile        int                                     volume;                                         /* current module volume */
-	volatile		int										vol_att; /* attenuator volume */
+	volatile        int                                                     volume;                                         /* current module volume */
 
 #ifdef DTEX
 	/* things that only the express uses.. */
@@ -706,22 +675,6 @@ struct share_data {
 #ifdef MSDOS
     volatile short  sprate;
     volatile short  last_voice;
-
-#ifdef SW_VOLUME
-	//eab 10/7/99 re-eng into new code
-/* tek 05aug99
- * items for managing the software implementation of the volume control.
- * these are both linear 0-100 entities. The older "volume" field (above)
- * is also maintained for compatibility (I don't know if anybody uses it)
- */
-volatile unsigned int CurrentVolume;
-volatile unsigned int ToneVolume;
-/* this is the same as CurrentVolume, but in dB (0 to -40) for PH use */
-volatile int CurrentVolumeDB;
-volatile int mtone_running; /* flag to hold flushes until we see them */
-#endif /*SW_VOLUME*/
-
-
 #else  
 	short           last_voice;         /* used by API,VTM,PH */
 	short           sprate;             /* used by API,PH */
@@ -822,6 +775,7 @@ volatile int mtone_running; /* flag to hold flushes until we see them */
 	PVOID			phTTS;	// should be LPTTS_HANDLE_T, but we can't see that.
 #endif //MSDOS
 
+	int vol_att;			/* WRAPCOMPAT: output attenuation 0-100 set by TextToSpeechSetVolume (4.6x wrapper, NT/playaud.c) */
 };    
 
 /* JDB: merges from DTPC/DTEX with Win95 code 8/16/96 */

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -33,25 +32,21 @@
  * Rev	Who		Date			Description                    
  * ---	-----	-----------		---------------------------------------
  * 00 	??		??		 		see remarks in sls1.c of V4.2C
- * 001	GL		10/01/1996		restore the code to support dd/mmm/yy format.
- * 002	GL		10/02/1996		fix the xxx,000,000 problem.
- * 003	GL		11/04/1996		fix the fraction and decimal problem.
- * 004	GL		11/15/1996		add un_flag as the argument for do_group()
+ * 01	GL		10/01/1996		restore the code to support dd/mmm/yy format.
+ * 02	GL		10/02/1996		fix the xxx,000,000 problem.
+ * 03	GL		11/04/1996		fix the fraction and decimal problem.
+ * 04	GL		11/15/1996		add un_flag as the argument for do_group()
  *                              pass TRUE if want "1 --> uno"
- * 005	GL		02/15/1997		add pulse for 2-digit group, also use "un" in 2-digit
+ * 05	GL		02/15/1997		add pulse for 2-digit group, also use "un" in 2-digit
  *								for "1", use "un" while doing currency
  * 008	MGS		07/22/1997		BATS#412  fixed ½ and ¼ problem
- * 009	EAB		01/29/1997		Added notes for bats 266
+ * 009	EAB		1/29/97			Added notes for bats 266
  * 010  CJL		02/06/1998		Fixed broken ifdef, removed LIKE_BUG
  * 011	MFG		06/17/1998		Copied from l_sp_pr1.c
- * 012  EAB		09/29/1998		Rules were "american" modified with Juan's help
- * 013  EAB		10/06/1998		Turn off number debugging
- * 014  GL		11/03/1998		for BATS783 fix p21 problem.  Can't just say p21 for
+ * 012  EAB		9/29/98		Rules were "american" modified with Juan's help
+ * 013  EAB		10/6/98		Turn off number debugging
+ * 014  GL		11/3/98			for BATS783 fix p21 problem.  Can't just say p21 for
  *                              all two digits number
- * 015	MGS		04/13/2000		Changes for integrated phoneme set 
- * 016	NAL		05/24/2000		Fuction def change, warning removal
- * 017 	CAB		10/18/2000		Changed copyright info
- * 018	MGS		01/08/2000		Removed l_ip from LETTER structure
  */
                     
 #define CARDINAL        FALSE
@@ -100,13 +95,13 @@ void ls_proc_do_sign(LPTTS_HANDLE_T phTTS, int sign)
 	{
 	     /* Dictionary case.     */
 		lbuf[0].l_ch = ' ';
-//		lbuf[0].l_ip = NULL;
+		lbuf[0].l_ip = NULL;
 		lbuf[1].l_ch = sign;
-//		lbuf[1].l_ip = NULL;
+		lbuf[1].l_ip = NULL;
 		NRULE("sign lookup", &lbuf[0], &lbuf[2]);
 		if (ls_dict_blook(phTTS, &lbuf[0], &lbuf[2], FIRST) == MISS)
 		{
-			ls_util_send_phone(phTTS, SP_A);         /* Eh?                  */
+			ls_util_send_phone(phTTS, E_A);         /* Eh?                  */
 		}
 		ls_util_send_phone(phTTS, WBOUND);
 	}
@@ -274,7 +269,7 @@ printf("pflag is %d\n",pLts_t->pflag);
 			if ((lp+1)->l_ch != '0')
 			{
 				
-				ls_util_send_phone(phTTS, SP_I);
+				ls_util_send_phone(phTTS, E_I);
 				/* GL 02/15/1997  "1" say "uno" not "un" */
 				/* GL 11/03/1998 BATS#783 use p1_uno[] for 1 here */
 				if ((lp+1)->l_ch == '1')
@@ -303,7 +298,7 @@ printf("pflag is %d\n",pLts_t->pflag);
  *      Comments:
  *
  */ 
-void ls_proc_do_3_digits(LPTTS_HANDLE_T phTTS, LETTER * lp)
+int ls_proc_do_3_digits(LPTTS_HANDLE_T phTTS, LETTER * lp)
 {                   
     PLTS_T pLts_t = phTTS->pLTSThreadData;
 /*
@@ -337,13 +332,13 @@ printf("pflag is %d\n",pLts_t->pflag);
 				if (pLts_t->ord == 1)
 				{
 					ls_util_send_phone_list(phTTS, pordonehundred);
-					ls_util_send_phone(phTTS, SP_O);
+					ls_util_send_phone(phTTS, E_O);
 					pLts_t->ord = 0;
 				}
 				else if (pLts_t->ord == 2)
 				{
 					ls_util_send_phone_list(phTTS, pordonehundred);
-					ls_util_send_phone(phTTS, SP_A);
+					ls_util_send_phone(phTTS, E_A);
 					pLts_t->ord = 0;
 				}
 				else
@@ -363,7 +358,7 @@ printf("pflag is %d\n",pLts_t->pflag);
 			ls_util_send_phone_list(phTTS, pfivehun);
 			if ((lp+1)->l_ch!='0' || (lp+2)->l_ch!='0')
 				ls_proc_do_2_digits(phTTS, lp+1);
-			return;  // NAL warning removal
+			return(1);
 		}
 		else 
 		{
@@ -393,12 +388,12 @@ printf("pflag is %d\n",pLts_t->pflag);
  *
  *      Arguments: LPTTS_HANDLE_T phTTS, LETTER *lp
  *
- *      Return Value: void
+ *      Return Value: int 
  *
  *      Comments:
  *
  */                  
-void ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS, LETTER *lp) // NAL warning removal
+int ls_proc_do_4_digits(LPTTS_HANDLE_T phTTS, LETTER *lp)
 {
     PLTS_T pLts_t = phTTS->pLTSThreadData;
 /*
@@ -425,7 +420,7 @@ printf("pflag is %d\n",pLts_t->pflag);
 	printf("In docase oo & !'1' \n");
 #endif
 			   ls_util_send_phone_list(phTTS, pthousand);
-			   return; // NAL warning removal
+			   return(1);
 			}
 		}
 		if (lp->l_ch != '1')
@@ -597,12 +592,12 @@ printf("pflag is %d\n",pLts_t->pflag);
 			if (pLts_t->ord == 1 && oflag == 1)
 			{
 					ls_util_send_phone_list(phTTS, pordonemillion);
-					ls_util_send_phone(phTTS, SP_O);
+					ls_util_send_phone(phTTS, E_O);
 			}
 			else if (pLts_t->ord == 2 && oflag == 1)
 			{
 				ls_util_send_phone_list(phTTS, pordonemillion);
-				ls_util_send_phone(phTTS, SP_A);
+				ls_util_send_phone(phTTS, E_A);
 			}
 			else
  			{
@@ -636,12 +631,12 @@ printf("pflag is %d\n",pLts_t->pflag);
 			if (pLts_t->ord == 1 && oflag == 1)
 			{
 					ls_util_send_phone_list(phTTS, pordthousand);
-					ls_util_send_phone(phTTS, SP_O);
+					ls_util_send_phone(phTTS, E_O);
 			}
 			else if (pLts_t->ord == 2 && oflag == 1)
 			{
 					ls_util_send_phone_list(phTTS, pordthousand);
-					ls_util_send_phone(phTTS, SP_A);
+					ls_util_send_phone(phTTS, E_A);
 			}
 			else
 			{
@@ -747,6 +742,7 @@ printf("pflag is %d\n",pLts_t->pflag);
 /* MGS 07/22/97 BATS #412 changed buf to unsigned */
 void ls_proc_do_group(LPTTS_HANDLE_T phTTS, unsigned char buf[3], int oflag, int pflag, int un_flag)
 {
+   int i;
    PLTS_T pLts_t = phTTS->pLTSThreadData;                                 
 /*                                    
 printf("B:NUMBER is -%c-%c-%c-",buf[0],buf[1],buf[2]);
@@ -770,12 +766,12 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				if (pLts_t->ord == 1 && oflag == 1)
 				{
 					ls_util_send_phone_list(phTTS, pordonehundred);
-					ls_util_send_phone(phTTS, SP_O);
+					ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 					ls_util_send_phone_list(phTTS, pordonehundred);
-					ls_util_send_phone(phTTS, SP_A);
+					ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -799,13 +795,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o200);
 						ls_util_send_phone_list(phTTS, pordonehundred);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o200);
 						ls_util_send_phone_list(phTTS, pordonehundred);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -824,13 +820,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o300);
 						ls_util_send_phone_list(phTTS, pordonehundred);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o300);
 						ls_util_send_phone_list(phTTS, pordonehundred);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -849,13 +845,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o400);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o400);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -874,13 +870,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o500);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o500);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -899,13 +895,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o600);
 						ls_util_send_phone_list(phTTS, pordonehundred);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o600);
 						ls_util_send_phone_list(phTTS, pordonehundred);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -924,13 +920,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o700);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o700);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -949,13 +945,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o800);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o800);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -974,13 +970,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 				{
 						ls_util_send_phone_list(phTTS, o900);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_O);
+						ls_util_send_phone(phTTS, E_O);
 				}
 				else if (pLts_t->ord == 2 && oflag == 1)
 				{
 						ls_util_send_phone_list(phTTS, o900);
 						ls_util_send_phone_list(phTTS, pordonehundred_g);
-						ls_util_send_phone(phTTS, SP_A);
+						ls_util_send_phone(phTTS, E_A);
 				}
 				else
 				{
@@ -1011,13 +1007,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 		if (pLts_t->ord == 1 && oflag == 1)
 		{
 			ls_util_send_phone_list(phTTS, pordteens[buf[2]-'0']);
-			ls_util_send_phone(phTTS, SP_O);
+			ls_util_send_phone(phTTS, E_O);
 			pLts_t->ord = 0;
 		}
 		else if (pLts_t->ord == 2 && oflag == 1)
 		{
 			ls_util_send_phone_list(phTTS, pordteens[buf[2]-'0']);
-			ls_util_send_phone(phTTS, SP_A);
+			ls_util_send_phone(phTTS, E_A);
 			pLts_t->ord = 0;
 		}
 		else
@@ -1033,13 +1029,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 		if (pLts_t->ord == 1 && oflag == 1)
 		{
 			ls_util_send_phone_list(phTTS, pordtens[buf[1]-'0']);
-			ls_util_send_phone(phTTS, SP_O);
+			ls_util_send_phone(phTTS, E_O);
 			pLts_t->ord = 0;
 		}
 		else if (pLts_t->ord == 2 && oflag == 1)
 		{
 			ls_util_send_phone_list(phTTS, pordtens[buf[1]-'0']);
-			ls_util_send_phone(phTTS, SP_A);
+			ls_util_send_phone(phTTS, E_A);
 			pLts_t->ord = 0;
 		}
      	else
@@ -1054,13 +1050,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 		if ((pLts_t->ord == 2) && (ls_proc_non_zero(&buf[1], 3) == FALSE))
 		{
 			ls_util_send_phone_list(phTTS, pordtens[buf[1]-'0']);
-			ls_util_send_phone(phTTS, SP_A);
+			ls_util_send_phone(phTTS, E_A);
 			pLts_t->ord = 0;
 		}
 		else if (pLts_t->ord == 2 || pLts_t->ord == 1)
 		{
 			ls_util_send_phone_list(phTTS, pordtens[buf[1]-'0']);
-			ls_util_send_phone(phTTS, SP_O);
+			ls_util_send_phone(phTTS, E_O);
 		}
 		else
 		{
@@ -1088,7 +1084,7 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 		}
 		if (oflag == FALSE)
 		{
-			ls_util_send_phone(phTTS, SP_I);
+			ls_util_send_phone(phTTS, E_I);
 		}
  ls_util_send_phone(phTTS, SBOUND);
 	}
@@ -1097,13 +1093,13 @@ printf("pflag is %d %d\n",pflag,pLts_t->pflag);
 		if (pLts_t->ord == 1) 
 		{
 			ls_util_send_phone_list(phTTS, pordunits[buf[2]-'0']);
-			ls_util_send_phone(phTTS, SP_O);
+			ls_util_send_phone(phTTS, E_O);
 			pLts_t->ord = 0;
 		}
 		if (pLts_t->ord == 2)
 		{
 			ls_util_send_phone_list(phTTS, pordunits[buf[2]-'0']);
-			ls_util_send_phone(phTTS, SP_A);
+			ls_util_send_phone(phTTS, E_A);
 			pLts_t->ord = 0;
 		}
 	}
@@ -1230,7 +1226,7 @@ int ls_proc_is_am_pm(LETTER *llp, LETTER *rlp)
  *
  *  	Description: 
  *
- *      Arguments: LPTTS_HANDLSP_T phTTS, 
+ *      Arguments: LPTTS_HANDLE_T phTTS, 
  *				   LETTER * llp, 
  *				   LETTER *rlp
  *
@@ -1292,7 +1288,7 @@ int ls_proc_is_date(LETTER *llp, LETTER *rlp)
 {
 	unsigned char *cp;
 	unsigned char  **mp;
-	short          buf[3];
+	char            buf[3];
 
 	if (!IS_DIGIT(llp->l_ch) || ++llp==rlp)    /* First digit.         */
 		return (FALSE);
@@ -1467,6 +1463,7 @@ void ls_proc_do_frac(LPTTS_HANDLE_T phTTS, LETTER * llp, LETTER * rlp)
 	 LETTER *tlp1;
 	 LETTER *tlp2;
 	 int    pflag;
+	 int    ud;
      PLTS_T pLts_t = phTTS->pLTSThreadData;                                 
 
 	tlp1 = llp;                             				/* Scan to "/".         */
@@ -1480,10 +1477,10 @@ void ls_proc_do_frac(LPTTS_HANDLE_T phTTS, LETTER * llp, LETTER * rlp)
 	*/
 	if (llp+1==tlp1 && llp->l_ch=='1')  
 	{
-		ls_util_send_phone(phTTS, SP_U);
-		ls_util_send_phone(phTTS, SP_N);
+		ls_util_send_phone(phTTS, E_U);
+		ls_util_send_phone(phTTS, E_N);
 	    if (tlp1+2==rlp && (tlp1+1)->l_ch=='2')   
-		   ls_util_send_phone(phTTS, SP_A);
+		   ls_util_send_phone(phTTS, E_A);
 		pflag = FALSE;
 	} 
 	else 
@@ -1506,10 +1503,24 @@ void ls_proc_do_frac(LPTTS_HANDLE_T phTTS, LETTER * llp, LETTER * rlp)
 		
 		ls_proc_do_number(phTTS, tlp1, tlp2, TRUE);     	/* As an ordinal.       */
 
-		/* GL 11/05/1996, use SP_S to mark plural. have no idea what "ud" do */
+		/* GL 11/05/1996, use E_S to mark plural. have no idea what "ud" do */
 		/* also comment out the sending of "ppercent" */
-		if (pflag != FALSE) ls_util_send_phone(phTTS, SP_S);
+		if (pflag != FALSE) ls_util_send_phone(phTTS, E_S);
+#if 0
+		if (pflag != FALSE)             					/* Make plural.         */
+		{
+			ud = (tlp2-1)->l_ch;
+			if (tlp2>tlp1+1 && (tlp2-2)->l_ch=='1')
+				ud = '0';            
+		}
+#endif
 	}
 	 
+#if 0
+	if (tlp2 != rlp)                        				/* Must be "%".         */
+	{
+		ls_util_send_phone_list(phTTS, ppercent);
+	}
+#endif
 }
 

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,10 +9,10 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an        
  *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
@@ -32,9 +31,7 @@
  * 002	MGS		03/18/1996		Finished WIN32 code merge, function headers need updating
  * 003  GL      07/29/1996		use ls_util_write_pipe() to replace write_pipe()
  * 004	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
- * 005	CHJ		07/20/2000		Warning removal
- * 006 	CAB		10/18/2000		Changed copyright info
- *
+ * 
  */
 
 
@@ -47,7 +44,7 @@ struct math_symbols
 
 typedef	struct	ascky_table 
 {
-	unsigned char	p_graph;	/* Graphic code.		*/ //chj - unsigned now- warning removal- french
+	char	p_graph;			/* Graphic code.		*/
 	unsigned int	pphone;		/* Phonemic pipe code.	*/
 }	ASCKY_TAB;
 
@@ -57,7 +54,7 @@ typedef	struct	ascky_table
 #include "ls_math1.c" 
                                        
                                        
-/*
+/*
  *	Function Name:	
  *		ls_math_do_math
  *

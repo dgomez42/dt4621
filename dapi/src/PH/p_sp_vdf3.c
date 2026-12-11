@@ -1,8 +1,7 @@
 /*   
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -66,27 +65,26 @@
  * 0017 DK		03/25/1988     	Replace FT by FL (f0flutter in % of max)
  * 0018	MGS		06/04/1996 		Added 8 kHz speaker definitions
  * 0019 EDB		11/13/1996		increase voice volume.
- * 0020 EDB 	12/10/1996		Many changes...
+ * 0020 EDB 	        12/10/1996		Many changes...
  * 0021 EDB		01/10/1997		data change in two places.
  * 0022 NCS     01/17/1997      Fixed broken compile time error -- commas.
  * 0023 EAB		02/14/1997		Trung and I tuned gains for demo release
  * 0024 TQL		02/20/1997		Tuned the gains for code freeze.
  * 0025 TQL		03/17/1997		Tuned the gains for code freeze.
  * 0026 TQL		05/08/1997		Tuned the gains for code freeze.
- * 0027 MGS     02/17/1998      Tuned to fix Ursula overload.
+ * 0027 MGS             02/17/1998              Tuned to fix Ursula overload.
  * 0028 JAW     04/27/1998      Added default glottal speeds.
- * 0029 EAB		07/8/1998		Temporarily increse sm as a result of tilt problems and changes
- *								long term fix is first a better tilt filter-working the issue with TOM
- *								ALso FL is really FT and had to be adjusted....
- * 0030 EAB 	07/20/1998     	Copied from p_sp_vdf1.c after merge with _LA
- * 0031 EAB		09/24/1998     	Prelim tuned for ginger
- * 0032 EAB		09/30/1998     	EAB changed
- * 0033 EAB 	10/16/1998 		EAB TUned voices dor new release except NOT 8KHZ yet!!!
- * 0034 EAB 	10/26/1998 		Careful release tuning of 10khz voices 
- * 0035 EAB 	10/29/1998 		Adjusted for fact that lowcompute was on
- * 0036	EAB 	10/29/1998 		New refinements
- * 0037 EAB 	11/05/1998 		EAB Refined tunings for 8 and 11 after Jenny's tuning BATS 807
- * 0038 CAB		10/18/2000		Changed copyright info and formatted comments
+ * 0029 EAB		7/8/98			Temporarily increse sm as a result of tilt problems and changes
+						long term fix is first a better tilt filter-working the issue with TOM
+					ALso FL is really FT and had to be adjusted....
+ * 0030 EAB 	7/20/98     Copied from p_sp_vdf1.c after merge with _LA
+ * 0031 EAB	9/24/98     Prelim tuned for ginger
+ * 0032 EAB	9/30/98     EAB changed
+   0033 EAB 10/16/98 EAB TUned voices dor new release except NOT 8KHZ yet!!!
+   0034 EAB 10/26/98 Careful release tuning of 10khz voices 
+   0035 EAB 10/29/98 Adjusted for fact that lowcompute was on
+   0036	EAB 10/29/98 New refinements
+   0027 EAB 11/05/98 EAB Refined tunings for 8 and 11 after Jenny's tuning BATS 807
  */
 
 /* Perfect Paul */
@@ -126,7 +124,7 @@ short                   paul_8[SPDEF] =
 	25,							   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 			   /* GS (glottal speed) */
 
-#ifndef FP_VTM
+#ifndef i386
 	-2 - 43 + 26,					   /* Output gain multiplier  */
 #endif
 };
@@ -169,7 +167,7 @@ short                   betty_8[SPDEF] =
 	20,							   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 			   /* GS (glottal speed) */
 
-#ifndef FP_VTM
+#ifndef i386
 	0 - 35 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -210,7 +208,7 @@ short                   harry_8[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-5 - 32 + 23,					   /* Output gain multiplier  */
 #endif
 };
@@ -251,7 +249,7 @@ short                   frank_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	4 - 45 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -292,7 +290,7 @@ short                   kit_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	10 - 32 + 17,					   /* Output gain multiplier  */
 #endif
 };
@@ -333,7 +331,7 @@ short                   ursula_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3 - 30 + 15,					   /* Output gain multiplier  */
 #endif
 };
@@ -374,7 +372,7 @@ short                   rita_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1 - 32 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -415,7 +413,7 @@ short                   wendy_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	1 - 26 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -456,7 +454,7 @@ short                   dennis_8[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-10 - 22 + 23,					   /* Output gain multiplier  */
 #endif
 };
@@ -500,7 +498,7 @@ short                   paul[SPDEF] =
 	10,								   /* HR (hat-pattern fundamental frequency rise in Hz, was 18) */
 	25,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 };
@@ -541,7 +539,7 @@ short                   betty[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	20,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
  };
@@ -582,7 +580,7 @@ short                   harry[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 };
@@ -625,7 +623,7 @@ short frank[SPDEF] =
 	14,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 
@@ -669,7 +667,7 @@ short                   kit[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 };
@@ -710,7 +708,7 @@ short                   ursula[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-4, /* gain multiplier  */
 #endif
 };
@@ -751,7 +749,7 @@ short                   rita[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 };
@@ -792,7 +790,7 @@ short                   wendy[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	6,								   /* Output gain multiplier  */
 #endif
 };
@@ -833,7 +831,7 @@ short                   dennis[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 };

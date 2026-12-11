@@ -1,20 +1,19 @@
 /* 
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996. All rights reserved.        
- *                                                                     
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                           
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:    ph_def.h
@@ -35,11 +34,11 @@
  *  005	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
  *  006	GL		05/04/1998		support dt_abort macro
  *  007 ETT		10/05/1998      Added Linux code.
- *  008	CAB		10/18/2000		Fixed copyright info.
  */
 
 #ifndef PHDEFH
 #define PHDEFH
+
 #ifdef WIN32
 #include <stdio.h>
 #include <windows.h>

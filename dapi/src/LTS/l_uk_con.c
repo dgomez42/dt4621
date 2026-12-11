@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,11 +9,11 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                       
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:	l_uk_con.c
@@ -54,10 +53,8 @@
  * 016  DR/GL   10/01/1997      modified from l_us_con.c for UK_english
  * 017  GL      10/31/1997      add pthe[] and pof[]
  * 018  GL      11/03/1997      use "oh" for p0(zero), also reset phoneme for "for" and "to"
- * 019  EAB		12/03/1997		Change vowels in sdic to reduce form
- * 020  GL		12/09/1997		reset the "Y" feature in pfeat[] to be same as US.
- * 021	MGS		04/13/2000		Changes for integrated phoneme set 
- * 022 	CAB		10/18/2000		Changed copyright info
+ * 019  EAB		12/3/97			Change vowels in sdic to reduce form
+ * 020  GL		12/9/97			reset the "Y" feature in pfeat[] to be same as US.
  */
   
   
@@ -166,7 +163,7 @@ U16 lsctype[] = {
 	ALWAYS+UU+C+PR,		/* V				            */
 	ALWAYS+UU+C+PR,		/* W				            */
 	ALWAYS+UU+C+PR,		/* X				            */
-	ALWAYS+UU+PR,		/* Y (-UK_V, -C)		            */
+	ALWAYS+UU+PR,		/* Y (-V, -C)		            */
 	ALWAYS+UU+C+PR,		/* Z				            */
 	ALWAYS+LS+FB+PR,	/* [				            */
 	ALWAYS+PR,			/* \				            */
@@ -198,7 +195,7 @@ U16 lsctype[] = {
 	ALWAYS+C+PR,		/* v							*/
 	ALWAYS+C+PR,		/* w							*/
 	ALWAYS+C+PR,		/* x							*/
-	ALWAYS+PR,			/* y (-UK_V, -C)					*/
+	ALWAYS+PR,			/* y (-V, -C)					*/
 	ALWAYS+C+PR,		/* z							*/
 	ALWAYS+LS+FB+PR,	/* {							*/
 	ALWAYS+PR,			/* |							*/
@@ -352,165 +349,165 @@ U16 lsctype[] = {
 unsigned char nabtab[] = {
 
 	28,	'c',	'm',	EOS,
-	UK_S,	S1,	UK_EH,	UK_N,	UK_T,	UK_IX,	UK_M,	S2,
-	UK_IY,	UK_T,	UK_AX,	SIL,
-	UK_S,	S1,	UK_EH,	UK_N,	UK_T,	UK_IX,	UK_M,	S2,
-	UK_IY,	UK_T,	UK_AX,	UK_Z,	SIL,
+	S,	S1,	EH,	N,	T,	IX,	M,	S2,
+	IY,	T,	AX,	SIL,
+	S,	S1,	EH,	N,	T,	IX,	M,	S2,
+	IY,	T,	AX,	Z,	SIL,
 
 	26,	'm','m',EOS,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_M,	S2,	UK_IY,
-	UK_T,	UK_AX, SIL,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_M,	S2,	UK_IY,
-	UK_T,	UK_AX,	UK_Z,	SIL,
+	M,	S1,	IH,	LL,	IX,	M,	S2,	IY,
+	T,	AX, SIL,
+	M,	S1,	IH,	LL,	IX,	M,	S2,	IY,
+	T,	AX,	Z,	SIL,
 
 	24,	'k','m',EOS,
-	UK_K,	UK_IX,	UK_LL,	S1,	UK_OH,	UK_M,	UK_IX,	UK_T,
-	UK_AX,	SIL,
-	UK_K,	UK_IX,	UK_LL,	S1,	UK_OH,	UK_M,	UK_IX,	UK_T,
-	UK_AX,	UK_Z,	SIL,
+	K,	IX,	LL,	S1,	OH,	M,	IX,	T,
+	AX,	SIL,
+	K,	IX,	LL,	S1,	OH,	M,	IX,	T,
+	AX,	Z,	SIL,
 
 	15,	'i','n',EOS,
-	S1,	UK_IH,	UK_N,	UK_CH,	SIL,
-	S1,	UK_IH,	UK_N,	UK_CH,	UK_IX,	UK_Z,	SIL,
+	S1,	IH,	N,	CH,	SIL,
+	S1,	IH,	N,	CH,	IX,	Z,	SIL,
 
 	18,	'i','n','s',EOS,
-	S1,	UK_IH,	UK_N,	UK_CH,	UK_IX,	UK_Z,	SIL,
-	S1,	UK_IH,	UK_N,	UK_CH,	UK_IX,	UK_Z,	SIL,
+	S1,	IH,	N,	CH,	IX,	Z,	SIL,
+	S1,	IH,	N,	CH,	IX,	Z,	SIL,
 
 	13,	'f','t',EOS,
-	UK_F,	S1,	UK_UH,	UK_T,	SIL,
-	UK_F,	S1,	UK_IY,	UK_T,	SIL,
+	F,	S1,	UH,	T,	SIL,
+	F,	S1,	IY,	T,	SIL,
 
 	14,	'y','d',EOS,
-	UK_Y,	S1,	UK_AA,	UK_D,	SIL,
-	UK_Y,	S1,	UK_AA,	UK_D,	UK_Z,	SIL,
+	Y,	S1,	AA,	D,	SIL,
+	Y,	S1,	AA,	D,	Z,	SIL,
 
 	16,	'y','d','s',EOS,
-	UK_Y,	S1,	UK_AA,	UK_D,	UK_Z,	SIL,
-	UK_Y,	S1,	UK_AA,	UK_D,	UK_Z,	SIL,
+	Y,	S1,	AA,	D,	Z,	SIL,
+	Y,	S1,	AA,	D,	Z,	SIL,
 
 	14,	'm',	'i',	EOS,
-	UK_M,	S1,	UK_AY,	UK_LX,	SIL,
-	UK_M,	S1,	UK_AY,	UK_LX,	UK_Z,	SIL,
+	M,	S1,	AY,	LX,	SIL,
+	M,	S1,	AY,	LX,	Z,	SIL,
 
 	18,	'h',	'a',	EOS,
-	UK_HX,	S1,	UK_EH,	UK_K,	UK_T,	UK_ER,	SIL,
-	UK_HX,	S1,	UK_EH,	UK_K,	UK_T,	UK_ER,	UK_Z,	SIL,
+	HX,	S1,	EH,	K,	T,	ER,	SIL,
+	HX,	S1,	EH,	K,	T,	ER,	Z,	SIL,
 
 	24,	'm',	'l',	EOS,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_LL,	UK_IH,	UK_T,
-	UK_AX,	SIL,                      //-DR 8/29/97 Changed RR to AX.  That looks just like all the other *eters...
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_LL,	UK_IH,	UK_T,
-	UK_AX,	UK_Z,	SIL,
+	M,	S1,	IH,	LL,	IX,	LL,	IH,	T,
+	AX,	SIL,                      //-DR 8/29/97 Changed RR to AX.  That looks just like all the other *eters...
+	M,	S1,	IH,	LL,	IX,	LL,	IH,	T,
+	AX,	Z,	SIL,
 
 
 	25,	't',	's',	'p',	EOS,
-	UK_T,	S1,	UK_IY,	MBOUND,	UK_S,	UK_P,	S1,	UK_UW,
-	UK_N,	SIL,
-	UK_T,	S1,	UK_IY,	MBOUND,	UK_S,	UK_P,	S1,	UK_UW,
-	UK_N,	UK_Z,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	Z,	SIL,
 
 	27,	't',	's',	'p',	's',	EOS,
-	UK_T,	S1,	UK_IY,	MBOUND,	UK_S,	UK_P,	S1,	UK_UW,
-	UK_N,	UK_Z,	SIL,
-	UK_T,	S1,	UK_IY,	MBOUND,	UK_S,	UK_P,	S1,	UK_UW,
-	UK_N,	UK_Z,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	Z,	SIL,
+	T,	S1,	IY,	MBOUND,	S,	P,	S1,	UW,
+	N,	Z,	SIL,
 
 	30,	't',	'b',	's',	'p',	EOS,
-	UK_T,	S1,	UK_EY,	UK_B,	UK_EL,	MBOUND,	UK_S,	UK_P,
-	S1,	UK_UW,	UK_N,	SIL,
-	UK_T,	S1,	UK_EY,	UK_B,	UK_EL,	MBOUND,	UK_S,	UK_P,
-	S1,	UK_UW,	UK_N,	UK_Z,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	Z,	SIL,
 
 	32,	't',	'b',	's',	'p',	's',	EOS,
-	UK_T,	S1,	UK_EY,	UK_B,	UK_EL,	MBOUND,	UK_S,	UK_P,
-	S1,	UK_UW,	UK_N,	UK_Z,	SIL,
-	UK_T,	S1,	UK_EY,	UK_B,	UK_EL,	MBOUND,	UK_S,	UK_P,
-	S1,	UK_UW,	UK_N,	UK_Z,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	Z,	SIL,
+	T,	S1,	EY,	B,	EL,	MBOUND,	S,	P,
+	S1,	UW,	N,	Z,	SIL,
 
 	16,	'q',	't',	EOS,
-	UK_K,	UK_W,	S1,	UK_AO,	UK_T,	SIL, 
-	UK_K,	UK_W,	S1,	UK_AO,	UK_T,	UK_S,	SIL,
+	K,	W,	S1,	AO,	T,	SIL, 
+	K,	W,	S1,	AO,	T,	S,	SIL,
 
 	16,	'g',	'm',	EOS,
-	UK_G,	UK_R,	S1,	UK_AE,	UK_M,	SIL,
-	UK_G,	UK_R,	S1,	UK_AE,	UK_M,	UK_Z,	SIL,
+	G,	R,	S1,	AE,	M,	SIL,
+	G,	R,	S1,	AE,	M,	Z,	SIL,
 
 	24,	'm',	'g',	EOS,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_G,	UK_R,	UK_AE,
-	UK_M,	SIL,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_G,	UK_R,	UK_AE,
-	UK_M,	UK_Z,	SIL,
+	M,	S1,	IH,	LL,	IX,	G,	R,	AE,
+	M,	SIL,
+	M,	S1,	IH,	LL,	IX,	G,	R,	AE,
+	M,	Z,	SIL,
 
 	24,	'k',	'g',	EOS,
-	UK_K,	S1,	UK_IH,	UK_LL,	UK_AX,	UK_G,	UK_R,	UK_AE,
-	UK_M,	SIL,
-	UK_K,	S1,	UK_IH,	UK_LL,	UK_AX,	UK_G,	UK_R,	UK_AE,
-	UK_M,	UK_Z,	SIL,
+	K,	S1,	IH,	LL,	AX,	G,	R,	AE,
+	M,	SIL,
+	K,	S1,	IH,	LL,	AX,	G,	R,	AE,
+	M,	Z,	SIL,
 
 	16,	'l',	'b',	EOS,
-	UK_P,	S1,	UK_AW,	UK_N,	UK_D,	SIL,
-	UK_P,	S1,	UK_AW,	UK_N,	UK_D,	UK_Z,	SIL,
+	P,	S1,	AW,	N,	D,	SIL,
+	P,	S1,	AW,	N,	D,	Z,	SIL,
 	
 	18,	'l',	'b',	's',	EOS,
-	UK_P,	S1,	UK_AW,	UK_N,	UK_D,	UK_Z,	SIL,
-	UK_P,	S1,	UK_AW,	UK_N,	UK_D,	UK_Z,	SIL,
+	P,	S1,	AW,	N,	D,	Z,	SIL,
+	P,	S1,	AW,	N,	D,	Z,	SIL,
 
 	15,	'o',	'z',	EOS,
-	S1,	UK_AW,	UK_N,	UK_S,	SIL,
-	S1,	UK_AW,	UK_N,	UK_S,	UK_IX,	UK_Z,	SIL,
+	S1,	AW,	N,	S,	SIL,
+	S1,	AW,	N,	S,	IX,	Z,	SIL,
 
 	18,	'o',	'z',	's',	EOS,
-	S1,	UK_AW,	UK_N,	UK_S,	UK_IX,	UK_Z,	SIL,
-	S1,	UK_AW,	UK_N,	UK_S,	UK_IX,	UK_Z,	SIL,
+	S1,	AW,	N,	S,	IX,	Z,	SIL,
+	S1,	AW,	N,	S,	IX,	Z,	SIL,
 
 	32,	'n',	's',	'e',	'c',	EOS,
-	UK_N,	S1,	UK_EY,	UK_N,	UK_OW,	UK_S,	S1,	UK_EH,
-	UK_K,	UK_AX,	UK_N,	UK_D,	SIL,
-	UK_N,	S1,	UK_EY,	UK_N,	UK_OW,	UK_S,	S1,	UK_EH,
-	UK_K,	UK_AX,	UK_N,	UK_D,	UK_Z,	SIL,
+	N,	S1,	EY,	N,	OW,	S,	S1,	EH,
+	K,	AX,	N,	D,	SIL,
+	N,	S1,	EY,	N,	OW,	S,	S1,	EH,
+	K,	AX,	N,	D,	Z,	SIL,
 
 	34,	'u',	's',	'e',	'c',	EOS,
-	UK_M,	S1,	UK_AY,	UK_K,	UK_R,	UK_OW,	UK_S,	S1,
-	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	SIL,
-	UK_M,	S1,	UK_AY,	UK_K,	UK_R,	UK_OW,	UK_S,	S1,
-	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	UK_Z,	SIL,
+	M,	S1,	AY,	K,	R,	OW,	S,	S1,
+	EH,	K,	AX,	N,	D,	SIL,
+	M,	S1,	AY,	K,	R,	OW,	S,	S1,
+	EH,	K,	AX,	N,	D,	Z,	SIL,
 
 	32,	'm',	's',	'e',	'c',	EOS,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_S,	S1,	UK_EH,
-	UK_K,	UK_AX,	UK_N,	UK_D,	SIL,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_IX,	UK_S,	S1,	UK_EH,
-	UK_K,	UK_AX,	UK_N,	UK_D,	UK_Z,	SIL,
+	M,	S1,	IH,	LL,	IX,	S,	S1,	EH,
+	K,	AX,	N,	D,	SIL,
+	M,	S1,	IH,	LL,	IX,	S,	S1,	EH,
+	K,	AX,	N,	D,	Z,	SIL,
 
 	21,	's',	'e',	'c',	EOS,
-	UK_S,	S1,	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	SIL,
-	UK_S,	S1,	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	UK_Z,
+	S,	S1,	EH,	K,	AX,	N,	D,	SIL,
+	S,	S1,	EH,	K,	AX,	N,	D,	Z,
 	SIL,
 
 	22,	's',	'e',	'c',	's',	EOS,
-	UK_S,	S1,	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	SIL,
-	UK_S,	S1,	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	UK_Z,
+	S,	S1,	EH,	K,	AX,	N,	D,	SIL,
+	S,	S1,	EH,	K,	AX,	N,	D,	Z,
 	SIL,
 
 	19,	'm',	'i',	'n',	EOS,
-	UK_M,	S1,	UK_IH,	UK_N,	UK_IX,	UK_T,	SIL,
-	UK_M,	S1,	UK_IH,	UK_N,	UK_IX,	UK_T,	UK_S,	SIL,
+	M,	S1,	IH,	N,	IX,	T,	SIL,
+	M,	S1,	IH,	N,	IX,	T,	S,	SIL,
 
 	10,	'h',	'r',	EOS,
-	S1,	UK_AR,	SIL,
-	S1,	UK_AR,	UK_Z,	SIL,
+	S1,	AR,	SIL,
+	S1,	AR,	Z,	SIL,
 
 	19,	'd',	'e',	'g',	EOS,
-	UK_D,	UK_IX,	UK_G,	UK_R,	S1,	UK_IY,	SIL,
-	UK_D,	UK_IX,	UK_G,	UK_R,	S1,	UK_IY,	UK_Z,	SIL,
+	D,	IX,	G,	R,	S1,	IY,	SIL,
+	D,	IX,	G,	R,	S1,	IY,	Z,	SIL,
 
 	14,	'k',	't',	EOS,   //-DR 8/29/87 kt has three abbs  -> KNIGHT, KARAT, and KNOT
-	UK_N,	S1,	UK_OH,	UK_T,	SIL,		//But, KARAT is a variation of CARAT with abbriviation of ct.
-	UK_N,	S1,	UK_OH,	UK_T,	UK_S,	SIL,	//And and Knight is abb Kt.
+	N,	S1,	OH,	T,	SIL,		//But, KARAT is a variation of CARAT with abbriviation of ct.
+	N,	S1,	OH,	T,	S,	SIL,	//And and Knight is abb Kt.
 
 	16,	'k',	't',	's',	EOS,
-	UK_N,	S1,	UK_OH,	UK_T,	UK_S,	SIL,
-	UK_N,	S1,	UK_OH,	UK_T,	UK_S,	SIL,
+	N,	S1,	OH,	T,	S,	SIL,
+	N,	S1,	OH,	T,	S,	SIL,
 
 	0
 };
@@ -525,29 +522,29 @@ unsigned char nabtab[] = {
 unsigned char nwdtab[] = {
 	17,	'h',	'u',	'n',	'd',	'r',	'e',	'd',
 	EOS,
-	UK_HX,	S1,	UK_AH,	UK_N,	UK_D,	UK_R,	UK_AX,	UK_D,
+	HX,	S1,	AH,	N,	D,	R,	AX,	D,
 	SIL,
 
 	17,	't',	'h',	'o',	'u',	's',	'a',	'n',
 	'd',	EOS,
-	UK_TH,	S1,	UK_AW,	UK_S,	UK_AX,	UK_N,	UK_D,	SIL,
+	TH,	S1,	AW,	S,	AX,	N,	D,	SIL,
 
 	16,	'm',	'i',	'l',	'l',	'i',	'o',	'n',
 	EOS,
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL,
+	M,	S1,	IH,	LL,	Y,	AX,	N,	SIL,
 
 	16,	'b',	'i',	'l',	'l',	'i',	'o',	'n',
 	EOS,
-	UK_B,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL,
+	B,	S1,	IH,	LL,	Y,	AX,	N,	SIL,
 
 	18,	't',	'r',	'i',	'l',	'l',	'i',	'o',
 	'n',	EOS,
-	UK_T,	UK_R,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,
+	T,	R,	S1,	IH,	LL,	Y,	AX,	N,
 	SIL,
 
 	16,	'z',	'i',	'l',	'l',	'i',	'o',	'n',
 	EOS,
-	UK_Z,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL,
+	Z,	S1,	IH,	LL,	Y,	AX,	N,	SIL,
 
 	0
 };
@@ -582,80 +579,80 @@ unsigned char  *months[] = {
 };
 
 unsigned char pdegree[] = {
-	UK_D,	UK_IX,	UK_G,	UK_R,	S1,	UK_IY,	SIL
+	D,	IX,	G,	R,	S1,	IY,	SIL
 };
 
 /* 
  * unsigned char pdash[] = {
- *	UK_D,	S1,	UK_AE,	SH,	SIL
+ *	D,	S1,	AE,	SH,	SIL
  * };	eab out-found no longer used
  */
                                                         
 unsigned char pminus[] = {
-	UK_M,	S1,	UK_AY,	UK_N,	UK_AX,	UK_S,	SIL
+	M,	S1,	AY,	N,	AX,	S,	SIL
 };
 
 unsigned char pplus[] = {
-	UK_P, UK_LL,	S1, UK_AH,	UK_S,	SIL
+	P, LL,	S1, AH,	S,	SIL
 };
 
 
 unsigned char pstreet[] = {
-	UK_S,	UK_T,	UK_R,	S2,	UK_IY,	UK_T,	SIL
+	S,	T,	R,	S2,	IY,	T,	SIL
 };
 
 unsigned char psaint[]  = {
-	UK_S,	UK_AX,	UK_N,	UK_T,	SIL
+	S,	AX,	N,	T,	SIL
 };
 
 unsigned char pdoctor[] = {
-	UK_D,	UK_OH,	UK_K,	UK_T,	UK_AX,	SIL
+	D,	OH,	K,	T,	AX,	SIL
 };
 
 unsigned char pdrive[] = {
-	UK_D,	UK_R,	S1,	UK_AY,	UK_V,	SIL
+	D,	R,	S1,	AY,	V,	SIL
 };
 
 unsigned char p0[]	= {
 /* GL 11/03/1997 use "oh" for zero */
-//	UK_Z,	S1,	UK_IR,	UK_OW,	SIL
-	S1,	UK_OW,	SIL
+//	Z,	S1,	IR,	OW,	SIL
+	S1,	OW,	SIL
 };
 
 unsigned char p1[]	= {
-	UK_W,	S1,	UK_AH,	UK_N,	SIL
+	W,	S1,	AH,	N,	SIL
 };
 
 unsigned char p2[]	= {
-	UK_T,	S1,	UK_UW,	SIL
+	T,	S1,	UW,	SIL
 };
 
 unsigned char p3[]	= {
-	UK_TH,	UK_R,	S1,	UK_IY,	SIL
+	TH,	R,	S1,	IY,	SIL
 };
 
 unsigned char p4[]	= {
-	UK_F,	S1,	UK_AO,	SIL
+	F,	S1,	AO,	SIL
 };
 
 unsigned char p5[]	= {
-	UK_F,	S1,	UK_AY,	UK_V,	SIL
+	F,	S1,	AY,	V,	SIL
 };
 
 unsigned char p6[]	= {
-	UK_S,	S1,	UK_IH,	UK_K,	UK_S,	SIL
+	S,	S1,	IH,	K,	S,	SIL
 };
 
 unsigned char p7[]	= {
-	UK_S,	S1,	UK_EH,	UK_V,	UK_AX,	UK_N,	SIL
+	S,	S1,	EH,	V,	AX,	N,	SIL
 };
 
 unsigned char p8[]	= {
-	S1,	UK_EY,	UK_T,	SIL
+	S1,	EY,	T,	SIL
 };
 
 unsigned char p9[]	= {
-	UK_N,	S1,	UK_AY,	UK_N,	SIL
+	N,	S1,	AY,	N,	SIL
 };
 
 unsigned char *punits[] = {
@@ -664,73 +661,73 @@ unsigned char *punits[] = {
 };
 
 unsigned char phundred[] = {
-	UK_HX,	S1,	UK_AH,	UK_N,	UK_D,	UK_R,	UK_AX,	UK_D,	SIL
+	HX,	S1,	AH,	N,	D,	R,	AX,	D,	SIL
 };
 
 unsigned char pthousand[] = {
-	UK_TH,	S1,	UK_AW,	UK_Z,	UK_AX,	UK_N,	UK_D,	SIL
+	TH,	S1,	AW,	Z,	AX,	N,	D,	SIL
 };
 
 unsigned char pmillion[] = {
-	UK_M,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL
+	M,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char pbillion[] = {
-	UK_B,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL
+	B,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char ptrillion[] = {
-	UK_T,	UK_R,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL
+	T,	R,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char pquadrillion[] = {
-	UK_K,	UK_W,	UK_OH,	UK_D,	UK_R,	S1,	UK_IH,	UK_LL,	UK_Y,	UK_AX,	UK_N,	SIL
+	K,	W,	OH,	D,	R,	S1,	IH,	LL,	Y,	AX,	N,	SIL
 };
 
 unsigned char p10[]	= {
-	UK_T,	S1,	UK_EH,	UK_N,	SIL
+	T,	S1,	EH,	N,	SIL
 };
 
 unsigned char p11[]	= {
-	UK_IX,	UK_LL,	S1,	UK_EH,	UK_V,	UK_AX,	UK_N,	SIL
+	IX,	LL,	S1,	EH,	V,	AX,	N,	SIL
 };
 
 unsigned char p12[]	= {
-	UK_T,	UK_W,	S1,	UK_EH,	UK_LL,	UK_V,	SIL
+	T,	W,	S1,	EH,	LL,	V,	SIL
 };
 
 unsigned char p13[]	= {
-        UK_TH,     UK_RR, MBOUND,     UK_T,      S1,     UK_IY,     UK_N,
+        TH,     RR, MBOUND,     T,      S1,     IY,     N,
 	SIL
 };
 
 unsigned char p14[]	= {
-	UK_F,	S1,	UK_AO,	MBOUND,	UK_T,	S1,	UK_IY,	UK_N,
+	F,	S1,	AO,	MBOUND,	T,	S1,	IY,	N,
 	SIL
 };
 
 unsigned char p15[]	= {
-	UK_F,	S1,	UK_IH,	UK_F,	MBOUND,	UK_T,	S1,	UK_IY,
-	UK_N,	SIL
+	F,	S1,	IH,	F,	MBOUND,	T,	S1,	IY,
+	N,	SIL
 };
 
 unsigned char p16[]	= {
-	UK_S,	S1,	UK_IH,	UK_K,	UK_S,	MBOUND,	UK_T,	S1,
-	UK_IY,	UK_N,	SIL
+	S,	S1,	IH,	K,	S,	MBOUND,	T,	S1,
+	IY,	N,	SIL
 };
 
 unsigned char p17[]	= {
-	UK_S,	S1,	UK_EH,	UK_V,	UK_AX,	UK_N,	MBOUND,	UK_T,
-	S1,	UK_IY,	UK_N,	SIL
+	S,	S1,	EH,	V,	AX,	N,	MBOUND,	T,
+	S1,	IY,	N,	SIL
 };
 
 unsigned char p18[]	= {
-	S1,	UK_EY,	MBOUND,	UK_T,	S1,	UK_IY,	UK_N,	SIL
+	S1,	EY,	MBOUND,	T,	S1,	IY,	N,	SIL
 };
 
 unsigned char p19[]	= {
-	UK_N,	S1,	UK_AY,	UK_N,	MBOUND,	UK_T,	S1,	UK_IY,
-	UK_N,	SIL
+	N,	S1,	AY,	N,	MBOUND,	T,	S1,	IY,
+	N,	SIL
 };
 
 unsigned char *pteens[] = {
@@ -743,36 +740,36 @@ unsigned char pnone[]	= {
 };
 
 unsigned char p20[]	= {
-	UK_T,	UK_W,	S1,	UK_EH,	UK_N,	UK_T,	UK_IY,	SIL
+	T,	W,	S1,	EH,	N,	T,	IY,	SIL
 };
 
 unsigned char p30[]	= {
-	UK_TH,	S1,	UK_RR,	UK_T,	UK_IY,	SIL
+	TH,	S1,	RR,	T,	IY,	SIL
 };
 
 unsigned char p40[]	= {
-	UK_F,	S1,	UK_AO,	UK_T,	UK_IY,	SIL
+	F,	S1,	AO,	T,	IY,	SIL
 };
 
 unsigned char p50[]	= {
-	UK_F,	S1,	UK_IH,	UK_F,	UK_T,	UK_IY,	SIL
+	F,	S1,	IH,	F,	T,	IY,	SIL
 };
 
 unsigned char p60[]	= {
-	UK_S,	S1,	UK_IH,	UK_K,	UK_S,	UK_T,	UK_IY,	SIL
+	S,	S1,	IH,	K,	S,	T,	IY,	SIL
 };
 
 unsigned char p70[]	= {
-	UK_S,	S1,	UK_EH,	UK_V,	UK_AX,	UK_N,	UK_T,	UK_IY,
+	S,	S1,	EH,	V,	AX,	N,	T,	IY,
 	SIL
 };
 
 unsigned char p80[]	= {
-	S1,	UK_EY,	UK_T,	UK_IY,	SIL
+	S1,	EY,	T,	IY,	SIL
 };
 
 unsigned char p90[]	= {
-	UK_N,	S1,	UK_AY,	UK_N,	UK_T,	UK_IY,	SIL
+	N,	S1,	AY,	N,	T,	IY,	SIL
 };
 
 unsigned char *ptens[]	= {
@@ -781,95 +778,95 @@ unsigned char *ptens[]	= {
 };
 
 unsigned char ppence[] = {
-	UK_P,	S1,	UK_EH,	UK_N,	UK_S,	SIL
+	P,	S1,	EH,	N,	S,	SIL
 };
 
 unsigned char ppercent[] = {
-	WBOUND, UK_P,	UK_AX,	UK_S,	S1,	UK_EH,	UK_N,	UK_T,
+	WBOUND, P,	AX,	S,	S1,	EH,	N,	T,
 	SIL
 };
 	
 unsigned char pcent[] = {
-	UK_S,	S1,	UK_EH,	UK_N,	UK_T,	SIL
+	S,	S1,	EH,	N,	T,	SIL
 };
 
 unsigned char ppound[] = {
-	WBOUND,	UK_P,	S1,	UK_AW,	UK_N,	UK_D,	SIL
+	WBOUND,	P,	S1,	AW,	N,	D,	SIL
 };
 
 unsigned char pdollar[] = {
-	WBOUND,	UK_D,	S1,	UK_OH,	UK_LL,	UK_AX,	SIL
+	WBOUND,	D,	S1,	OH,	LL,	AX,	SIL
 };
 
 unsigned char pand[] = {
-	WBOUND,	VPSTART, UK_AE,	UK_N,	UK_D,	WBOUND,	SIL
+	WBOUND,	VPSTART, AE,	N,	D,	WBOUND,	SIL
 };
 
 unsigned char ppoint[] = {
-	UK_P,	S1,	UK_OY,	UK_N,	UK_T,	SIL
+	P,	S1,	OY,	N,	T,	SIL
 };
 
 unsigned char ptt2tp[] = {
-	WBOUND,	UK_T,	S2,	UK_AY,	UK_M,	UK_Z,	WBOUND,
-	UK_T,	S1,	UK_EH,	UK_N,	WBOUND,	UK_T,	UK_AX,
-	WBOUND,	UK_DH,	UK_AX,	WBOUND,	UK_P,	S1,	UK_AR,	
+	WBOUND,	T,	S2,	AY,	M,	Z,	WBOUND,
+	T,	S1,	EH,	N,	WBOUND,	T,	AX,
+	WBOUND,	DH,	AX,	WBOUND,	P,	S1,	AR,	
 	WBOUND,	SIL
 };
 
 unsigned char pjan[] = {
-	UK_JH,	S1,	UK_AE,	UK_N,	UK_Y,	UK_UR,	UK_R,	UK_IY,
+	JH,	S1,	AE,	N,	Y,	UR,	R,	IY,
 	SIL
 };
 
 unsigned char pfeb[] = {
-	UK_F,	S1,	UK_EH,	UK_B,	UK_R,	UK_UW,	UK_AX,	UK_R,
-	UK_IY,	SIL
+	F,	S1,	EH,	B,	R,	UW,	AX,	R,
+	IY,	SIL
 };
 
 unsigned char pmar[] = {
-	UK_M,	S1,	UK_AA,	UK_CH,	SIL
+	M,	S1,	AA,	CH,	SIL
 };
 
 unsigned char papr[] = {
-	S1,	UK_EY,	UK_P,	UK_R,	UK_IX, UK_LX, SIL
+	S1,	EY,	P,	R,	IX, LX, SIL
 };
 
 unsigned char pmay[] = {
-	UK_M,	S1,	UK_EY,	SIL
+	M,	S1,	EY,	SIL
 };
 
 unsigned char pjun[] = {
-	UK_JH,	S1,	UK_UW,	UK_N,	SIL
+	JH,	S1,	UW,	N,	SIL
 };
 
 unsigned char pjul[] = {
-	UK_JH,	UK_AX,	UK_LL,	S1,	UK_AY,	SIL
+	JH,	AX,	LL,	S1,	AY,	SIL
 };
 
 unsigned char	paug[] = {
-	S1,	UK_AO,	UK_G,	UK_AX,	UK_S,	UK_T,	SIL
+	S1,	AO,	G,	AX,	S,	T,	SIL
 };
 
  
 unsigned char	psep[] = {
-	UK_S,	UK_EH,	UK_P,	UK_T,	S1,	UK_EH,	UK_M,	UK_B,
-	UK_AX,	SIL
+	S,	EH,	P,	T,	S1,	EH,	M,	B,
+	AX,	SIL
 };
 
  
 unsigned char	poct[] = {
-	UK_OH,	UK_K,	UK_T,	S1,	UK_OW,	UK_B,	UK_AX,	SIL
+	OH,	K,	T,	S1,	OW,	B,	AX,	SIL
 };
 
  
 unsigned char	pnov[] = {
-	UK_N,	UK_OW,	UK_V,	S1,	UK_EH,	UK_M,	UK_B,	UK_AX,
+	N,	OW,	V,	S1,	EH,	M,	B,	AX,
 	SIL
 };
 
  
 unsigned char	pdec[] = {
-	UK_D,	UK_IX,	UK_S,	S1,	UK_EH,	UK_M,	UK_B,	UK_AX,
+	D,	IX,	S,	S1,	EH,	M,	B,	AX,
 	SIL
 };
 
@@ -881,52 +878,52 @@ unsigned char *pmonths[] = {
 
  
 unsigned char	p0th[] = {
-	UK_Z,	S1,	UK_IR,	UK_OW,	UK_TH,	SIL
+	Z,	S1,	IR,	OW,	TH,	SIL
 };
 
  
 unsigned char	p1st[] = {
-	UK_F,	S1,	UK_RR,	UK_S,	UK_T,	SIL
+	F,	S1,	RR,	S,	T,	SIL
 };
 
  
 unsigned char	p2nd[] = {
-	UK_S,	S1,	UK_EH,	UK_K,	UK_AX,	UK_N,	UK_D,	SIL
+	S,	S1,	EH,	K,	AX,	N,	D,	SIL
 };
 
  
 unsigned char	p3rd[] = {
-	UK_TH,	S1,	UK_RR,	UK_D,	SIL
+	TH,	S1,	RR,	D,	SIL
 };
 
  
 unsigned char	p4th[] = {
-	UK_F,	S1,	UK_AO,	UK_TH,	SIL
+	F,	S1,	AO,	TH,	SIL
 };
 
  
 unsigned char	p5th[] = {
-	UK_F,	S1,	UK_IH,	UK_F,	UK_TH,	SIL
+	F,	S1,	IH,	F,	TH,	SIL
 };
 
  
 unsigned char	p6th[] = {
-	UK_S,	S1,	UK_IH,	UK_K,	UK_S,	UK_TH,	SIL
+	S,	S1,	IH,	K,	S,	TH,	SIL
 };
 
  
 unsigned char	p7th[] = {
-	UK_S,	S1,	UK_EH,	UK_V,	UK_AX,	UK_N,	UK_TH,	SIL
+	S,	S1,	EH,	V,	AX,	N,	TH,	SIL
 };
 
  
 unsigned char	p8th[] = {
-	S1,	UK_EY,	UK_T, UK_TH,	SIL
+	S1,	EY,	T, TH,	SIL
 };
 
  
 unsigned char	p9th[] = {
-	UK_N,	S1,	UK_AY,	UK_N,	UK_TH,	SIL
+	N,	S1,	AY,	N,	TH,	SIL
 };
 
  
@@ -937,19 +934,19 @@ unsigned char *pordin[] = {
 
  
 unsigned char	phalf[] = {
-	UK_HX,	S1,	UK_AA,	UK_F,	SIL
+	HX,	S1,	AA,	F,	SIL
 };
 
  
 unsigned char	phalves[] = {
-	UK_HX,	S1,	UK_AA,	UK_V,	UK_Z,	SIL
+	HX,	S1,	AA,	V,	Z,	SIL
 };
 
 unsigned char	pthe[] = {
-	UK_DH,	S1,	UK_AX,	SIL
+	DH,	S1,	AX,	SIL
 };
 unsigned char	pof[] = {
-	S1,	UK_AX,	UK_V,	SIL
+	S1,	AX,	V,	SIL
 };
 
 /*
@@ -969,11 +966,11 @@ U16 feats[]	= {
 	FSEG+FCONS+FVOICE+FCOR,				/* D				*/
 	FSEG+FVOC+FSYL,						/* E				*/
 	FSEG+FCONS,							/* F				*/
-	FSEG+FCONS+FVOICE+FLTSVELAR,			/* G				*/
+	FSEG+FCONS+FVOICE+FVELAR,			/* G				*/
 	FSEG+FCONS,							/* H				*/
 	FSEG+FVOC+FHIGH+FSYL,				/* I				*/
 	FSEG+FCONS+FVOICE+FSIB+FCOR,		/* J				*/
-	FSEG+FCONS+FLTSVELAR,					/* K				*/
+	FSEG+FCONS+FVELAR,					/* K				*/
 	FSEG+FCONS+FVOICE+FLIQ+FCOR+FL,		/* L				*/
 	FSEG+FCONS+FVOICE+FNAS,				/* M				*/
 	FSEG+FCONS+FVOICE+FNAS+FCOR,		/* N				*/
@@ -992,7 +989,7 @@ U16 feats[]	= {
 	FSEG,								/* Y				*/
 //	FSEG+FCONS+FHIGH,					/* Y				*/
 	FSEG+FCONS+FVOICE+FSIB+FCOR,		/* Z				*/
-	FSEG+FCONS+FVOICE+FLTSVELAR,			/* GU				*/
+	FSEG+FCONS+FVOICE+FVELAR,			/* GU				*/
 	FSEG+FCONS,							/* QU				*/
 	0,									/* '				*/
 	0									/* +				*/
@@ -1059,7 +1056,7 @@ U16 pfeat[] = {
 	PCONS,						/* TX				        */
 	0,							/* Q				        */
 	PCONS+PSIB,					/* CH				        */
-	PCONS+PVOICE+PSIB,			/* UK_JH,				        */
+	PCONS+PVOICE+PSIB,			/* JH				        */
 	0,							/* DF	(dummy one)			*/
 	0,0,0,0,0,0,0,0,0,0,		/* place holder for null phones */
 	0,0,0,0,0,0,0,0,0,0,
@@ -1093,12 +1090,11 @@ to be cite(unreduced in short phrase*/
 
 unsigned char sdic[] = 
 {
-	9,'f','o','r',EOS,SPECIALWORD,PPSTART,UK_F,UK_AX,SIL,  //CH  11/17/1997  AO->AX
-	10,'a','n','d',EOS,SPECIALWORD,PPSTART,UK_AX,UK_N,UK_D,SIL, //CH  11/17/1997  AE->AX 
-	8,'a','t',EOS,SPECIALWORD,PPSTART,UK_AX,UK_T,SIL, //CH  11/17/1997  AE->AX 
-	12,'m','w','i','z','i',EOS,PPSTART,UK_K,UK_AO,UK_P,UK_IY,SIL,
-	//BATS 963 chnage to american version of to variant rduction for now
-	8,'t','o',EOS,SPECIALWORD,PPSTART,UK_T,UK_UH,SIL,  //CH  11/17/1997  UW->AX
+	9,'f','o','r',EOS,SPECIALWORD,PPSTART,F,AX,SIL,  //CH  11/17/1997  AO->AX
+	10,'a','n','d',EOS,SPECIALWORD,PPSTART,AX,N,D,SIL, //CH  11/17/1997  AE->AX 
+	8,'a','t',EOS,SPECIALWORD,PPSTART,AX,T,SIL, //CH  11/17/1997  AE->AX 
+	12,'m','w','i','z','i',EOS,PPSTART,K,AO,P,IY,SIL,
+	8,'t','o',EOS,SPECIALWORD,PPSTART,T,AX,SIL,  //CH  11/17/1997  UW->AX
 	0	
 };
 
@@ -1121,54 +1117,54 @@ unsigned char whdic[] =
 
 #ifndef ACNA
 unsigned char	preftab[] = {
-	2,				UK_OH,	UK_B,
-	4+PCONT+P2SYL,	UK_AH,	UK_N,	UK_D,	UK_AX,
-	2+PCONT,		UK_AX,	UK_N,
-	3,				UK_B,	UK_AY,	UK_D,
-	3,				UK_B,	UK_AY,	UK_F,
-	3,				UK_B,	UK_AY,	UK_K,
-	3,				UK_B,	UK_AY,	UK_LL,
-	3,				UK_B,	UK_AY,	UK_N,
-	3,				UK_B,	UK_AY,	UK_P,
-	3,				UK_B,	UK_AY,	UK_R,
-	3,				UK_B,	UK_AY,	UK_S,
-	2+PRCON,		UK_B,	UK_EH,
-	2+PRCON,		UK_B,	UK_IY,
-	2+PRCON,		UK_D,	UK_EH,
+	2,				OH,	B,
+	4+PCONT+P2SYL,	AH,	N,	D,	AX,
+	2+PCONT,		AX,	N,
+	3,				B,	AY,	D,
+	3,				B,	AY,	F,
+	3,				B,	AY,	K,
+	3,				B,	AY,	LL,
+	3,				B,	AY,	N,
+	3,				B,	AY,	P,
+	3,				B,	AY,	R,
+	3,				B,	AY,	S,
+	2+PRCON,		B,	EH,
+	2+PRCON,		B,	IY,
+	2+PRCON,		D,	EH,
 
 	/* GL 03/14/1997 for BATS#294, add this rule to fix all
 	   disa- word stress problem */
-	4+PCONT+P2SYL,	UK_D,	UK_IH,	UK_S, UK_AE,
+	4+PCONT+P2SYL,	D,	IH,	S, AE,
 
-	3+PCONT,		UK_D,	UK_IH,	UK_S,
-	2+PRCON,		UK_D,	UK_IH,
-	4,				UK_D,	UK_IX,	UK_M,	UK_EH,
-	4,				UK_D,	UK_IX,	UK_M,	UK_IH,
-	3,				UK_D,	UK_IX,	UK_P,
-	3,				UK_D,	UK_IX,	UK_R,
-	3,				UK_D,	UK_IX,	UK_V,
-	2+PRCON,		UK_D,	UK_IY,	
-	2,				UK_EH,	UK_K,
-	2,				UK_EH,	UK_M,
-	2,				UK_EH,	UK_N,
-	2,				UK_EH,	UK_R,
-        2,                              UK_F,      UK_AO,
-	3,				UK_K,	UK_OH,	UK_LL,
-	3,				UK_K,	UK_OH,	UK_M,
-	3,				UK_K,	UK_OH,	UK_N,
-	3,				UK_K,	UK_OH,	UK_R,
-	4+PCONT+P2SYL,	UK_IH,	UK_N,	UK_T,	UK_AX,
-	2+PCONT,		UK_IH,	UK_N,
-	3+PCONT,		UK_M,	UK_IH,	UK_S,
-	3+PCONT,		UK_N,	UK_OH,	UK_N,
-	3+PCONT+P2SYL,	UK_OW,	UK_V,	UK_AX,
-	3,				UK_P,	UK_R,	UK_OW,
-	3,				UK_P,	UK_R,	UK_IY,
-	2+PCONT+PRCON,	UK_R,	UK_EH,
-	3,				UK_S,	UK_AH,	UK_P,
-	3,				UK_S,	UK_AH,	UK_S,
-	5,				UK_T,	UK_R,	UK_AA, UK_N,	UK_S,
-	3,				UK_W,	UK_IH,	UK_DH,
+	3+PCONT,		D,	IH,	S,
+	2+PRCON,		D,	IH,
+	4,				D,	IX,	M,	EH,
+	4,				D,	IX,	M,	IH,
+	3,				D,	IX,	P,
+	3,				D,	IX,	R,
+	3,				D,	IX,	V,
+	2+PRCON,		D,	IY,	
+	2,				EH,	K,
+	2,				EH,	M,
+	2,				EH,	N,
+	2,				EH,	R,
+        2,                              F,      AO,
+	3,				K,	OH,	LL,
+	3,				K,	OH,	M,
+	3,				K,	OH,	N,
+	3,				K,	OH,	R,
+	4+PCONT+P2SYL,	IH,	N,	T,	AX,
+	2+PCONT,		IH,	N,
+	3+PCONT,		M,	IH,	S,
+	3+PCONT,		N,	OH,	N,
+	3+PCONT+P2SYL,	OW,	V,	AX,
+	3,				P,	R,	OW,
+	3,				P,	R,	IY,
+	2+PCONT+PRCON,	R,	EH,
+	3,				S,	AH,	P,
+	3,				S,	AH,	S,
+	5,				T,	R,	AA, N,	S,
+	3,				W,	IH,	DH,
 	0
 };                              
 

@@ -84,6 +84,9 @@ STOP,R650
 ;0xFFFFFFFF-0x00000032:R38,s/'tturn on!'/'1'/
 ;0xFFFFFFFF-0x00000032:R39,s/'tturn off!'/'0'/
 
+
+;for punct some mode (the complicated one)   000002
+
 ; GL 03/11/1997 BATS#286 fix the right TYPE_quot problem
 ; GL 04/02/1997 BATS#331 add " in this list
 ; need to handle "(test)," and "(test)test" differently.
@@ -201,16 +204,10 @@ STOP,R140
 
 ;  /* dates */ /* May. 3, 1996   May 3, 96  to 3-May-1996*/
 0x00000001-0xFFFFFFFF:R309,d/($1,S{`jan`,`feb`,`mar`,`apr`,`may`,`jun`,`jul`,`aug`,`sep`,`oct`,`nov`,`dec`}<1>)o/'.'/W<+>/a/D[1-31]/'-'$1/o/r/o/','/W<1>/'-'/D<2,4>/
-
-0x00000001-0xFFFFFFFF:R3101,h/month_words,Ax<+>/c/$7/|FAIL/W<+>a/Dx[11-13]/'th'/o/','/a/D<2,4>/','/
-;  /* Date format as January 1, */
-0x00000001-0xFFFFFFFF:R3111,h/month_words,Ax<+>/c/$7/|FAIL/W<+>a/Dx[1-31]/'th'|'st'|'nd'|'rd'|'th'|'th'|'th'|'th'|'th'|'th'/o/','/a/D<2,4>/','/
-
 ;  /* Date format as January 11-13, */
 0x00000001-0xFFFFFFFF:R310,h/month_words,Ax<+>/c/$7/|FAIL/W<+>a/Dx[11-13]/'th'/o/','/
 ;  /* Date format as January 1, */
 0x00000001-0xFFFFFFFF:R311,h/month_words,Ax<+>/c/$7/|FAIL/W<+>a/Dx[1-31]/'th'|'st'|'nd'|'rd'|'th'|'th'|'th'|'th'|'th'|'th'/o/','/
-
 
 ;  /* dates */  /* 5/10/96  5-10-96 */
 0x00000001-0xFFFFFFFF:R312,d/($1,h/english_months,Dx[1-12]/r/$7/$9/|FAIL/)($2,S{'/','-'}<1>)/Dx[1-31]r/$2/'-'$1'-'/D<2,4>
@@ -222,8 +219,6 @@ STOP,R140
 ;  /* state and zip code */
 ;  /*0x00000001-0xFFFFFFFF:R5,U<2>W<1-4>i/D<5>/' '/o/r/'-'/' dash '/i/D<4>/' '//, */
 0x00000001-0xFFFFFFFF:R327,a/h/states,U<2>/r/$7/$9/|FAIL/Wx<1-4>i/Dx<5>/' '/o/r/'-'/' dash '/i/Dx<4>/' '///' '0x80','0x81/
-
-0x00000001-0xFFFFFFFF:R329,h/states,U<1>A<1>/a/r/$7/$9//0x80'.'0x81/|FAIL/
 
 0xFFFFFFFF-0xFFFFFFFF:R168,Dx<+>r/`b0`/' degrees below zero'/
 
@@ -243,8 +238,7 @@ STOP,R140
 ; /* v4.2bw-x01 -> V 4 point 2 B W "
 ; note: i/A<*>/' '/ will hang !!!!!
 ;!0x00000001-0xFFFFFFF7:R328,C<*>D<+>r/'.'/' point '/D<+>A<1>
-;0x00000001-0xFFFFFFF7:R328,A<*>b/D<+>/' '/r/' . '/' point '/a/D<+>/' '/o/A<1>C<*>/
-0x00000001-0xFFFFFFF7:R328,A<*>b/D<+>/' '/r/' . '/' point '/a/D<+>/' '/o/A<1>W~<*>/
+0x00000001-0xFFFFFFF7:R328,A<*>b/D<+>/' '/r/' . '/' point '/a/D<+>/' '/o/A<1>C<*>/
 ;!0x00000001-0xFFFFFFF7:R328,i/A<*>/' '/b/D<+>/' '/r/'.'/' point '/a/D<+>/' '/i/D~<1>C<*>/' '/
 
 ; file name  to replace . with dot"
@@ -288,7 +282,7 @@ STOP,R140
 ; check for abbr. for Time
 ; MGS 12/22/1997 added DM
 ; MGS 06/22/1999 BATS removed DM
-0x00000001-0xFFFFFFFF:R372,o/'('/a/h/time_words,U<3>/r/$7/$9/|FAIL//0x80','0x81/d/o/','//o/')'/d/o/','//
+0x00000001-0xFFFFFFFF:R372,o/'('/h/time_words,U<3>/r/$7/$9/|FAIL/o/')'/
 
 ; Convert 15 W. become "15 west"
 ; GL 04/04/1997 add o/0x82/ to fix high-light mode problem
@@ -301,9 +295,7 @@ STOP,R140
 
 ; break away any left over "xxx/yyyy" to "xxx / yyyy"
 ; GL 03/12/1997 BATS#288 change rule to handel "source/destination" problem
-;0x00000001-0xFFFFFFFF:R388,S{A<+>,D<+>}<1>r/'/'/' / '/A<+>C<*>
-0x00000001-0xFFFFFFFF:R387,A<+>r/'/'/0x80'_'0x81/A<+>
-0x00000001-0xFFFFFFFF:R388,S{A<+>,D<+>}<1>r/'/'/' / '/A<+>W~<*>
+0x00000001-0xFFFFFFFF:R388,S{A<+>,D<+>}<1>r/'/'/' / '/A<+>C<*>
 
 ; break away any word mixed number ex: "disk2" to "disk 2"  "2disk" to "2 disk"
 ; but don't break away 1st 2nd 3rd or 4th
@@ -314,16 +306,6 @@ STOP,R140
 
 ; GL 04/02/1997 BATS#327 by pass the word like McMdonald and McCarthy
 0xFFFFFFFF-0xFFFFFFFF:R392,'Mc'U<1>L<+>A<*>
-
-0xFFFFFFFF-0xFFFFFFFF:R6661,`NOAA Weather Radio`E<1>
-0xFFFFFFFF-0xFFFFFFFF:R6662,`national weather service`o/` office`/E<1>
-0xFFFFFFFF-0xFFFFFFFF:R6664,`weather summary`E<1>
-0xFFFFFFFF-0xFFFFFFFF:R393,a/`NOAA Weather Radio`/0x80'_'0x81/
-0xFFFFFFFF-0xFFFFFFFF:R3940,a/`national weather service`o/` office`//0x80'_'0x81/
-0xFFFFFFFF-0xFFFFFFFF:R3941,a/`weather summary`/0x80','0x81/
-0xFFFFFFFF-0xFFFFFFFF:R3942,b/`was`/0x80'_'0x81/
-0xFFFFFFFF-0xFFFFFFFF:R3943,b/S{`and in`,`and the`}<1>/0x80'_'0x81/
-
 
 ; catch all regular word, so parser can scan from next word
 0xFFFFFFFF-0xFFFFFFFF:R399,c/A<+>/
@@ -400,7 +382,7 @@ HI~Hawaii
 IA~Iowa
 ID~Idaho
 IL~Illinois
-;IN~Indiana
+IN~Indiana
 KS~Kansas
 KY~Kentucky
 LA~Louisiana
@@ -420,9 +402,9 @@ NM~New Mexico
 NY~New York
 NC~North Carolina
 ND~North Dakota
-;OH~Ohio
-;OK~Oklahoma
-;OR~Oregon
+OH~Ohio
+OK~Oklahoma
+OR~Oregon
 PA~Pennsylvania
 RI~Rhode Island
 SC~South Carolina

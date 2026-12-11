@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,10 +10,11 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
+ *
  ***********************************************************************
  *    File Name:    p_uk_vdf.c
  *    Author:
@@ -69,25 +69,25 @@
  * 0021	MGS		06/06/1996  	Changed file name from phvdef,c to ph_vdef.c
  * 0022 MGS     07/29/1996      Rolled back changed to the BR (breathiness parameter)
  * 0023 EDB     12/10/1996      Change kit_8[] breathness from 47 to 47-20
- * 0024 EAB     01/23/1997		Checked and modified gh and gf balance after vocal tract.
- * 0025	TQL		01/23/1997		Tuned the gains for code freeze.
- * 0026 TQL		02/20/1997		Tuned the gains for code freeze.
- * 0027 TQL		05/08/1997		Tuned the gains for code freeze.
- * 0028 EAB/CJL 08/14/1997      Hand tuned changes.
+ * 0024 EAB     1/23/97			Checked and modified gh and gf balance after vocal tract.
+ * 0025	TQL		01/23/97		Tuned the gains for code freeze.
+ * 0026 TQL		02/20/97		Tuned the gains for code freeze.
+ * 0027 TQL		05/08/97		Tuned the gains for code freeze.
+ * 0028 EAB/CJL 08/14/97        Hand tuned changes.
  * 0029 DR		09/30/1997		UK BUILD: copied from p_us_vdf.c 
  *								created 10/1
  * 0029 EAB		16/DEC/1997		Tuned 10 KHZ paul and betty for UK
- * 0030 EAB		12/29/1997		Tuned both 8K and 11K ALL voices for UK English 
- * 0031 EAB		01/29/1998		Refined tuning of frank and usrsula to make less "hot" 
+ * 0030 EAB		12/29/97		Tuned both 8K and 11K ALL voices for UK English 
+ * 0031 EAB		1/29/98			Refined tuning of frank and usrsula to make less "hot" 
 								reduce's each gv by 3db  gn of paul by 2 and  lowered the avergae
 								pitch for ursula from 240 (too high to 180) and slower  
 								and took 3db off of output gain multiplier for both. Bats 573
  * 0032 JAW     04/27/1998      Added default glottal speeds.
- * 0033 EAB     10/15/1998      Tuned for ne release
- * 0033 EAB		10/21/1998		Tuned voies for new release
- * 0034 		10/29/1998 		BACKUP before over writing with jenny's code
- * 0035	EAB		11/06/1998 		Refined tning after Jenny BATS 807
- * 0036 CAB		10/18/2000		Fixed cpyright info and formatted comment section.
+ * 0033 EAB      10/15/98       Tuned for ne release
+ * 0033 EAB		10/21/98		Tuned voies for new release
+   10/29/98 BACKUP before over writing with jenny's code
+   11/6/98 EAB Refined tning after Jenny BATS 807
+
  */
 
 /**********************************************************************/
@@ -98,7 +98,7 @@
 /* 
  * Actually means that we are running an integer vocal tract model.
  * In the MSVC++ environment, we define it on the compiler option
- * line as /D FP_VTM
+ * line as /D i386
  */
 
 /* Perfect Paul */
@@ -108,7 +108,7 @@ short                   paul_8[SPDEF] =
 	MALE,							   /* SEX = m */
 	3,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % (Was 100) */
-	110,							   /* AP (Average pitch in Hz) */
+	122,							   /* AP (Average pitch in Hz) */
 	100,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	70,								   /* RI (was 45,Richness in %, actually nopen is 100-RI % of T0) */
@@ -121,7 +121,7 @@ short                   paul_8[SPDEF] =
 	330,							   /* B5 (was 180, bandwidth in Hz of cascaded 5th formant) */
 	3350,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	3850,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	73,								   /* GF (gain of frication source in dB) */
 	68,								   /* GH (gain of aspiration source in dB) */
 	66,								   /* GV (gain of voicing source in dB ) */
@@ -143,7 +143,7 @@ short                   paul_8[SPDEF] =
 	18,								   /* HR (hat-pattern fundamental frequency rise in Hz, was 18) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-2 - 43 + 26,					   /* Output gain multiplier  */
 #endif
 /* PAUL */
@@ -169,7 +169,7 @@ short                   betty_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4100,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	62,								   /* GF (gain of frication source in dB) */
 	60,								   /* GH (gain of aspiration source in dB) */
 	66,								   /* GV (gain of voicing source in dB ) */
@@ -191,7 +191,7 @@ short                   betty_8[SPDEF] =
 	14,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	20,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	0 - 35 + 18,					   /* Output gain multiplier  */
 #endif
   /* BETTY */
@@ -233,7 +233,7 @@ short                   harry_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-5 - 32 + 23,					   /* Output gain multiplier  */
 #endif
 	/* HARRY */
@@ -259,7 +259,7 @@ short                   frank_8[SPDEF] =
 	300,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	3500,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	4050,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	63,								   /* GF (gain of frication source in dB) */
 	62,								   /* GH (gain of aspiration source in dB) */
 	73,								   /* GV (gain of voicing source in dB ) */
@@ -281,7 +281,7 @@ short                   frank_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	4 - 45 + 18-3,					   /* Output gain multiplier  */
 #endif
 	  /* FRANK */
@@ -309,7 +309,7 @@ short                   kit_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4450 + 3000,					   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	63,								   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
 	65,								   /* GV (gain of voicing source in dB ) */
@@ -331,7 +331,7 @@ short                   kit_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	10 - 32 + 17,					   /* Output gain multiplier  */
 #endif
 	/* KIT */
@@ -357,7 +357,7 @@ short                   ursula_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4300,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	64,								   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
 	65,								   /* GV (gain of voicing source in dB ) */
@@ -379,7 +379,7 @@ short                   ursula_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3 - 30 + 15-3,					   /* Output gain multiplier  */
 #endif
 	/* URSULA */
@@ -421,7 +421,7 @@ short                   rita_8[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	0,								   /* Output gain multiplier  */
 #endif
    /* RITA */
@@ -447,7 +447,7 @@ short                   rita_8[SPDEF] =
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
 	4100,							   /* F7 (frequency in Hz of parallel 4th formant = F7) */
 	ZAPF,							   /* F8 (frequency in Hz of parallel 5th formant = F8) */
-#ifndef FP_VTM
+#ifndef i386
 	64,							   /* GF (gain of frication source in dB) */
 	64,								   /* GH (gain of aspiration source in dB) */
 	65,								   /* GV (gain of voicing source in dB ) */
@@ -469,7 +469,7 @@ short                   rita_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1 - 32 + 18,					   /* Output gain multiplier  */
 #endif
 	 /* RITA */
@@ -512,7 +512,7 @@ short wendy_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	1 - 26 + 18,					   /* Output gain multiplier  */
 #endif
 	   /* WENDY */
@@ -554,7 +554,7 @@ short dennis_8[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-10 - 22 + 23,					   /* Output gain multiplier  */
 #endif
 	   /* DENNIS */
@@ -573,7 +573,7 @@ short         paul[SPDEF] =
 	MALE,							   /* SEX = m */
 	70,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	110,							   /* AP (Average pitch in Hz) */
+	122,							   /* AP (Average pitch in Hz) */
 	100,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	70,								   /* RI (was 45,Richness in %, actually nopen is 100-RI % of T0) */
@@ -602,7 +602,7 @@ short         paul[SPDEF] =
 	18,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 /* PAUL  */
@@ -622,7 +622,7 @@ short                   betty[SPDEF] =
 	0,								   /* NF (additional fixed number of samples in nopen) */
 	0,								   /* LA (laryngealization, in percent) */
 	100,							   /* HS (head size, in percent relative to normal for SEX) */
-	3750,							   /* F4 (frequency in Hz of cascade 4th formant = F4*100/HS) */
+	4450,							   /* F4 (frequency in Hz of cascade 4th formant = F4*100/HS) */
 	260,							   /* B4 (bandwidth in Hz of cascade 4th formant) */
 	ZAPF,							   /* F5 (frequency in Hz of cascade 5th formant = F5*100/HS) */
 	ZAPB,							   /* B5 (bandwidth in Hz of cascaded 5th formant) */
@@ -643,8 +643,8 @@ short                   betty[SPDEF] =
 	55,								   /* QU (quickness of larynx gestures in % of max quickness) */
 	 0,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	20,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
-	1110,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+	0,                                 /* GS (glottal speed) */
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
  /* BETTY */
@@ -686,7 +686,7 @@ short                   harry[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 	/* HARRY */
@@ -729,7 +729,7 @@ short                   frank[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	3-3,								   /* Output gain multiplier  */
 #endif
 	  /* FRANK */
@@ -771,7 +771,7 @@ short                   kit[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 	   /* KIT */
@@ -813,7 +813,7 @@ short                   ursula[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	0-3,								   /* Output gain multiplier  */
 #endif
 	/* URSULA */
@@ -855,7 +855,7 @@ short                   rita[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
   /* RITA */
@@ -898,7 +898,7 @@ short                   wendy[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	6,								   /* Output gain multiplier  */
 #endif
    /* WENDY */
@@ -941,7 +941,7 @@ short                   dennis[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 /* DENNIS */

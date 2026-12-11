@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force computers Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -48,8 +47,7 @@
  * 001	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
  * 002	MGS		06/17/1998		Added code for PHEDIT2
  * 003	MFG		06/17/1998		Copied from l_sp_ph.h
- * 004	MGS		12/27/1999		Fix for SAPI
- * 005 	CAB		10/16/00		Changed copyright info
+ * 004  MGS		12/07/1999		removed SAPI conflicting define
  */
 
 #ifndef L_LA_PHH
@@ -57,7 +55,7 @@
 
 #include        "l_com_ph.h"
 
-
+#define PFLA         0x1E                    /* latin american font 		*/ 
 
 #define SIL                     0               /*       Must be zero   */
 #define E_A                     1               /*       Palabra        */
@@ -116,8 +114,8 @@
   */
 
 #ifndef PHEDIT2
-//#define TOT_ALLOPHONES  (39)                            /* Last allophone + 1   */
-#define NOVALID                 (SP_TOT_ALLOPHONES+ 0)     /* Used by parser, etc. */
+#define TOT_ALLOPHONES  (39)                            /* Last allophone + 1   */
+#define NOVALID                 (TOT_ALLOPHONES+ 0)     /* Used by parser, etc. */
 #else
 extern short TOT_ALLOPHONES;
 #define NOVALID                 (39+ 0)     /* Used by parser, etc. */
@@ -128,7 +126,7 @@ extern short TOT_ALLOPHONES;
  * TOT_SP_PHONEMES is the total number of phonemes in the Spanish Font.
  */
 
-//#define PHO_SYM_TOT             (NEW_PARAGRAPH+1)		/* # of symbols in this table   */
+#define PHO_SYM_TOT             (NEW_PARAGRAPH+1)		/* # of symbols in this table   */
 #define TOT_SP_PHONEMES (NEW_PARAGRAPH+1)
 
  
@@ -138,7 +136,6 @@ extern short TOT_ALLOPHONES;
 /*
  * Phonetic feature values allowed in featb[]
  */
-#ifdef NOWOUT
 
 #define FSYLL   0000001 /* Syllabic: vowels + dipthongs                 */
 #define FVOICD  0000002 /* Voiced segments                              */
@@ -169,7 +166,6 @@ extern short TOT_ALLOPHONES;
 #define FGLOTAL 0000040         /* h, q, tq                             */
 #define F2BACKI 0000100         /* iy, y, yu                            */
 #define F2BACKF 0000200         /* iy, y, ey (not ay,oy)                */
-#endif	// NOWOUT	
 
 #define IS_PLUS !=0     /* If feature value is plus, some bit is set    */
 #define IS_MINUS ==0
@@ -206,8 +202,7 @@ extern short TOT_ALLOPHONES;
 #define L_SPAIN         3               /* Spanish (European)           */
 #define L_LA			L_SPAIN          /* Spanish (Latin American)           */
 
- 
-// 004	MGS		12/27/1999		Fix for SAPI
+/* removed due to SAPI conflict */ 
 //#define LANGUAGE        L_LA
   
 #endif /* #ifndef L_LA_PHH */

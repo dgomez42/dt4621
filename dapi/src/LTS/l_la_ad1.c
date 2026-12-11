@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright (c)
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -41,17 +40,14 @@
  *
  * Rev	Who		Date			Description                    
  * ---	-----	-----------		---------------------------------------
- * 001 	MM		03/24/1986 		From DECtalk 1.
- * 002  MM		07/17/1986		Dr. Quilis's fixes and Brenda's dipthong hacks
- * 003  JDB		07/19/1996		Fix problem of "SPA" null pointer crash case in WIN95 
- * 004  GL      09/27/1996      Fix the problem of "tr..." words crash.
- * 005	MFG		06/17/1998		Copied from l_sp_ad1.c
- * 006  EAB		11/6/1998		BATS#802 Fixed syllabification bug for cuidado code agrees with notes but not
+ * 01 	MM		03/24/86 		From DECtalk 1.
+ * 02   MM		07/17/86		Dr. Quilis's fixes and Brenda's dipthong hacks
+ * 03   JDB		07/19/96		Fix problem of "SPA" null pointer crash case in WIN95 
+ * 04   GL      09/27/96        Fix the problem of "tr..." words crash.
+ * 05	MFG		06/17/98		Copied from l_sp_ad1.c
+ * 06   EAB		11/6/98			BATS#802 Fixed syllabification bug for cuidado code agrees with notes but not
  *								native speakers
-   007  EAB		11/16/1998		ST is NOT a legal onset cluster in Spanish BATS 794
- * 008	MGS		04/13/2000		Changes for integrated phoneme set 
- * 009	NAL		05/23/2000		Warning removal
- * 010 	CAB		10/18/00		Changed copyright info
+   07   EAB		11/16/98		ST is NOT a legal onset cluster in Spanish BATS 794
  */
  
  
@@ -152,7 +148,7 @@ SYLRULE(lsp, NULL, what)
 
 extern  short   featb_sp_lts[];
 #define   isstress(lsp)   	(LSISSTRESS(lsp))
-#define   lts_isbound(lsp)  (LSISSBOUND(lsp))
+#define   isbound(lsp)   	(LSISSBOUND(lsp))
 #define   isvowel(phone)   	((syllfeatb[phone] & VOWEL)   IS_PLUS)
 #define   iscons(phone)   	((syllfeatb[phone] & VOWEL)   IS_MINUS)
 #define   ishigh(phone)   	((syllfeatb[phone] & HIGH)    IS_PLUS)
@@ -170,61 +166,61 @@ extern  short   place_sp_lts[];
  * Note: all Spanish phonemes must have entries (to handle dictionary)
  */
 
-static  short syllfeatb[PHO_SYM_TOT] = {
+static  short syllfeatb[TOT_SP_PHONEMES] = {
       /* [ SIL ]  */   0,
-      /* [ LA_A ]  */   VOWEL                  ,
-      /* [ LA_E ]  */   VOWEL                  ,
-      /* [ LA_I ]  */   VOWEL   | HIGH               ,
-      /* [ LA_O ]  */   VOWEL                  ,
-      /* [ LA_U ]  */   VOWEL   | HIGH               ,
-      /* [ LA_WX ] */   VOWEL   | HIGH               ,
-      /* [ LA_YX ] */   VOWEL   | HIGH               ,
-      /* [ LA_RR ] */   0                  ,
-      /* [ LA_L ]  */   0   | SCODA   | CODA            ,
-      /* [ LA_LL ] */   0                  ,
-      /* [ LA_M ]  */   0                  ,
-      /* [ LA_N ]  */   0   | SCODA   | CODA            ,
-      /* [ LA_NH ] */   0                  ,
-      /* [ LA_F ]  */   0      | CODA      | RLONSET   ,
-      /* [ LA_S ]  */   0                  ,
-      /* [ LA_J ]  */   0                  ,
-      /* [ LA_TH ] */   0      | CODA            ,
-      /* [ LA_BH ] */   0      | CODA      | RLONSET   ,
-      /* [ LA_DH ] */   0      | CODA   | RONSET      ,
-      /* [ LA_GH ] */   0      | CODA      | RLONSET   ,
-      /* [ LA_YH ] */   0                  ,
-      /* [ LA_P ]  */   0   | SCODA   | CODA      | RLONSET   ,
-      /* [ LA_B ]  */   0      | CODA      | RLONSET   ,
-      /* [ LA_T ]  */   0   | SCODA   | CODA   | RONSET      ,
-      /* [ LA_D ]  */   0      | CODA   | RONSET      ,
-      /* [ LA_K ]  */   0   | SCODA   | CODA      | RLONSET   ,
-      /* [ LA_G ]  */   0            | RLONSET   ,
-      /* [ LA_CH ] */   0                  ,
-      /* [ LA_Y ]  */   0                  ,
-      /* [ LA_R ]  */   0                  ,
-      /* [ LA_Q ]  */   0                  ,
-      /* [ LA_Z ]  */   0                  ,
-      /* [ LA_W ]  */   0                  ,
-      /* [ LA_NX ] */   0                  ,
+      /* [ E_A ]  */   VOWEL                  ,
+      /* [ E_E ]  */   VOWEL                  ,
+      /* [ E_I ]  */   VOWEL   | HIGH               ,
+      /* [ E_O ]  */   VOWEL                  ,
+      /* [ E_U ]  */   VOWEL   | HIGH               ,
+      /* [ E_WX ] */   VOWEL   | HIGH               ,
+      /* [ E_YX ] */   VOWEL   | HIGH               ,
+      /* [ E_RR ] */   0                  ,
+      /* [ E_L ]  */   0   | SCODA   | CODA            ,
+      /* [ E_LL ] */   0                  ,
+      /* [ E_M ]  */   0                  ,
+      /* [ E_N ]  */   0   | SCODA   | CODA            ,
+      /* [ E_NH ] */   0                  ,
+      /* [ E_F ]  */   0      | CODA      | RLONSET   ,
+      /* [ E_S ]  */   0                  ,
+      /* [ E_J ]  */   0                  ,
+      /* [ E_TH ] */   0      | CODA            ,
+      /* [ E_BH ] */   0      | CODA      | RLONSET   ,
+      /* [ E_DH ] */   0      | CODA   | RONSET      ,
+      /* [ E_GH ] */   0      | CODA      | RLONSET   ,
+      /* [ E_YH ] */   0                  ,
+      /* [ E_P ]  */   0   | SCODA   | CODA      | RLONSET   ,
+      /* [ E_B ]  */   0      | CODA      | RLONSET   ,
+      /* [ E_T ]  */   0   | SCODA   | CODA   | RONSET      ,
+      /* [ E_D ]  */   0      | CODA   | RONSET      ,
+      /* [ E_K ]  */   0   | SCODA   | CODA      | RLONSET   ,
+      /* [ E_G ]  */   0            | RLONSET   ,
+      /* [ E_CH ] */   0                  ,
+      /* [ E_Y ]  */   0                  ,
+      /* [ E_R ]  */   0                  ,
+      /* [ E_Q ]  */   0                  ,
+      /* [ E_Z ]  */   0                  ,
+      /* [ E_W ]  */   0                  ,
+      /* [ E_NX ] */   0                  ,
 
-#ifdef LA_SH
-      /* [ LA_SH ] */   0                  ,
+#ifdef E_SH
+      /* [ E_SH ] */   0                  ,
 #endif
 
-#ifdef LA_V
-      /* [ LA_V ]  */   0            | RLONSET   ,
+#ifdef E_V
+      /* [ E_V ]  */   0            | RLONSET   ,
 #endif
 
-#ifdef LA_IX
-      /* [ LA_IX ] */   0                  ,
+#ifdef E_IX
+      /* [ E_IX ] */   0                  ,
 #endif
 
-      /* [ LA_MX]  */   0                  ,
-      /* [ LA_PH ] */   0            | RLONSET
+      /* [ E_MX]  */   0                  ,
+      /* [ E_PH ] */   0            | RLONSET
       };
 
 static  char   pl_mente[] = {      /* The -mente ending */
-      LA_M, LA_E, LA_N, LA_T, LA_E
+      E_M, E_E, E_N, E_T, E_E
       };
 
 
@@ -392,7 +388,7 @@ static PHONE * l_sp_ad1_dosyllable(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
       return (NULL);
    if ((endp = l_sp_ad1_nucleus(pLts_t, wstart, endp, isfinal)) == NULL)
       return (NULL);
-   if (lts_isbound(endp))
+   if (isbound(endp))
    {
       SYLRULE(endp, endp, "syllable boundary marked");
    }
@@ -460,7 +456,7 @@ static PHONE * l_sp_ad1_int_coda(PHONE *wstart, PHONE *endp)
    lsp = PREV(endp);
    phone = lsp->p_phone;
    if (lsp != wstart
-      && phone == LA_S)
+      && phone == E_S)
    {
       /*
        * -s may build an intermediate coda cluster.
@@ -512,26 +508,26 @@ static PHONE * l_sp_ad1_int_coda(PHONE *wstart, PHONE *endp)
    {         /* k, g, t, d   */
       switch (prev->p_phone)
 	  {
-	    case LA_N:
-	    if (PREV(prev)->p_phone == LA_S)
+	    case E_N:
+	    if (PREV(prev)->p_phone == E_S)
 	       prev = PREV(prev);
-	    case LA_S:
+	    case E_S:
 	    goto is_cluster;
 	  }
       goto no_cluster;
    }
    switch (phone)
    {
-      case LA_P:
-      case LA_F:
-      case LA_B:
-	 if (prev->p_phone == LA_S)
+      case E_P:
+      case E_F:
+      case E_B:
+	 if (prev->p_phone == E_S)
 	 {
-	    if (PREV(prev)->p_phone == LA_N)
+	    if (PREV(prev)->p_phone == E_N)
 	       prev = PREV(prev);
 	    goto is_cluster;
 	 }
-	 if (prev->p_phone == LA_M)
+	 if (prev->p_phone == E_M)
 	 {
 	    is_cluster:   SYLRULE(prev, endp, "coda cluster");
 	    return (prev);
@@ -605,7 +601,7 @@ static PHONE * l_sp_ad1_nucleus(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
       MARKV(lsp, "stressed high vowel");
       return (lsp);
    }
-   if (lts_isbound(lsp))
+   if (isbound(lsp))
    {
       MARKV(lsp, "syllable boundary marked");
       return (lsp);
@@ -645,26 +641,26 @@ static PHONE * l_sp_ad1_nucleus(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
       	MARKV(lsp, "non-dipthong");
       	return (lsp);
     }
-    if (mid_phone == LA_U         /* Verb infinitive test */
-      && last_phone == LA_I
-      && endp->p_phone == LA_R
-      && lts_isbound(NEXT(endp)))
+    if (mid_phone == E_U         /* Verb infinitive test */
+      && last_phone == E_I
+      && endp->p_phone == E_R
+      && isbound(NEXT(endp)))
     {
       	MARKV(lsp, "verb infinitive");
       	return (lsp);
     }
-   	if (mid_phone == LA_U         /* Past participle test 	 */
-      && (last_phone == LA_I      /* for -ada, -odo, etc.     */
-      || last_phone == LA_A
-      || last_phone == LA_O)
-      && endp->p_phone == LA_D
-      && ((temp = NEXT(endp)->p_phone) == LA_O
-      || temp == LA_A))
+   	if (mid_phone == E_U         /* Past participle test 	 */
+      && (last_phone == E_I      /* for -ada, -odo, etc.     */
+      || last_phone == E_A
+      || last_phone == E_O)
+      && endp->p_phone == E_D
+      && ((temp = NEXT(endp)->p_phone) == E_O
+      || temp == E_A))
     {
 		//EAB BATS 802 
-      	if (/*lts_isbound(NEXT(NEXT(endp)))
-	 		|| */ (NEXT(NEXT(endp))->p_phone == LA_S   /* -ados, etc.  */
-	 		&& lts_isbound(NEXT(NEXT(NEXT(endp))))))
+      	if (/*isbound(NEXT(NEXT(endp)))
+	 		|| */ (NEXT(NEXT(endp))->p_phone == E_S   /* -ados, etc.  */
+	 		&& isbound(NEXT(NEXT(NEXT(endp))))))
 	 	{
 	 		MARKV(lsp, "past participle");
 	 		return (lsp);
@@ -675,12 +671,12 @@ static PHONE * l_sp_ad1_nucleus(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
     */
     if (isfinal         		/* Final syllable                */
       && isstress(lsp)      	/* Final vowel has ortho stress  */
-      && ((lts_isbound(endp)      	/* Either vowel is word final    */
-      && (lsp->p_phone == LA_O   /* and is either "o" or "u"    	 */
-      || lsp->p_phone == LA_E))
-      || (lsp->p_phone == LA_O   /* Or word ends in "on"          */
-      && endp->p_phone == LA_N
-      && lts_isbound(NEXT(endp)))))
+      && ((isbound(endp)      	/* Either vowel is word final    */
+      && (lsp->p_phone == E_O   /* and is either "o" or "u"    	 */
+      || lsp->p_phone == E_E))
+      || (lsp->p_phone == E_O   /* Or word ends in "on"          */
+      && endp->p_phone == E_N
+      && isbound(NEXT(endp)))))
     {
       /*
        * Check for a monosyllabic word with one member of a
@@ -707,7 +703,7 @@ static PHONE * l_sp_ad1_nucleus(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
       	MARKV(lsp, "vowel with preceeding vowel, non-dipthong");
       	return (lsp);
      }
-     if (mid == wstart || lts_isbound(mid))
+     if (mid == wstart || isbound(mid))
      	 goto no_tripthong;
    	if (isstress(first)
     	  || !ishigh(first_phone))
@@ -729,15 +725,15 @@ static PHONE * l_sp_ad1_nucleus(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
     * Test for u-umlaut comes here
     */
    MARKV(mid, "possible tripthong");
-   if (last_phone == LA_I
+   if (last_phone == E_I
       && ismidlow(mid_phone)
       && ishigh(first_phone))
    {
       SYLRULE(first, endp, "[..i] tripthong");
       return (first);
    }
-   if (last_phone == LA_U
-      && mid_phone == LA_A
+   if (last_phone == E_U
+      && mid_phone == E_A
       && ishigh(first_phone))
    {
       SYLRULE(first, endp, "[.au] tripthong");
@@ -767,6 +763,8 @@ static PHONE * l_sp_ad1_nucleus(PLTS_T pLts_t, PHONE * wstart, PHONE * endp,
 static PHONE * l_sp_ad1_onset(PHONE* wstart, PHONE* endp)
 {
    PHONE      *lsp;
+   PHONE      *tlsp;
+
    PHONE      *prev;
    int      phone;
 
@@ -780,20 +778,20 @@ static PHONE * l_sp_ad1_onset(PHONE* wstart, PHONE* endp)
    if (lsp == wstart && isonset(phone))
       goto at_word_start;
    prev = PREV(lsp);
-   if ((phone == LA_R || phone == LA_L)
+   if ((phone == E_R || phone == E_L)
       && isrlonset(prev->p_phone))
    {
-      if (prev->p_phone == LA_P && prev != wstart && l_sp_ad1_sonset(prev))
+      if (prev->p_phone == E_P && prev != wstart && l_sp_ad1_sonset(prev))
 	  { 
 	 	prev = PREV(prev);         /* spr, spl */
 	  }
       /* SYLRULE(prev, endp, "lateral cluster onset"); */
       return (prev);
    }
-   if (phone == LA_R
+   if (phone == E_R
       && isronset(prev->p_phone))
    {
-      if (prev->p_phone == LA_T && l_sp_ad1_sonset(prev))
+      if (prev->p_phone == E_T && l_sp_ad1_sonset(prev))
 	 	prev = PREV(prev);         /* str, stl */
       SYLRULE(prev, endp, "[.r] cluster onset");
       lsp = prev;
@@ -801,10 +799,10 @@ static PHONE * l_sp_ad1_onset(PHONE* wstart, PHONE* endp)
    }
    if (isonset(phone))
    {
-      if ((phone == LA_P
-	 || phone == LA_T
-	 || phone == LA_K
-	 || phone == LA_M)            /* smoking */
+      if ((phone == E_P
+	 || phone == E_T
+	 || phone == E_K
+	 || phone == E_M)            /* smoking */
 	 && l_sp_ad1_sonset(lsp))
 	 lsp = prev;            /* sp, st, sk   */
       at_word_start:
@@ -818,7 +816,7 @@ static PHONE * l_sp_ad1_onset(PHONE* wstart, PHONE* endp)
     * Scan off any junk (stress marks and dictionary razzamatazz.
     */
    while (lsp != wstart
-      && lsp->p_phone >= LA_TOT_ALLOPHONES)
+      && lsp->p_phone >= TOT_ALLOPHONES)
    {
       SYLRULE(lsp, endp, "scanning off junk");
       lsp = PREV(lsp);
@@ -840,7 +838,7 @@ static PHONE * l_sp_ad1_onset(PHONE* wstart, PHONE* endp)
  */
 static int l_sp_ad1_sonset(PHONE *lsp)
 {
-   volatile  int temp = 0;
+   volatile  int temp,temp1;
 
    
    lsp = lsp->p_bp;
@@ -857,15 +855,16 @@ static int l_sp_ad1_sonset(PHONE *lsp)
    if (lsp == NULL || PREV(lsp) == NULL || PREV(PREV(lsp)) == NULL)
        return (FALSE);
 
-   if ((lsp->p_phone) == LA_S
-	  && (temp  != LA_T) //EAB 11/16/98 ST is NOT a legal onset cluster in Spanish BATS 794
-	  && (temp  != LA_P) //EAB 11/16/98 ST is NOT a legal onset cluster in Spanish BATS 794
-      && !(temp = PREV(PREV(lsp))->p_phone) != LA_N
+   if ((lsp->p_phone) == E_S
+	  && (temp  != E_T) //EAB 11/16/98 ST is NOT a legal onset cluster in Spanish BATS 794
+	  && (temp  != E_P) //EAB 11/16/98 ST is NOT a legal onset cluster in Spanish BATS 794
+      && !(temp = PREV(PREV(lsp))->p_phone) != E_N
       && !isvowel(temp))
       return (TRUE);
    return (FALSE);
 }
- 
+
+ 
 /*
  *      Function Name: l_sp_ad1_wordstart()      
  *
@@ -891,16 +890,16 @@ static PHONE * l_sp_ad1_wordstart(PLTS_T pLts_t, PHONE * wstart, PHONE * endp)
    phone = endp->p_phone;
    switch (wstart->p_phone)
    {
-      case LA_P:
-	 	if (phone == LA_S)
+      case E_P:
+	 	if (phone == E_S)
 	    	goto do_delete;
 	 	break;
-      case LA_G:
-	 	if (phone == LA_N)
+      case E_G:
+	 	if (phone == E_N)
 	    	goto do_delete;
 	 	break;
-      case LA_M:
-	 	if (phone == LA_N)
+      case E_M:
+	 	if (phone == E_N)
 	    {
 	    	do_delete:   wstart->p_phone = phone;
 	    	wstart->p_flag = endp->p_flag;
@@ -990,8 +989,8 @@ void l_sp_ad1_stress(PHONE * wstart, PHONE * wend, int syllcount)
    /*
     * This hack gives final stress to "jai alai"
     */
-   if (lsp->p_phone == LA_I
-      && !lts_isbound(lsp)
+   if (lsp->p_phone == E_I
+      && !isbound(lsp)
       && isvowel(PREV(lsp)->p_phone))
    {
       STRRULE(PREV(lsp), wend, "[+vowel] i # (jai alai) hack");
@@ -1002,7 +1001,7 @@ void l_sp_ad1_stress(PHONE * wstart, PHONE * wend, int syllcount)
       STRRULE(wstart, wend, "word ends in vowel, stress penultimate");
       goto mark_penultimate;
    }
-   if ((lsp->p_phone == LA_S || lsp->p_phone == LA_N)
+   if ((lsp->p_phone == E_S || lsp->p_phone == E_N)
       && isvowel(PREV(lsp)->p_phone))
    {
       STRRULE(wstart, wend, "ends in Vowel {s, n}, stress penultimate");
@@ -1016,7 +1015,7 @@ void l_sp_ad1_stress(PHONE * wstart, PHONE * wend, int syllcount)
    mark_penultimate:
    while (lsp != wstart)
    {
-      if (lts_isbound(lsp))
+      if (isbound(lsp))
 	 		goto found_penultimate;
       lsp = PREV(lsp);
    }

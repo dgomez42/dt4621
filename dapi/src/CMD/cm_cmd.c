@@ -1,18 +1,18 @@
  /*
  ***********************************************************************
  *
- *                           Copyright ©
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
- *	  Copyright © 2000 Force Computers, Inc., a Solectron company. All rights reserved.
+ *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -36,17 +36,11 @@
  *	0005	SIK 	09/09/1996		Fixed printf statement on cm_cmd_error_comm().
  *  0006    GL      11/06/1997      for BATS#345 write to file for [:error text] command
  *  0007	MFG		03/20/1998		BATS#628 fixed command crash when no argumant is passed	
- *  0008    ETT     10/05/1998      added linux code	
+ *  0008    ETT     10/05/1998         added linux code	
  *  0009	ETT		11/04/1998		for BATS#345 open close log.txt in cm_cmd_error_comm
  *									so that we can use [:error text] outside of [:log text on]
  *	0010	MGS		11/19/1998		BATS #812 fixed say-letter mode extra spaces
- *  0011	MGS		04/13/2000		Changes for integrated phoneme set 
-
- *  0012	EAB 	4/18/00			Added a comment.
- *  0013	NAL		5/23/00			typecast some variables (warning removal)
- *  0014	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- *  0015	CAB		10/13/2000		Fixed copyright
- *	0016	MGS		02/08/2001		Fixed linux complier/environment issue
+ *
  */
 
 #include "cm_def.h"
@@ -83,7 +77,7 @@ void print_decimal(int i)
 #endif
 
 
-/*
+/*
  *      Function Name: cm_cmd_match_comm()      
  *
  *      Description: used to isolate a single matching command that
@@ -104,7 +98,7 @@ void cm_cmd_match_comm(LPTTS_HANDLE_T phTTS, unsigned int c)
 	int		temp;
 	int     save_matches, save_index;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
-	//PKSD_T pKsd_t = phTTS->pKernelShareData;
+	PKSD_T pKsd_t = phTTS->pKernelShareData;
 
 #ifdef DEBUGPARS
 	printf("CMD_PARS: cm_cmd_match_comm:\n");
@@ -266,7 +260,7 @@ void cm_cmd_match_comm(LPTTS_HANDLE_T phTTS, unsigned int c)
 	}
 }
 
-/*
+/*
  *      Function Name: cm_cmd_do_command()      
  *
  *      Description: execute a command ... fill in all the default parameters that were
@@ -285,7 +279,7 @@ void cm_cmd_do_command(LPTTS_HANDLE_T phTTS, unsigned int new_state)
 {
 	int err_value;
 	PCMD_T pCmd_t = phTTS->pCMDThreadData;
-	//PKSD_T pKsd_t = phTTS->pKernelShareData;
+	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	
 #ifdef DEBUGPARS
 	printf("CMD_PARS: cm_cmd_do_command:\n");
@@ -359,8 +353,8 @@ void cm_cmd_build_param(LPTTS_HANDLE_T phTTS, unsigned int c)
 	int i,j;
 #endif
 	int temp;
-	PCMD_T pCmd_t = phTTS->pCMDThreadData;
-	//PKSD_T pKsd_t = phTTS->pKernelShareData;
+   	PCMD_T pCmd_t = phTTS->pCMDThreadData;
+	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	/*
 	 *  first, if we get here and there are no more parameters needed ...
 	 */
@@ -519,10 +513,10 @@ void cm_cmd_build_param(LPTTS_HANDLE_T phTTS, unsigned int c)
 			if(pCmd_t->p_count == 1 && c == '-')
 			{   
 				/* 
-				 * a minus is found; set pCmd_t->cmd_p_flag to TRUE to signal
+				 * a minus is found; set pCmd_t->p_flag to TRUE to signal
 				 * that the value of the phonemic info. should be negated. 
 				 */
-				pCmd_t->cmd_p_flag = TRUE;
+				pCmd_t->p_flag = TRUE;
 			}
 			else 
 			{
@@ -572,7 +566,7 @@ void cm_cmd_build_param(LPTTS_HANDLE_T phTTS, unsigned int c)
 				pCmd_t->pString[pCmd_t->param_index] = &(pCmd_t->string_buff[pCmd_t->next_char]);                               
 				pCmd_t->string_buff[pCmd_t->next_char & STRING_MASK] = 0;
 			}
-			if(pCmd_t->q_flag && c != (unsigned int)pCmd_t->q_flag) // NAL warning removal
+			if(pCmd_t->q_flag && c != pCmd_t->q_flag)
 			{
 				pCmd_t->string_buff[pCmd_t->next_char++ & STRING_MASK] = c;
 				pCmd_t->string_buff[pCmd_t->next_char & STRING_MASK] = 0;
@@ -598,20 +592,14 @@ void cm_cmd_build_param(LPTTS_HANDLE_T phTTS, unsigned int c)
 		}       /* End switch (FORMAT_PARAM) */
 
 	/*
-	 *  now, pCmd_t->cmd_p_flag may be set to cause a negation, if so do it ...
+	 *  now, pCmd_t->p_flag may be set to cause a negation, if so do it ...
 	 */
 
-	if(pCmd_t->cmd_p_flag == TRUE)
+	if(pCmd_t->p_flag == TRUE)
 	{
 	    /* why we assign "sign" to a unsigned int ???  GL 4/3/1996 */
-		/* The reason is that although it's declared an unsinged int it is
-		really a signed int masquerading as an unsigned int and doind this 
-		creates the correct value IF it really had been a signed int
-		EAB 3/3/00 */
-		CURR_PARAM = -(int)CURR_PARAM; // NAL warning removal
-		
+		CURR_PARAM = -CURR_PARAM;
     }
-
 	/*
 	 *  if we have taken in something, bump the indexes and reset the
 	 *  counts ...
@@ -636,7 +624,7 @@ void cm_cmd_build_param(LPTTS_HANDLE_T phTTS, unsigned int c)
 		pCmd_t->param_index += 1;
 	}
 	pCmd_t->p_count = 0;
-	pCmd_t->cmd_p_flag = 0;
+	pCmd_t->p_flag = 0;
 
 
 	/*
@@ -754,12 +742,9 @@ void cm_cmd_reset_comm(PCMD_T pCmd_t, unsigned int state)
 	}
 	pCmd_t->next_char = 0;
 	pCmd_t->param_index = 0;
-	pCmd_t->cmd_p_flag = 0;
+	pCmd_t->p_flag = 0;
 	pCmd_t->q_flag = 0;
 	pCmd_t->p_count = 0;
-	pCmd_t->international_flag=-1;
-	pCmd_t->international_temp=0;
-	pCmd_t->international_phon_lang=-1;
 }
 /*
  *      Function Name: cm_cmd_error_comm()      

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright (c)                              
- *    Copyright © 2000-2001 Force Computers, Inc. A Solectron Company. All rights reserved.        
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
  *    This software is proprietary to and embodies the confidential     
- *    technology of Force Computers Incorporated and other parties.    
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an        
+ *    only pursuant to a valid written license from Digital or an        
  *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
@@ -35,19 +34,12 @@
  * 03	GL		10/23/1996	remove the unused index mark handling code.
  * 04	GL      09/24/1997  BATS#470  Add LDS debug switch 
  * 05	GL      07/30/1998  BATS#729  fix "ezittern" double consonant marking problem. 
- * 006	MGS		04/13/2000	Changes for integrated phoneme set 
- * 007 	CAB		10/18/2000	Changed copyright info
- * 008	MGS		03/13/2001	Fixed adding a + to a rule
- * 009	CAB		03/16/2001 	Changed copyright again.
  */
 
 
 #define WGMRK 	8
 #define MAXBUCH 50	
 #define UMLMRK 	16
-
-extern ls_rule_show_phone(PHONE *, PHONE *, char *); // NAL warning removal
-extern int ls_adju_is_cons(PHONE *); 				 // NAL warning removal
 
 
 /*
@@ -104,7 +96,7 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
 		gp2 = gp1;
 		if (lch>='a' && lch<='z')
 		{
-                        if (ls_rule_add_graph(pLts_t,gp1, lch-'a'+GGA,0) != FALSE)
+                        if (ls_rule_add_graph(pLts_t,gp1, lch-'a'+GGA) != FALSE)
 				++gp1;
 		} 
 		else 
@@ -113,31 +105,47 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
 			switch (lch)
             {
 				case '\'': 
-                    if (ls_rule_add_graph(pLts_t,gp1, GGQUOTE,0) != FALSE)
+                    if (ls_rule_add_graph(pLts_t,gp1, GGQUOTE) != FALSE)
 						++gp1;
                     break;                        
 		       	case 228: /* for ä */
 				case -28:
-					if (ls_rule_add_graph(pLts_t, gp1, GGAx,0) != FALSE)
+					if (ls_rule_add_graph(pLts_t, gp1, GGAx) != FALSE)
 				  	++gp1;
 					break;
 				case 246: /* for ö */
 				case -10:
-					if (ls_rule_add_graph(pLts_t, gp1, GGOx,0) != FALSE)
+					if (ls_rule_add_graph(pLts_t, gp1, GGOx) != FALSE)
 					++gp1;
 					break;
 		    	case 252: /* for ü */
 				case -4:
-					if (ls_rule_add_graph(pLts_t, gp1, GGUx,0) != FALSE)
+					if (ls_rule_add_graph(pLts_t, gp1, GGUx) != FALSE)
 				    ++gp1;
 					break;
 		    	case 223: /* for ß */
 		      	case -33:
-					if (ls_rule_add_graph(pLts_t, gp1, GGSx,0) != FALSE)
+					if (ls_rule_add_graph(pLts_t, gp1, GGSx) != FALSE)
 				   	++gp1;
 					break;       
 			}
 		}
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+		pp1 = llp->l_ip;		/* Append index list	*/
+		if (pp1 != NULL) 
+		{
+			pp2 = gp2->g_ip;
+			if (pp2 == NULL)
+				gp2->g_ip = pp1;
+			else 
+			{
+				while (pp2->p_ip != NULL)
+					pp2 = pp2->p_ip;
+				pp2->p_ip = pp1;
+			}
+		}
+#endif
 		++llp;
 	}
 
@@ -164,6 +172,17 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
 		while (gp1 != gp2) 
 		{
 			--gp1;
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+			if ((pp2=gp1->g_ip) != NULL) 
+			{
+				pp3 = pp2;
+				while (pp3->p_ip != NULL)
+					pp3 = pp3->p_ip;
+				pp3->p_ip = pp1;
+				pp1 = pp2;
+			}
+#endif
 		}
 		if (pLts_t->rpart != 0) 
 		{
@@ -172,12 +191,12 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
                 while ((g=btabb(pLts_t->rpart++)) != GGEOS) 
 				{
 					if (gp1 < &(pLts_t->graph[NGWORD-1])
-					&& ls_rule_add_graph(pLts_t,gp1, g,1) != FALSE)
+					&& ls_rule_add_graph(pLts_t,gp1, g) != FALSE)
 						++gp1;
 				}
-                //gp1->g_graph = GGEOS;
-                //gp1->g_feats = feats[GGEOS];
-				//gp1->g_ip    = NULL;
+                gp1->g_graph = GGEOS;
+                gp1->g_feats = feats[GGEOS];
+				gp1->g_ip    = NULL;
 			} 
 			else
 			{
@@ -246,6 +265,14 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
 						break;
 				} /* switch (g) */
 					
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+				if (pp1 != NULL) 
+				{
+					pLts_t->phead.p_fp->p_ip = pp1;
+					pp1 = NULL;
+				}
+#endif
 			}	/*	while ((g=btabb(pLts_t->rpart++)) != SIL)  */
 
 			if (rsflag != FALSE)
@@ -282,6 +309,18 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
 		 * "e" on the end of a word).
 		 */
 
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+		if (pp1 != NULL) 
+		{
+			pp2 = pLts_t->phead.p_fp;
+			pp3 = pp2->p_ip;
+			pp2->p_ip = pp1;
+			while (pp1->p_ip != NULL)
+				pp1 = pp1->p_ip;
+			pp1->p_ip = pp3;
+		}
+#endif
 	}	/*	while (gp1 != &pLts_t->graph[0]) */
 	ls_rule_show_phone(pLts_t->phead.p_fp, &pLts_t->phead, "lts");
 
@@ -309,8 +348,6 @@ void ls_rule_lts(LPTTS_HANDLE_T phTTS,LETTER *llp, LETTER *rlp,int def_lang, int
 	}
 
     ls_rule_delete_geminate_pairs(pLts_t);
-    ls_rule_show_phone(pLts_t->phead.p_fp, pLts_t->phead.p_bp, "delete_gem_pairs");
-
     pstype = SPRI;                          /* Use primary stress.  */
     pp1 = pLts_t->phead.p_fp;
     while (pp1 != &pLts_t->phead) 
@@ -396,8 +433,36 @@ void ls_rule_lts_out(LPTTS_HANDLE_T phTTS)
 			s = SUN;
 		}
 		ls_util_send_phone(phTTS,pp1->p_sphone);
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+		pp2 = pp1->p_ip;
+		while (pp2 != NULL) 
+		{
+			buf[0] = (2<<PSNEXTRA) + pp2->p_itype;
+			buf[1] = pp2->p_value;
+			buf[2] = pp2->p_iret;
+			ls_util_write_pipe(pKsd_t,&buf[0], 3);
+			pp3 = pp2->p_ip;
+			ls_rule_phone_free(pLts_t,pp2);
+			pp2 = pp3;
+		}
+#endif
 		pp1 = pp1->p_fp;
 	}
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+	pp1 = pLts_t->phead.p_ip;
+	while (pp1 != NULL) 
+	{
+		buf[0] = (2<<PSNEXTRA) + pp1->p_itype;
+		buf[1] = pp1->p_value;
+		buf[2] = pp1->p_iret;
+		ls_util_write_pipe(pKsd_t,&buf[0], 3);
+		pp2 = pp1->p_ip;
+		ls_rule_phone_free(pLts_t,pp1);
+		pp1 = pp2;
+	}
+#endif
 	pp1 = pLts_t->phead.p_fp;
 	while (pp1 != &pLts_t->phead) 
 	{
@@ -455,22 +520,15 @@ void ls_rule_delete_geminate_pairs(PLTS_T pLts_t)
 			if (ph1==ph2 && ls_adju_is_cons(pp1)!=FALSE)
 			{
 				/* GL 07/30/98, BATS#729 add double consonant marking */
-				if (ph2 == GR_F || ph2 == GR_L || ph2 == GR_M || ph2 == GR_N || ph2 == GR_P || ph2 == GR_T)
+				if (ph2 == F || ph2 == L || ph2 == M || ph2 == N || ph2 == P || ph2 == T)
 				{
 					pp1->p_bp->p_sphone = DOUBLCONS;
 					pp1->p_bp->p_iret = DOUBLCONS;
 				}
 				else
 				{
-					//if (ph1 == GR_TS)
-					//{
-				//		pp1 = pp1->p_fp;
-				//	}
-				//	else
-					{
-						ls_adju_delgemphone(pLts_t, pp1, pp1->p_sphone);
-						pp1 = pp1->p_fp;
-					}
+					ls_adju_delgemphone(pLts_t, pp1, pp1->p_sphone);
+					pp1 = pp1->p_fp;
 				}
 				continue;
 			}
@@ -754,14 +812,11 @@ GRAPH	*ls_rule_env_match(PLTS_T pLts_t,signed int ep1, GRAPH *gp, int d)
  *      Comments:
  *
  */
-int ls_rule_add_graph(PLTS_T pLts_t, struct GRAPH_struct *gp, int g, int insert)
+int ls_rule_add_graph(PLTS_T pLts_t, struct GRAPH_struct *gp, int g)
 {
 	int     g1;
 	PHONE   *pp;
 	int     value;
-	struct GRAPH_struct *ep1;
-	struct GRAPH_struct *ep2;
-	struct GRAPH_struct *ep3;
 
 	/* German: remove GU for German */
 	if (ls_util_is_vowel(g) != FALSE        /* If a vowel           */
@@ -771,32 +826,23 @@ int ls_rule_add_graph(PLTS_T pLts_t, struct GRAPH_struct *gp, int g, int insert)
 	{           							/* or "QU"              */
 		--gp; 
 		(gp-1)->g_graph = GGQU;
+/* GL 10/23/1996, remove unused index handling code */
+#if 0
+		if (gp->g_ip != NULL)
+		{
+			if ((pp=(gp-1)->g_ip) == NULL)
+				(gp-1)->g_ip = gp->g_ip;
+			else
+			{
+				while (pp->p_ip != NULL)
+					pp = pp->p_ip;
+				pp->p_ip = gp->g_ip;
+			}
+		}
+#endif
 		value = FALSE;
 	} else
 		value = TRUE;
-
-	ep1=gp;
-	ep2=gp;
-
-	if (insert)
-	{
-		while (ep1->g_graph!=GGEOS)
-		{
-			ep1++;
-		}
-		while (ep1!=ep2)
-		{
-			ep3=ep1+1;
-			ep3->g_graph=ep1->g_graph;
-			ep3->g_feats=ep1->g_feats;
-			ep3->g_ip=ep1->g_ip;
-			ep1--;
-		}
-		ep3=ep1+1;
-		ep3->g_graph=ep1->g_graph;
-		ep3->g_feats=ep1->g_feats;
-		ep3->g_ip=ep1->g_ip;
-	}
 
 	gp->g_graph = g;
 	gp->g_ip = NULL;

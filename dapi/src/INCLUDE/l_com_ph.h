@@ -1,20 +1,19 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©
- *    Copyright © 2000 Force Computers Inc., a Solectron company. All rights reserved.                                                               
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
- *
+ *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                              
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:	l_com_ph.h
@@ -31,11 +30,7 @@
  * ---	-----	-----------		---------------------------------------
  * 001	MGS		02/08/1996		Moved com_phon.h to l_com_ph.h    
  * 002	GL		11/17/1997		add LINKRWORD for UK English    
- * 003	GL		06/29/1998		BATS#702 add DOUBLCONS for German    
- * 004	MGS		03/20/2000		Removed #ifdefs from LINKRWORD and DOUBLCONS 
- *								and changed the vaules to not conflict
- * 005	MGS		04/13/2000		Changes for integrated phoneme set 
- * 006 	CAB		10/16/00		Changed copyright info
+ * 003	GL		06/29/1998		BATS#702 add	DOUBLCONS for German    
  * 
  */
  
@@ -63,14 +58,15 @@
 #define	EXCLAIM			(100+18)		/* End of exclamatory sentence!	*/
 #define	NEW_PARAGRAPH	(100+19)		/* Explicit new paragraph	*/
 #define	SPECIALWORD		(100+20)    	/* Special word in citation mode */
-#define	LINKRWORD		(100+21)    	/* Linked R in UK */
-#define	DOUBLCONS		(100+22)    	/* For double consonant marker */
 
-#define MAXI_PHONES		57				/* maximum phoneme code used in cm_copt.*/
-
-#ifndef PHO_SYM_TOT
-#define PHO_SYM_TOT		(100+23)
+#ifdef ENGLISH_UK
+#define	LINKRWORD		(100+21)    	/* Special word in citation mode */
 #endif
 
+#ifdef GERMAN
+#define	DOUBLCONS		(100+21)    	/* For double consonant marker */
+#endif
+
+#define MAXI_PHONES		57				/* maximum phoneme code used in cm_copt.*/
 #endif /* ifndef LCOMPHH */
 

@@ -1,11 +1,10 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
- * 	  Copyright (c)        1984                    by Dennis H. Klatt
- * 	  Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.
+ * Copyright (c)        1984                    by Dennis H. Klatt
+ * Copyright (c) 1984 Digital Equipment Corporation, Maynard, Mass.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -13,9 +12,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -28,51 +27,49 @@
  *
  ***********************************************************************
  *    Revision History:
- *   001	1-Sep-84 	DK  	Initial creation
- *   002 	17-Jan-85 	DK  	Add "multi-pulse" excitation
- *		                    	(currently disabled).
- *   003 	19-Feb-85 	DK  	New Code: Change meaning of TILT to
- *                    			"spread glottis".
- *   004 	10-Mar-85 	DK  	Reorganize to look more like code used on chip.
- *   005 	16-Apr-85 	DK  	Set R6PB = -3728, R6PC = -851
- *                    			( F = 4900, BW = 2500 )
- *   006 	30-Apr-85 	DK  	Boost gain in cascade F1 to better avoid limit
- *                    			cycles. Try new random number generator.
- *   007 	13-Jul-85 	DK  	Do not modulate breathiness noise, make glottal
- *                    			closure occur at end of a period, --> T0
- *                    			continuous when NOPEN changes, fix lptilt()
- *                    			(MAJOR ERROR), also delete spdef par TILToff.
- *   008 	15-Jul-85 	DK  	TEMPORARY CHANGES FOR FIGURE GENERATION.
- *                    			see SHOW_VOICING.
- *   009 	22-Jul-85 	DK  	Add print statements for comparison with SPC
- *                    			code.
- *   010 	24-Jul-85 	DK  	Add small constant to output to avoid sign-bit
- *                    			noise. Use new variable "AVlind" to delay
- *                    			change in AV.
- *   011 	29-Jul-85 	DK  	Make sure R1ca does not overflow alotted bits.
- *   012 	10-Oct-92 	BH  	Clearly separated comments from code and
- *                    			added a consistent indentation style.
- *                    			Removed the changes added in 8 (SHOW_VOICING).
- *                    			Added in-line functions for filtering. The new
- *                    			functions are:
- *                    			TWO_ZERO_FILTER and TWO_POLE_FILTER.
- *                    			Set f6p and b6p to get the correct values for
- *                    			p6_a1 and p6_a2.
- *   013 	11-Feb-93 	BH  	Re-wrote to use floating point. The nasal
- *                    			anti-resonator and the nasal resonator were
- *                    			merged into one biquadratic filter. All filters
- *                    			are now in-line macros defined in include file
- *                    			"mfilter.h". Filter gains have been combined
- *                    			and/or moved around. There are a lot of
- *                    			gain multipliers which are only needed to stay
- *                    			compatible with the integer Vocal Tract Model
- *                    			driver code.
- *  014 	11-Mar-80 	??  	Modified version of synthesizer described in
- *								J. Acoust. Soc. Am., Mar. 1980. -- new voicing
- *								source.
- *  015		03-Apr-95 	CJL		File was fvtm.c. Is now vtm_f.c
- *  016		4/7/99 		eab		Modified SP_ for universal phonemes
- *  017		10/16/00	cab		Fixed copyrigjht info and formatted comment section.
+ *   1.  1-Sep-84 DK  Initial creation
+ *   2. 17-Jan-85 DK  Add "multi-pulse" excitation
+ *                    (currently disabled).
+ *   3. 19-Feb-85 DK  New Code: Change meaning of TILT to
+ *                    "spread glottis".
+ *   4. 10-Mar-85 DK  Reorganize to look more like code used on chip.
+ *   5. 16-Apr-85 DK  Set R6PB = -3728, R6PC = -851
+ *                    ( F = 4900, BW = 2500 )
+ *   6. 30-Apr-85 DK  Boost gain in cascade F1 to better avoid limit
+ *                    cycles. Try new random number generator.
+ *   7. 13-Jul-85 DK  Do not modulate breathiness noise, make glottal
+ *                    closure occur at end of a period, --> T0
+ *                    continuous when NOPEN changes, fix lptilt()
+ *                    (MAJOR ERROR), also delete spdef par TILToff.
+ *   8. 15-Jul-85 DK  TEMPORARY CHANGES FOR FIGURE GENERATION.
+ *                    see SHOW_VOICING.
+ *   9. 22-Jul-85 DK  Add print statements for comparison with SPC
+ *                    code.
+ *  10. 24-Jul-85 DK  Add small constant to output to avoid sign-bit
+ *                    noise. Use new variable "AVlind" to delay
+ *                    change in AV.
+ *  11. 29-Jul-85 DK  Make sure R1ca does not overflow alotted bits.
+ *  12. 10-Oct-92 BH  Clearly separated comments from code and
+ *                    added a consistent indentation style.
+ *                    Removed the changes added in 8 (SHOW_VOICING).
+ *                    Added in-line functions for filtering. The new
+ *                    functions are:
+ *                    TWO_ZERO_FILTER and TWO_POLE_FILTER.
+ *                    Set f6p and b6p to get the correct values for
+ *                    p6_a1 and p6_a2.
+ *  13. 11-Feb-93 BH  Re-wrote to use floating point. The nasal
+ *                    anti-resonator and the nasal resonator were
+ *                    merged into one biquadratic filter. All filters
+ *                    are now in-line macros defined in include file
+ *                    "mfilter.h". Filter gains have been combined
+ *                    and/or moved around. There are a lot of
+ *                    gain multipliers which are only needed to stay
+ *                    compatible with the integer Vocal Tract Model
+ *                    driver code.
+ *  14. 11-Mar-80 ??  Modified version of synthesizer described in
+ *						J. Acoust. Soc. Am., Mar. 1980. -- new voicing
+ *						source.
+ *  15. 03-Apr-95 CJL File was fvtm.c. Is now vtm_f.c
  */
 
 /**********************************************************************/
@@ -85,8 +82,7 @@
 #include "vtm_fp.h"
 #include "vtm_fdef.h"
 #include "vfport.h"
-//#include "vfphdefs.h"
-#include "ph_defs.h"
+#include "vfphdefs.h"
 #include "vtm_f.h"       /*  Variables used by the vocal tract model   */
 #include "vtmtabf.h"     /*  Tables used by the vocal tract model      */
 #include "vfmfiltr.h"    /*  Filters Macros                            */
@@ -680,7 +676,7 @@ void speech_waveform_generator()
 
 void read_speaker_definition()
 {
-  static SPD_CHIP * pSpeakerDefinition;
+  static SP_CHIP * pSpeakerDefinition;
   static int iDeltaGainInDB;
 
   /********************************************************************/
@@ -727,7 +723,7 @@ void read_speaker_definition()
   static FLTPNT_T Radius;
   static FLTPNT_T Temp;
 
-  pSpeakerDefinition = (SPD_CHIP *)&parambuff[1];
+  pSpeakerDefinition = (SP_CHIP *)&parambuff[1];
 
   /********************************************************************/
   /*  Constants used in Random number generation and noise filtering. */
@@ -948,7 +944,7 @@ void read_speaker_definition()
   /*                                                                  */
   /********************************************************************/
 
-  PartialCascadePathGain = 4264.0 * c1_gain * c2_gain * c3_gain
+  PartialCascadePathGain = 11264.0 * c1_gain * c2_gain * c3_gain
     * c4_b0 * c5_b0 * NasalResonator_b0;
 
   /********************************************************************/

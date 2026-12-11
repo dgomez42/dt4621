@@ -2,8 +2,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -12,9 +11,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -31,16 +30,14 @@
  *
  *	Rev	Who		Date    	Description
  *	---	-----	-----------	-----------------------------------------------
- *	001	SIK		10/10/1996	Add VOCAL #ifndef switch to support the VOCAL build 
- *	002	GL		10/22/1997	Add NWSNOAA #ifdef switch to support the NWSNOAA build 
+ *  001 SIK		10/10/96	Add VOCAL #ifndef switch to support the VOCAL build 
+ *  002 GL		10/22/97	Add NWSNOAA #ifdef switch to support the NWSNOAA build 
  *	003	MGS		03/12/1998	Added code for the new binary parser
- *	004	CJL     03/18/1998    Removed specific path for dectalkf.h.
- *	005	MGS		06/08/1998  Added code for German Compound Nouns
- *	006	MGS     06/11/1998  removed german compound noun tables from all MSDOS builds
- *							The dummy table is used instead
- *	007	MGS		07/02/1998  changed dummy file to comp_dum.h
- *	008	MGS		01/09/2001	Fixed NWSNOAA builds with GERMAN_COMPOUND_NOUNS
- *	009	CAB		01/19/2001	Fixed copyright info
+ *  004 CJL     03/18/98    Removed specific path for dectalkf.h.
+ *  005	MGS	06/08/1998  Added code for German Compound Nouns
+ *  006 MGS     06/11/1998  removed german compound noun tables from all MSDOS builds
+ *			    The dummy table is used instead
+ *  007 MGS	07/02/1998  changed dummy file to comp_dum.h
  *
  */
 
@@ -53,9 +50,6 @@
 
 #ifdef NEW_BINARY_PARSER
 #ifdef NWSNOAA
-#ifdef GERMAN_COMPOUND_NOUNS
-#include "comp_dum.h"
-#endif //GERMAN_COMPOUND_NOUNS
 #include 	"par_nws1.h"
 #else  // NWSNOAA
 #ifdef GERMAN_COMPOUND_NOUNS

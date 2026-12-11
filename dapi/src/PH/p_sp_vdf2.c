@@ -1,8 +1,7 @@
 /*   
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -66,28 +65,26 @@
  * 0017 DK		03/25/1988     	Replace FT by FL (f0flutter in % of max)
  * 0018	MGS		06/04/1996 		Added 8 kHz speaker definitions
  * 0019 EDB		11/13/1996		increase voice volume.
- * 0020 EDB 	12/10/1996		Many changes...
+ * 0020 EDB 	        12/10/1996		Many changes...
  * 0021 EDB		01/10/1997		data change in two places.
  * 0022 NCS     01/17/1997      Fixed broken compile time error -- commas.
  * 0023 EAB		02/14/1997		Trung and I tuned gains for demo release
  * 0024 TQL		02/20/1997		Tuned the gains for code freeze.
  * 0025 TQL		03/17/1997		Tuned the gains for code freeze.
  * 0026 TQL		05/08/1997		Tuned the gains for code freeze.
- * 0027 MGS     02/17/1998      Tuned to fix Ursula overload.
+ * 0027 MGS             02/17/1998              Tuned to fix Ursula overload.
  * 0028 JAW     04/27/1998      Added default glottal speeds.
- * 0029 EAB		07/08/1998		Temporarily increse sm as a result of tilt problems and changes
-								long term fix is first a better tilt filter-working the issue with TOM
-								ALso FL is really FT and had to be adjusted....
- * 0030 EAB 	07/20/1998     	Copied from p_sp_vdf1.c after merge with _LA
- * 0031 EAB		09/24/1998     	Prelim tuned for ginger
- * 0032 EAB		09/30/1998     	EAB changed
- * 0033 EAB 	10/16/1998 		EAB TUned voices dor new release except NOT 8KHZ yet!!!
- * 0034 EAB 	10/26/1998 		Careful release tuning of 10khz voices 
- * 0035 EAB 	10/29/1998 		Adjusted for fact that lowcompute was on
- * 0036	EAB 	10/29/1998 		New refinements
- * 0027 EAB 	11/05/1998 		EAB Refined tunings for 8 and 11 after Jenny's tuning BATS 807
- * 0028 CAB		10/18/2000		Changed copyright info and formatted comment section
- * 0029 EAB		4/4/2001			Reduced smothinees setting ala Bat 961 too "muffled"
+ * 0029 EAB		7/8/98			Temporarily increse sm as a result of tilt problems and changes
+						long term fix is first a better tilt filter-working the issue with TOM
+					ALso FL is really FT and had to be adjusted....
+ * 0030 EAB 	7/20/98     Copied from p_sp_vdf1.c after merge with _LA
+ * 0031 EAB	9/24/98     Prelim tuned for ginger
+ * 0032 EAB	9/30/98     EAB changed
+   0033 EAB 10/16/98 EAB TUned voices dor new release except NOT 8KHZ yet!!!
+   0034 EAB 10/26/98 Careful release tuning of 10khz voices 
+   0035 EAB 10/29/98 Adjusted for fact that lowcompute was on
+   0036	EAB 10/29/98 New refinements
+   0027 EAB 11/05/98 EAB Refined tunings for 8 and 11 after Jenny's tuning BATS 807
  */
 
 /* Perfect Paul */
@@ -95,9 +92,9 @@
 short                   paul_8[SPDEF] =
 {
 	MALE,							   /* SEX = m */
-	10,							   /* SM (smoothness in %, actually spectral tilt offset) */
+	20,							   /* SM (smoothness in %, actually spectral tilt offset) */
 	90,							   /* AS (assertiveness, degree of final f0 fall in % (Was 100) */
-	90,							   /* AP (Average pitch in Hz) */
+	117,							   /* AP (Average pitch in Hz) */
 	100,							   /* PR (pitch range in percent of Paul's range) */
 	0,						           /* BR (breathiness in dB) */
 	70,							   /* RI (was 45,Richness in %, actually nopen is 100-RI % of T0) */
@@ -127,7 +124,7 @@ short                   paul_8[SPDEF] =
 	25,							   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 			   /* GS (glottal speed) */
 
-#ifndef FP_VTM
+#ifndef i386
 	-2 - 43 + 26,					   /* Output gain multiplier  */
 #endif
 };
@@ -138,9 +135,9 @@ short                   paul_8[SPDEF] =
 short                   betty_8[SPDEF] =
 {
 	FEMALE,							   /* SEX = f */
-	40,							       /* SM (smoothness in %, actually spectral tilt offset) (was 52) */
+	70,							       /* SM (smoothness in %, actually spectral tilt offset) (was 52) */
 	35,							       /* AS (assertiveness, degree of final f0 fall in %) (was 35) */
-	170,							   /* AP (Average pitch in Hz) (was 175) */
+	200,							   /* AP (Average pitch in Hz) (was 175) */
 	140,							   /* PR (pitch range in percent of Paul's range) */
 	0,							       /* BR (breathiness in dB) */
 	40,							       /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -170,7 +167,7 @@ short                   betty_8[SPDEF] =
 	20,							   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 			   /* GS (glottal speed) */
 
-#ifndef FP_VTM
+#ifndef i386
 	0 - 35 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -180,9 +177,9 @@ short                   betty_8[SPDEF] =
 short                   harry_8[SPDEF] =
 {
 	MALE,							   /* SEX = m */
-	10,								   /* SM (smoothness in %, actually spectral tilt offset) */
+	28,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	80,								   /* AP (Average pitch in Hz) */
+	94,								   /* AP (Average pitch in Hz) */
 	80,								   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	86,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -211,7 +208,7 @@ short                   harry_8[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-5 - 32 + 23,					   /* Output gain multiplier  */
 #endif
 };
@@ -223,7 +220,7 @@ short                   frank_8[SPDEF] =
 	MALE,							   /* SEX = m */
 	30,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	65,								   /* AS (assertiveness, degree of final f0 fall in % */
-	105,							   /* AP (Average pitch in Hz) */
+	135,							   /* AP (Average pitch in Hz) */
 	90,								   /* PR (pitch range in percent of Paul's range) */
 	30,								   /* BR (breathiness in dB) */
 	40,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -252,7 +249,7 @@ short                   frank_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	4 - 45 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -264,7 +261,7 @@ short                   kit_8[SPDEF] =
 	FEMALE,							   /* SEX = f */
 	50,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	0,								   /* AS (assertiveness, degree of final f0 fall in % */
-	210,							   /* AP (Average pitch in Hz) */
+	230,							   /* AP (Average pitch in Hz) */
 	210,							   /* PR (pitch range in percent of Paul's range) */
 	43,								   /* BR (breathiness in dB) */
 	40,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -293,7 +290,7 @@ short                   kit_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	10 - 32 + 17,					   /* Output gain multiplier  */
 #endif
 };
@@ -305,7 +302,7 @@ short                   ursula_8[SPDEF] =
 	FEMALE,							   /* SEX = f */
 	50,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	210,							   /* AP (Average pitch in Hz) */
+	240,							   /* AP (Average pitch in Hz) */
 	135,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	100,							   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -334,7 +331,7 @@ short                   ursula_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3 - 30 + 15,					   /* Output gain multiplier  */
 #endif
 };
@@ -346,7 +343,7 @@ short                   rita_8[SPDEF] =
 	FEMALE,							   /* SEX = f */
 	40,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	35,								   /* AS (assertiveness, degree of final f0 fall in % */
-	160,							   /* AP (Average pitch in Hz) */
+	96,							   /* AP (Average pitch in Hz) */
 	80,								   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	20,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -375,7 +372,7 @@ short                   rita_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1 - 32 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -385,9 +382,9 @@ short                   rita_8[SPDEF] =
 short                   wendy_8[SPDEF] =
 {
 	FEMALE,							   /* SEX = m */
-	60,							   /* SM (smoothness in %, actually spectral tilt offset) */
+	100,							   /* SM (smoothness in %, actually spectral tilt offset) */
 	50,								   /* AS (assertiveness, degree of final f0 fall in % */
-	180,							   /* AP (Average pitch in Hz) */
+	200,							   /* AP (Average pitch in Hz) */
 	175,							   /* PR (pitch range in percent of Paul's range) */
 	50,								   /* BR (breathiness in dB) */
 	0,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -416,7 +413,7 @@ short                   wendy_8[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	1 - 26 + 18,					   /* Output gain multiplier  */
 #endif
 };
@@ -426,9 +423,9 @@ short                   wendy_8[SPDEF] =
 short                   dennis_8[] =
 {
 	MALE,							   /* SEX = m */
-	10,							   /* SM (smoothness in %, actually spectral tilt offset) */
+	100,							   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	105,							   /* AP (Average pitch in Hz) */
+	110,							   /* AP (Average pitch in Hz) */
 	135,							   /* PR (pitch range in percent of Paul's range) */
 	35,								   /* BR (breathiness in dB) */
 	0,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -457,7 +454,7 @@ short                   dennis_8[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-10 - 22 + 23,					   /* Output gain multiplier  */
 #endif
 };
@@ -470,9 +467,9 @@ short                   paul[SPDEF] =
 
 	
 	MALE,							   /* SEX = m */
-	30,								   /* SM (smoothness in %, actually spectral tilt offset) */
+	80,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	90,       						   /* AP (Average pitch in Hz) */
+	110,       						   /* AP (Average pitch in Hz) */
 	100,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	0,								   /* RI (was 45,Richness in %, actually nopen is 100-RI % of T0) */
@@ -501,7 +498,7 @@ short                   paul[SPDEF] =
 	10,								   /* HR (hat-pattern fundamental frequency rise in Hz, was 18) */
 	25,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 };
@@ -511,9 +508,9 @@ short                   paul[SPDEF] =
 short                   betty[SPDEF] =
 {
 	FEMALE,							   /* SEX = f */
-	50,								   /* SM (smoothness in %, actually spectral tilt offset) (was 52) */
+	60,								   /* SM (smoothness in %, actually spectral tilt offset) (was 52) */
 	45,								   /* AS (assertiveness, degree of final f0 fall in %) (was 35) */
-	170,							   /* AP (Average pitch in Hz) (was 175) */
+	168,							   /* AP (Average pitch in Hz) (was 175) */
 	100,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	40,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -542,7 +539,7 @@ short                   betty[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	20,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
  };
@@ -552,9 +549,9 @@ short                   betty[SPDEF] =
 short                   harry[SPDEF] =
 {
 	MALE,							   /* SEX = m */
-	10,								   /* SM (smoothness in %, actually spectral tilt offset) */
+	50,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	80,								   /* AP (Average pitch in Hz) */
+	94,								   /* AP (Average pitch in Hz) */
 	80,								   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	86,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -583,7 +580,7 @@ short                   harry[SPDEF] =
 	12,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	30,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 };
@@ -597,7 +594,7 @@ short frank[SPDEF] =
 	MALE,							   /* SEX = m */
 	20,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	105,							   /* AP (Average pitch in Hz) */
+	112,							   /* AP (Average pitch in Hz) */
 	106,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	0,								   /* RI (was 45,Richness in %, actually nopen is 100-RI % of T0) */
@@ -626,7 +623,7 @@ short frank[SPDEF] =
 	14,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz, was 32) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 
@@ -639,9 +636,9 @@ short frank[SPDEF] =
 short                   kit[SPDEF] =
 {
 	FEMALE,							   /* SEX = f */
-	50,								   /* SM (smoothness in %, actually spectral tilt offset) */
+	70,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	65,								   /* AS (assertiveness, degree of final f0 fall in % */
-	210,							   /* AP (Average pitch in Hz) */
+	216,							   /* AP (Average pitch in Hz) */
 	160-80,							   /* PR (pitch range in percent of Paul's range) */
 	43-20,								   /* BR (breathiness in dB) */
 	40,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -670,7 +667,7 @@ short                   kit[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-1,								   /* Output gain multiplier  */
 #endif
 };
@@ -680,9 +677,9 @@ short                   kit[SPDEF] =
 short                   ursula[SPDEF] =
 {
 	FEMALE,							   /* SEX = f */
-	30,								   /* SM (smoothness in %, actually spectral tilt offset) */
+	50,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	180,							   /* AP (Average pitch in Hz) */
+	210,							   /* AP (Average pitch in Hz) */
 	85,							   /* PR (pitch range in percent of Paul's range) */
 	0,								   /* BR (breathiness in dB) */
 	80,							   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -711,7 +708,7 @@ short                   ursula[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-4, /* gain multiplier  */
 #endif
 };
@@ -721,9 +718,9 @@ short                   ursula[SPDEF] =
 short                   rita[SPDEF] =
 {
 	FEMALE,							   /* SEX = f */
-	20,								   /* SM (smoothness in %, actually spectral tilt offset) */
+	40,								   /* SM (smoothness in %, actually spectral tilt offset) */
 	35,								   /* AS (assertiveness, degree of final f0 fall in % */
-	160,							   /* AP (Average pitch in Hz) */
+	156,							   /* AP (Average pitch in Hz) */
 	80,								   /* PR (pitch range in percent of Paul's range) */
 	 0,								   /* BR (breathiness in dB) */
 	20,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -752,7 +749,7 @@ short                   rita[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	32,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 };
@@ -762,9 +759,9 @@ short                   rita[SPDEF] =
 short                   wendy[SPDEF] =
 {
 	FEMALE,							   /* SEX = m */
-	35,							   /* SM (smoothness in %, actually spectral tilt offset) */
+	75,							   /* SM (smoothness in %, actually spectral tilt offset) */
 	50,								   /* AS (assertiveness, degree of final f0 fall in % */
-	180,							   /* AP (Average pitch in Hz) */
+	200,							   /* AP (Average pitch in Hz) */
 	100,							   /* PR (pitch range in percent of Paul's range) */
 	50,								   /* BR (breathiness in dB) */
 	0,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -793,7 +790,7 @@ short                   wendy[SPDEF] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	6,								   /* Output gain multiplier  */
 #endif
 };
@@ -803,9 +800,9 @@ short                   wendy[SPDEF] =
 short                   dennis[] =
 {
 	MALE,							   /* SEX = m */
-	20,							   /* SM (smoothness in %, actually spectral tilt offset) */
+	100,							   /* SM (smoothness in %, actually spectral tilt offset) */
 	100,							   /* AS (assertiveness, degree of final f0 fall in % */
-	105,							   /* AP (Average pitch in Hz) */
+	110,							   /* AP (Average pitch in Hz) */
 	135,							   /* PR (pitch range in percent of Paul's range) */
 	35,								   /* BR (breathiness in dB) */
 	0,								   /* RI (Richness in %, actually nopen is 100-RI % of T0) */
@@ -834,7 +831,7 @@ short                   dennis[] =
 	20,								   /* HR (hat-pattern fundamental frequency rise in Hz) */
 	22,								   /* SR (height of max stress-rise impulse of f0 in Hz) */
 	0,                                 /* GS (glottal speed) */
-#ifndef FP_VTM
+#ifndef i386
 	-3,								   /* Output gain multiplier  */
 #endif
 };

@@ -13,17 +13,14 @@
 //
 // 001 MGS 05/07/1998 removed _ from assert for __osf__
 // 002  ETT		10/05/1998      Added Linux code.
-// 003  MFG    2/28/2003 Merged in DECtalk version 5.00 changes
 
 #ifdef _WIN32
-#ifndef UNDER_CE
 #include <assert.h>
 #define dt_abort \
 	{ \
 	assert(1); \
 	}\
 
-#endif
 #endif //WIN32
 
 #if defined (__osf__) || defined (__linux__)

@@ -1,21 +1,20 @@
 /* 
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
- *    Copyright (c) 1985, Digital Equipment Corporation, Maynard, Mass.    
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
+ * 	  Copyright (c) 1985, Digital Equipment Corporation, Maynard, Mass.    
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
  *    Government is subject to restrictions as set forth in subparagraph
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.                                           
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:    ph_data.h
@@ -32,7 +31,7 @@
  *  004 MGS     05/15/1996 		moved PKSD_T typedef to kernel.h
  *	005 MGS		05/31/1996 		started merging spanish
  *	006	EDB		01/10/1997		add "delay_cnt" and move "modulcount" 
- *	007 EAB		04/09/1997		for BATS#346
+ *	007 EAB		04/9/97			for BATS#346
  *                              Added new variable had_hatbegin and had_hatend,
  *  008	GL		04/21/1997		BATS#357  Add the code for __osf__ build 
  *  009	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
@@ -42,33 +41,24 @@
  * 	013 GL		10/22/1997		Change ULONG to "U32"
  *  014 CJL     11/10/1997      Add glide_tot & oddeven.
  *  015 GL      12/12/1997      Add ends_in_r for LINKRWORD support in UK_English
- *	016 EAB		01/10/1998		Added length to f0_command for British Inotnation bats 575
- *	017 EAB		01/22/1998		Added prevtarg0 prevnphon and done for Bats 575 british intonation
- *	018 EAB		03/10/1998		Added new variable tot_enddrop
- *	019 EAB		03/27/1998		Added new variable Word_has_stress
- *	020 EAB		04/27/1998		Added several new varibles related intonation and prosody I expect to use
- *								them in all languages so I haven't ifdef'd them out becuase it would be a
- *								ifndef NWSNOAA which being a single point product it didn't seem worth
- *								adding another ifdef for so few variables
- *  0021 EAB 	07/13/1998		BATS 711 Added number_vowels and increase feature bits array
- *	0022 EAb 	01/25/1999 		Improved UK linkr in phsort code so that ends_in_r no_longer needed
- *  0023 EAB	02/3/1999		Added change from NWSNOAA->NWS_US for multi language NOA
- *								also added openq variable but haven't decided how to ifdef them yet
- *								and variables for Evan Ballaban 
- *	0024 NAL 	01/20/2000		Added extern declarations for the tuned speaker param arrays
- *  0025 eab 	04/07/2000		Removed unused spanish variables
- *  0026 NAL 	06/13/2000		BATS #930 Added val declaration for tuned speaker params 
- *  0027 EAB 	06/28/2000      Unified Phoneme Set Changes 
- *	0028 CHJ 	07/20/2000		Added French
- *  0029 EAB 	9/20/2000		Removed unused variable. Chris found Product and AD different 
- *  0030 CAB	10/18/2000		Fixed copyright info and formatted comment section.
- *  0063 MGS	01/18/2001		Fixed comment error
- *  0062 CAB	01/16/2001		Merged Michel Divay changes for French
+ *	016 EAB		1/10/98			Added length to f0_command for British Inotnation bats 575
+	017 EAB		1/22/98			Added prevtarg0 prevnphon and done for Bats 575 british intonation
+	018 EAB		3/10/98			Added new variable tot_enddrop
+	019 EAB		3/27/98			Added new variable Word_has_stress
+	020 EAB		4/27/98			Added several new varibles related intonation and prosody I expect to use
+								them in all languages so I haven't ifdef'd them out becuase it would be a
+								ifndef NWSNOAA which being a single point product it didn't seem worth
+								adding another ifdef for so few variables
+    0021 EAB 7/13/98 BATS 711		Added number_vowels and increase feature bits array
+	0022 EAb 1/25/99 Improved UK linkr in phsort code so that ends_in_r no_longer needed
+ *
+ *
  */
 
 
 #ifndef _PH_DATA_H
 #define _PH_DATA_H
+
 
 /* MVP : The constant MAX_SPEAKERS should change whenever you add more speakers */
 /* The existing speaker parameters are listed in phvdefi.c .whenever you would  */
@@ -76,7 +66,7 @@
 /* The MAX_SPEAKERS count include one additonal slot to store last speaker params */
 
 #define MAX_SPEAKERS 10                            /* Present number of speakers 9 + last speaker */
-/* Extern declarations for speaker param arrays */
+/* Extern declarartions for speaker param arrays */
 /* All are defined in phvdefi.c */
 extern short            paul_8[SPDEF];
 extern short            betty_8[SPDEF];
@@ -97,35 +87,6 @@ extern short            ursula[SPDEF];
 extern short            rita[SPDEF];
 extern short            wendy[SPDEF];
 extern short            dennis[SPDEF];
-
-extern short            paul_8_tune[SPDEF];
-extern short            betty_8_tune[SPDEF];
-extern short            harry_8_tune[SPDEF];
-extern short            frank_8_tune[SPDEF];
-extern short            kit_8_tune[SPDEF];
-extern short            ursula_8_tune[SPDEF];
-extern short            rita_8_tune[SPDEF];
-extern short            wendy_8_tune[SPDEF];
-extern short            dennis_8_tune[SPDEF];
-
-extern short            paul_tune[SPDEF];
-extern short            betty_tune[SPDEF];
-extern short            harry_tune[SPDEF];
-extern short            frank_tune[SPDEF];
-extern short            kit_tune[SPDEF];
-extern short            ursula_tune[SPDEF];
-extern short            rita_tune[SPDEF];
-extern short            wendy_tune[SPDEF];
-extern short            dennis_tune[SPDEF];
-extern short			val_tune[SPDEF];
-
-extern short *all_begtyp[];
-extern short *all_endtyp[];
-extern short *all_ptram[];
-extern short *all_burdr[];
-extern short *all_plocu[];
-extern short *all_place[];
-extern short *all_featb[];
 
 /***************************************************************************/
 /* MVP : Static variables in PH_SETAR.C FILE ARE GROUPED HERE FOR MI       */
@@ -259,11 +220,6 @@ typedef struct DPH_TAG
 {
 	/* List of vars from old phram.c START */
 	PARAMETER               param[VOICE_PARS - 1];
-#ifdef PH_SWAPDATA   
-	FILE *PHSwapIn;
-	FILE *PHSwapOut;
-	short PHSwapCnt;
-#endif	// PH_SWAPDATA   
 	short                   fvvtran;
 	short                   bvvtran;
 	short                   tvvbacktr;
@@ -278,14 +234,11 @@ typedef struct DPH_TAG
 	short					f0s;
 	short                   f0;
 	short                   parstochip[VOICE_PARS];
-	short					openquo;
-	short					oqtarget;
-	short					oqleadtime;
 	short                   tcum;
 	short                   avglstop;
 	short					avcreek;
 	short					DelayCnt;
-	short					timeref;  /* time reference for rhythm */
+	short					timeref;/* time refernece for rhythm*/
 	short					Speaker_Rhythm;
 	short					tarbas;
 	short					clausetype;
@@ -293,11 +246,9 @@ typedef struct DPH_TAG
 	short					sprate;
 	short                   allophons[NPHON_MAX + SAFETY + 2];
 	U32						allofeats[NPHON_MAX + SAFETY + 2];
-	short                   alloopenq[NPHON_MAX + SAFETY + 2];
 	short                   allodurs[NPHON_MAX + SAFETY + 2];
 	unsigned long		    wordclass[NPHON_MAX + SAFETY + 2];
 	unsigned long			holdwordclass;
-	short					promote_helper_verb;
 	short					prevtargf0; /* EAB in for British */
 	short					done;
 	short					prevnphon; /* EAB in for British */
@@ -314,16 +265,13 @@ typedef struct DPH_TAG
 	/* MGS 10/14/1997 BATS #470 fixed crash due to reset */
 	LPTTS_HANDLE_T		phTTS;
 #endif
-
 	short                   durfon;
 	short                   nallotot;
 	short                   malfem;
-	short		last_lang; //eab for unified phoenemes remeber last alnguage used
-	short					del_av;
-    short                  *p_locus;
-    short                  *p_diph;
-    short                  *p_tar;
-    short                  *p_amp;
+      short                  *p_locus;
+      short                  *p_diph;
+      short                  *p_tar;
+      short                  *p_amp;
 	short                   arg1;
 	short                   arg2;
 	short                   arg3;
@@ -347,8 +295,6 @@ typedef struct DPH_TAG
 	short                   curspdef[SPDEF];
 	short                  *voidef[MAX_SPEAKERS];
 	short                  *voidef_8[MAX_SPEAKERS];
-	short                  *tunedef[MAX_SPEAKERS];		// NAL 20jan00	These hold offsets after
-	short                  *tunedef_8[MAX_SPEAKERS];	//				autotuned
 	short                   var_val[SPDEF];
 	FLAG                    loadspdef;
 	short                   assertiveness;
@@ -380,13 +326,9 @@ typedef struct DPH_TAG
 	short                   nf0ev;
 	short                   nf0tot;
 	short                   f0prime;
-	short					f0last;
-
 #ifdef _DEBUG
 	short					temp;
 #endif
-
-	short					avtemp;
 	short					f0primelast;
 	short					enddrop;
 	short					tot_enddrop;
@@ -397,62 +339,73 @@ typedef struct DPH_TAG
 	short                   ph_init;                /* Can be avoided */
 	S32                     longcumdur;
 	short                   dipspec[40];
-	short *Cibles_Defaut;	   /* targets, points to either Cibles_MALE or Cibles_FEMALE */
-
-#ifdef FRENCH
-	//	FLAG  FR_Interrogative;    /* phclause, phsort, phinton */ //aka cbsymbol
-	short NbSyllabes;		   /*phaloph, phtiming, Nb. syll. in a sentence*/
-	short fconsfeats[NPHON_MAX + SAFETY + 2];
-#endif /* FRENCH from old fphram.c */
 
 	/* List of vars from old phram.c END  */
-	int					asperation;             /* From ph_main.c */
-	int                 reset_pitch;    /* From ph_main.c */
-	int                 bound;                  /* Last Edit session end (From ph_main.c) */
-	short               nphone;                 /* From old phram.c */
-	int                 lastoffs;               /* From ph_main.c */
-	unsigned int        syllable_struct[256];   /* 
-											     * From ph_syl.c  
-											     * changed to 256 for spanish MGS 
-												*/
-	unsigned int        phone_struct[256];      /* 
+	int                     asperation;             /* From ph_main.c */
+
+	int                     reset_pitch;    /* From ph_main.c */
+
+	int                     bound;                  /* Last Edit session end (From ph_main.c) */
+
+	short                   nphone;                 /* From old phram.c */
+
+	int                     lastoffs;               /* From ph_main.c */
+
+	unsigned int            syllable_struct[256];   /* 
+													 * From ph_syl.c  
+													 * changed to 256 for spanish MGS 
+													 */
+
+	unsigned int            phone_struct[256];      /* 
 												 * From ph_syl.c      
 												 * changed to 256 for spanish MGS 
 												 */
-	int                 default_pitch;  /* From ph_main.c */
-	short               initpardelay;   /* From ph_claus.c */
-	short far           *delaypars; /* From ph_claus.c */
+
+	int                     default_pitch;  /* From ph_main.c */
+
+	short                   initpardelay;   /* From ph_claus.c */
+
+	short far              *delaypars; /* From ph_claus.c */
 	/* List of pointers to structures containing Static variables of each file in PH */
-	short               shrink; /* Shrink or lengthen diph trans nonlinearly */
-	short               shrif;  /* Shrink forward transitions in -OBST    */
-	short               shrib;  /* Shrink backward transitions in -OBST   */
-	short		 		had_hatbegin; /* eab added these variables so that hat rise and fall could work
-										 correctly see phinton.c 4/9/97 */
-	short		 		had_hatend;
-	int                 docitation;        /* From ph_aloph.c */
-	short               modulcount;        /* for R modulation */
-	short               delta_special;
-	short               special_phrase;
-	short               th_to_s;           /* From ph_setar.c */
-	short               lastf0;
-	short               evryoth;
-    short               emphasisflag; 
-	short               *pbvalue;           /* Pointer into boundary value table   */
-	short               *p_bvalue;          /* Pointer into boundary value table  */
-	short               specdur;
+	short                   shrink; /* Shrink or lengthen diph trans nonlinearly */
+	short                   shrif;  /* Shrink forward transitions in -OBST    */
+	short                   shrib;  /* Shrink backward transitions in -OBST   */
+	short		 			had_hatbegin; /* eab added these variables so that hat rise and fall could work
+										  correctly see phinton.c 4/9/97 */
+	short		 			had_hatend;
+
+	int                     docitation;             /* From ph_aloph.c */
+
+	short                                   modulcount;        /* for R modulation */
+	short                                   delta_special;
+	short                                   special_phrase;
+#ifdef SPANISH
+		short                                   th_to_s;           /* From ph_setar.c */
+		FLAG                    istrill;           /* TRUE if curr. phoneme is /rr/  */
+		short                   trillcount;        /* Modulation index for /rr/ trill      */
+		short                   trillend;          /* Stop trill 25 msec. before durphon   */
+		short                                   trillclosed;   /* The trill is gone                    */
+		short                                   lastf0;
+		short                                   evryoth;
+        short                                   emphasisflag; 
+		short                  *pbvalue;           /* Pointer into boundary value table   */
+		short                  *p_bvalue;          /* Pointer into boundary value table  */
+	    short                   specdur;
+#endif
 #ifdef GERMAN
-		short			new_sentence;  /* for german sentence intonation */
-		short			old_delay;	   /* for intonation */	
+		short					curr_insph;
+		short					new_sentence;  /* for german sentence intonation */
+		short					old_delay;	   /* for intonation */	
 		/* from old gphdrwt0.c	 */
-		short           nstep;
-		short			gain;
-		short			tarold;
-		short			dur1; 
-		short           slope;
-		short			oldval;
-		short			tcount;
-		short			dirchange;
-		short			osil;
+		short            		nstep;
+		short					gain;
+		short					tarold;
+		short					dur1; 
+		short            		slope;
+		short					oldval;
+		short					tcount;
+		short					dirchange;
+		short					osil;
 	
 		/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
 		/* parsing structure for german syntax parser.          */
@@ -461,9 +414,10 @@ typedef struct DPH_TAG
 		/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
 		SENT_PARS               pars[MAXSPA];
 		short                   hat_seen, wordcount;
+#ifdef GERMAN
 		short					Word_has_stress; //eab 3/27/98
+#endif
 	
-
 		/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
 		/* structure for sentence intonation                */
 		/* extra variable for german sentence intonation            */
@@ -472,9 +426,12 @@ typedef struct DPH_TAG
 		
 #endif  /* #ifdef GERMAN */
 
-	PDPHSETTAR_ST           pSTphsettar;	
-} DPH_T;
 
+	PDPHSETTAR_ST           pSTphsettar;
+
+	
+}
+DPH_T;
 typedef struct DPH_TAG *PDPH_T;
 
 /* GL 04/21/1997  change this for OSF build */
@@ -485,6 +442,7 @@ struct TTS_HANDLE_TAG
 	PDPH_T                  pPHThreadData;
 };
 typedef struct TTS_HANDLE_TAG *LPTTS_HANDLE_T;
-#endif \\ MSDOS
+#endif
 
-#endif	// _PH_DATA_H
+
+#endif

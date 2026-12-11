@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved. 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,13 +10,13 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
- *    File Name:    p_us_sy1.c
+ *    File Name:    p_us_sl1.c
  *    Author:
  *    Creation Date:
  *
@@ -30,8 +29,6 @@
  *  --- -----   ----------- 	--------------------------------------------
  *  001 MGS     03/25/1996		Moved language dependent code from phsyl.c to here
  *  002 SIK		07/09/1996  	Cleaning up and maintenance
- *  004	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- *  005 CAB		10/18/2000		Changed copyright info
  */
 
 char ascky_check[] =
@@ -197,7 +194,7 @@ void saysyllable (LPTTS_HANDLE_T phTTS)
 	short temp_user_durs[NPHON_MAX + SAFETY + 2];
 	short temp_user_f0[NPHON_MAX + SAFETY + 2];
 
-	//PKSD_T pKsd_t = phTTS->pKernelShareData;
+	PKSD_T pKsd_t = phTTS->pKernelShareData;
 	PDPH_T pDph_t = phTTS->pPHThreadData;
 
 	/* 

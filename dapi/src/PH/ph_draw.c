@@ -1,19 +1,18 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000-2001 Force Computer, Inc., a Solectron company. All rights reserved.
- *    © Digital Equipment Corporation 1996, 1997,1998,  1999 All rights reserved.
+ *                           Coryright (c)
+ *    © Digital Equipment Corporation 1996, 1997 All rights reserved.
  *
- *	  U.S. Government Rights: Consistent with FAR 12.211 and 12.212, 
- *    Commercial Computer Software, Computer Software Documentation, 
- *    and Technical Data for Commercial Items are licensed to the U.S. 
- *    Government under vendor's standard commercial license.
+ *    Restricted Rights: Use, duplication, or disclosure by the U.S.
+ *    Government is subject to restrictions as set forth in subparagraph
+ *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
+ *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -83,65 +82,57 @@
  * 0021 EDB		01/10/1997		Add some Spanish code and debug code.
  * 0022 GL		01/16/1997		fix the bug to correctly separate the code for
  *								German and Spanish in "compensate the loudness decrease..." code
- * 0023 EAB		02/14/1997		Improve distinction of trilled r by adding a voicing component to rr
- * 0024 GL		03/05/1997		Move r_modulation() from l_gr_dr1.c to here.
- * 0024 GL		03/05/1997		Move r_modulation() from l_gr_dr1.c to here.
+ * 0023 EAB		02/14/97		Improve distinction of trilled r by adding a voicing component to rr
+ * 0024 GL		03/05/97		Move r_modulation() from l_gr_dr1.c to here.
+ * 0024 GL		03/05/97		Move r_modulation() from l_gr_dr1.c to here.
  * 0024	GL		04/21/1997		BATS#360  remove spaces before "#define" or "#if" 
  * 0025 NCS     07/29/1997      Merged in OCTEL changes
- * 0026 EAB		10/12/1997		Removed old garbage that was ifdefed out
- * 0027 MGS     10/14/1997      BATS #470 Fixed, Reset/Crash
- * 0028 EAB/CJL 11/07/1997      Add Special Swap development code.
- * 0028 EAB		11/18/1997		Rmove double burst for UK English
- * 0029 EAB		05/11/1998		Added new VTM control parameters enabled in dectalkf.h with NEW_VTM
- * 0030 EAB     03/20/1998		Found that the using pointer nphone instead of np_drawto caused some
+ * 0026 EAB		10/12/97		Removed old garbage that was ifdefed out
+ * 0027 MGS     10/14/97        BATS #470 Fixed, Reset/Crash
+ * 0028 EAB/CJL 11/07/97        Add Special Swap development code.
+ * 0028 EAB		11/18/97		Rmove double burst for UK English
+ * 0029 EAB		5/11/98			Added new VTM control parameters enabled in dectalkf.h with NEW_VTM
+ * 0030 EAB     3/20/98			Found that the using pointer nphone instead of np_drawto caused some
  *								lack of synchronization of several frames at times problem really 
 								surfaced with control of German trills.c
- * 0031 EAB		04/29/1998		Many changes for German plus new intnation parameter as well as 
+ * 0031 EAB		4/29/98			Many changes for German plus new intnation parameter as well as 
 								new handle for R-mod for better debug and tune r_mod
- * 0032 eab		05/27/1998		bats 690 lateral at end of phrase
- * 0033 EAB		07/13/1998		BATS 711 Especially the tilt stuff I'm not sure backward compatibilty
+ * 0032 eab		5/27/98			bats 690 lateral at end of phrase
+ * 0033 EAB		7/13/98			BATS 711 Especially the tilt stuff I'm not sure backward compatibilty
 								The tilt stuff will forever
- * 0034 EAB 	07/20/1998		Continued work on Spanish with Juan 
- * 0035 EAB		09/24/1998		Increased the glotal speed of nasal's per request from ginger
- * 0036 EAB		09/29/1998 		Correct typo and raise elvelar level slightly
- * 0037 eab 	10/13/1998 		Tuned Spanish and improved debug code
- * 0038 EAB 	10/15/1998 		Modified out_gs for Spanish nasals
+ * 0034 EAB 		7/20/98		Continued work on Spanish with Juan 
+ * 0035 EAB		9/24/98			Increased the glotal speed of nasal's per request from ginger
+ * 0036 EAB		9/29/98 Correct typo and raise elvelar level slightly
+ * 0037 eab 10/13/98 Tuned Spanish and improved debug code
+ * 0038 EAB 10/15/98 Modified out_gs for Spanish nasals
  * 0039	GL		11/20/1998		BATS#828 use PH_DEBUG to replace _DEBUG
  * 0040	mfg		01/08/1999		WINprint not supported under Windows CE #ifdef out 
- * 0042 EAB		1/26/99 EAB     0014 17-Sep-86 DK	Add code to control open quotient
-             0015 19-Mar-87 DK	Female voice AV down and OQ up at low f0
-								Also added in more code for Evan Ballaban ouput of VTM parameers
- * 0043 EAB 	02/23/1999 		updated copright and gov reg notice, added comment, and improved swapdata
- *
- * 0044	MGS		04/13/2000		Changes for integrated phoneme set 
- * 0045 NAL		04/14/2000		Fixed extern phone_feature( pDph_t,] to extern *featb to match ph_rom.c files
- * 0046 NAL		05/24/2000		Removed extra }
- * 0047 EAB		05/24/2000		Fixed SPANUSH->SPANISH
- * 0048 EAB		07/28/2000		Found that pointer to allophone array is better as nphone
- * 0049 EAB		08/16/2000		Added first universal phon rule for lateral Actrulaau just L
-								volumne reduction-can't be done by normal ramping because it would be too slow
- * 0050	CAB		10/18/2000		Fixed copyright info and formatted comment section. 
- * 0051 CAB		01/16/2001		Merged Michel Divay changes for French
- * 0052 CAB		01/23/2001		Fixed dangling if statement.
-*  0053 CAB		01/26/2001		Removed extra if (temptilt < 0) temptilt = 0; from code
-* 0054 EAB 3/13/01 Add allophonic variant of R phoneme where it becomes less voiced and aspirated if followed
-	by an unvoiced...
-2/28/01 eab fix burst for german ts phonmeme
-*/
+ */
+
+
+
+ 
 
 #include "dectalkf.h"
+
+
 #include "ph_def.h"  
 
 #ifdef SPANISH
+
 #ifdef THETRILLISNOTGONEBUTITSGOING
 
-#define  TRILL_CLOSED (NF15MS)	   /* Trill closed phase */
-#define  TRILL_OPEN (NF20MS)		   /* Trill open phase   */
-#define  TRILL_CYCLE( TRILL_CLOSED + TRILL_OPEN )
-#endif 	// THETRILLISNOTGONEBUTITSGOING
-#endif	// SPANISH
+#define   TRILL_CLOSED (NF15MS)	   /* Trill closed phase */
+#define TRILL_OPEN (NF20MS)		   /* Trill open phase   */
+#define   TRILL_CYCLE( TRILL_CLOSED + TRILL_OPEN )
+
+#endif
+
+#endif
 
 /* This is defined to add the code to be used to perform a regression test. */
+  
+
 //#define PH_REGRESSION_TEST
 /* swap _data is for development work only */
 //#define PH_SWAPDATA
@@ -151,8 +142,7 @@ FILE *PHSwapIn = NULL;
 FILE *PHSwapOut = NULL;
 #endif
 
-extern short *featb;
-//extern __inline short phone_feature(PDPH_T pDph_t, int phone);	   /* Phonetic features            */
+extern short featb[];
 
 
 /***************************************************************************/
@@ -188,6 +178,7 @@ extern short *featb;
 
 #if defined PH_DEBUG || defined PH_SWAPDATA
 int ii;			   /* for regression testing eab */
+
 #endif                                           
 
 #include "ph_draw1.c" /* pick up the language dependent code */
@@ -196,7 +187,7 @@ int ii;			   /* for regression testing eab */
 #endif
 	//EAB		7/13/98			BATS 711 
 void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short temp);
-void h_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short temp);
+
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 /* D R A W P A R S                                  					 */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -216,36 +207,27 @@ void h_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 
 void phdraw (LPTTS_HANDLE_T phTTS)
 {
+
 	register PARAMETER     *np;		   /* Pointer to control values    */
 	register short         *parp;	   /* Pointer to output buffer     */
 	register short          value;                           
-
-#ifdef PH_SWAPDATA
-	char outbuf[20];
-	short j;
-#endif
-
-	short			pholas = GEN_SIL;
+	short					pholas = SIL;
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
-
 #ifndef MSDOS
 	/* MGS 10/14/1997 BATS #470 Fixed crashed due to reset */
 	volatile BOOL		*bInReset;
-#endif
-	
+#endif	
 	/* register short          del_av; */
 	/* static short drawinitsw; *//* MVP made instance specific added to PHSETTAR struct */
 	/* static short breathyah,breathytilt; *//* Used to make breathyness  */
 	short                   temptilt;
 //	EAB		7/13/98			BATS 711 removed vadjust
-
 #ifndef MSDOS
 	/* MGS 10/14/1997 BATS #470 Fixed crashed due to reset */
 	bInReset=&(pDph_t->phTTS->bInReset);
 #endif
-
 /* Loop across all parameters but T0. I changed this so that it    */
 /* pulls the value of "parp" from the "outp" field of the struct.  */
 /* This lets these loops be written nicely, but makes it possible  */
@@ -275,14 +257,16 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		pDph_t->param[TILT].outp = &(pDph_t->parstochip[OUT_TLT]);
 	}
 #endif
-	
+
 	if (pDph_t->nphone>=1)
 	{
-		pholas = pDph_t->allophons[ pDph_t->nphone - 1];
+		pholas = pDph_t->allophons[pDphsettar->np_drawt0 - 1];
 	}
 	else
 		pholas=0;
-	
+
+
+		
 	for (np = &PF1; np <= &PB3; ++np)
 	{
 		parp = np->outp;			   /* Where it goes.       */
@@ -292,18 +276,19 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		/* MGS 10/14/1997 BATS #470 Fixed crashed due to reset */
 		if (*bInReset)	return;
 #endif
-
 	    /* crashing if adjust != 0 eab 11/96 need to fix correctly eab */
+#ifdef DT499
+		/* 4.99 restoration: no diphthong list (e.g. [:phoneme on][s<1,20>][s<1,20>]) - don't crash */
+		if (pDph_t->tcum > np->durlin && pDph_t->tcum > 0 && np->durlin >=0 && np->ndip != NULL)
+#else
 		if (pDph_t->tcum > np->durlin && pDph_t->tcum > 0 && np->durlin >=0)
+#endif
 		{
-//#ifndef FRENCH 
 			np->durlin = *np->ndip++;
 			np->deldip = *np->ndip++;
-//#endif
 			np->tarcur += (np->dipcum DIV_BY8);
 			np->dipcum = 0;
-
-			// printf("deldipindraw %d %d\n",np->deldip,np->ndip); 
+/* printf("deldipindraw %d %d\n",np->deldip,np->ndip); */
 		}
 
 		/* Set target value and smooth forward. The delta-dipth and the */
@@ -359,6 +344,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 			{
 				*parp = frac4mul (*parp, pDph_t->spdefb1off);
 			}
+
 	}
 
 	/* 
@@ -407,7 +393,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 				/* change first part of parallele amplitudes of                     	 */
 				/* german affricate KS                                             	 */
 				/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
-				 if((pDph_t->allophons[ pDph_t->nphone] == GRP_KSX) &&
+				if ((pDph_t->allophons[pDphsettar->np_drawt0] == KSX) &&
 					(pDph_t->tcum < (np->tspesh + 3)))
 				{
 					if (np == &PA2)
@@ -456,7 +442,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 					&& (*parp >= 10))
 				{
 #ifdef GERMAN
-					if (pDph_t->allophons[ pDph_t->nphone] == GRP_KSX)
+					if (pDph_t->allophons[pDphsettar->np_drawt0] == KSX)
 					{
 						*parp = 0;
 					}
@@ -469,6 +455,51 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		}
 	}
 
+#ifdef SPANISH_obsolete
+	/* * * * * * * * * * * * * * */
+	/* Trill /r/ in Spanish:  */
+	/* * * * * * * * * * * * * * */
+	/* 
+	 * Dr. Quilis suggests "closed phase" 15 msec, "open phase" 18 msec.
+	 * Since we work on a 6.4 msec. interval, we choose 2 frames closed,
+	 * and 3 frame open.
+	 */
+	if (pDph_t->istrill)
+	{
+/* printf("%d %d %d \n",tcum,trillend,trillcount); */
+
+		if (pDph_t->tcum >= pDph_t->trillend)
+			pDph_t->istrill = FALSE;		   /* The trill is gone  */
+		else
+		{
+			if (pDph_t->trillcount <= TRILL_CLOSED)
+			{
+				pDph_t->trillclosed = 1;
+				pDph_t->arg1 = pDph_t->parstochip[OUT_AV];	/* Closed phase                */
+				pDph_t->arg2 = N70PRCNT;
+				if (pholas == SIL)	   /* onset in initial pos too fast */
+				{
+					pDph_t->arg1 = pDph_t->arg1 >> 1;
+				}
+#if 0
+				pDph_t->parstochip[OUT_AV] = mlsh1 (pDph_t->arg1,pDph_t->arg2);
+				pDph_t->parstochip[OUT_A2] >>= 2;	/* Lower parallel       */
+				pDph_t->parstochip[OUT_A3] >>= 2;	/* amplitudes           */
+				pDph_t->parstochip[OUT_AB] >>= 2;	/* too.  8-Jul-86       */
+#endif
+				pDph_t->parstochip[OUT_AV] = mlsh1 (pDph_t->arg1,pDph_t->arg2);
+				pDph_t->parstochip[OUT_A2] = 0;		/* Lower parallel */
+				pDph_t->parstochip[OUT_A3] = 0;		/* amplitudes             */
+				pDph_t->parstochip[OUT_AP] = 0;		/* amplitudes             */
+				pDph_t->parstochip[OUT_AB] = 0;		/* too.  8-Jul-86 */
+
+			}
+			pDph_t->trillclosed = 0;
+			if (++(pDph_t->trillcount) > TRILL_CYCLE)
+				pDph_t->trillcount = 0;
+		}
+	}
+#endif	/* #ifdef SPANISH */
 
 	/* * * * * * * * * * * * * * */
 	/* Reduce AV if glstop:   	 */
@@ -496,13 +527,24 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	/* 1400      12                                               */
 	/* 1600      12                                               */
 	/* (don't count glstop, i.e. do after this code)              */
-	// eab Note aboive table is for old tilt filter 2/12/99
 
 	parp = &(pDph_t->parstochip[OUT_TLT]);	/* Where it goes.       */
 
 /* Spdef par FT -> 0 < f0_dep_tilt < 100, temptilt = 1/40 (max) of 1400-f0 */
 	/* This code is not good put in a temp improvement til tom's stuff done
 	EAB		7/13/98			BATS 711 */
+#ifdef DT499
+	/* 4.99 restoration: the 4.41 source tilt - more tilt for low f0, none for f0 above
+	   140 Hz (temptilt = FT% of 1/40 of 1400-f0, reversed against 12 dB), no rising tilt. */
+	temptilt = frac4mul ((1400 - pDph_t->f0), pDph_t->f0_dep_tilt);
+	if (temptilt < 0)
+		temptilt = 0;
+	temptilt = 12 - temptilt;		   /* Reverse sign of this effect */
+	if (temptilt < 0)
+		temptilt = 0;
+	*parp += temptilt;
+	*parp += (pDph_t->spdeftltoff - 6);		/* Add in spdef offset */
+#else
 	if (pDph_t->malfem == MALE)
 	{
 		temptilt = frac4mul ((pDph_t->f0-900), pDph_t->f0_dep_tilt);
@@ -512,15 +554,15 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		temptilt = frac4mul (( pDph_t->f0 -1850), pDph_t->f0_dep_tilt);
 	}
 		
+if (temptilt < 0)
+		temptilt = 0;
 	//EAB		7/13/98			BATS 711 
-	/*temptilt = 12 - temptilt;*/		   /* Reverse sign of this effect */
+	//temptilt = 12 - temptilt;		   /* Reverse sign of this effect */
 	if (temptilt < 0)
 		temptilt = 0;
-	
 	temptilt = temptilt>>1; /* reduce effect until we do the new tilt stuff*/
-
 #ifdef GERMAN
-		if(pDph_t->allophons[ pDph_t->nphone] == GRP_IH)
+		if(pDph_t->allophons[pDphsettar->np_drawt0] == IH)
 	{
 	temptilt +=3;	
 	}
@@ -528,40 +570,28 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 
 	*parp += temptilt;
 	//EAB		7/13/98			BATS 711 
-#ifdef AD_BASE	//AD_BASE defined in dectalkf.h for every language
 	*parp += pDph_t->spdeftltoff;
-#elif FRENCH	// not used
-	*parp += (spdeftltoff - 3); /*from fphdraw.c*/
-#else
-	/* Use -6 to allow higher tilts eab TILT IS A MESSS FULL OF UNKNOWN FUDGE FACTORS 
-	   LIKE THIS -6 AND IN GENERAL TOO STRONG, TOM HAS FOUND THE TILT FILTER 
-       TO HAVE TERRIBLE CHARACTERISTICS SO I'M DOING A QUICK FIX 
-       FOR NOW WHICH WILL BE MUCH REFINED WHEN WE CAN IMPLEMENT THE NEW FILTER 
-	   TO ALL THE PLATFORMS 
-	*/
-	*parp += pDph_t->spdeftltoff - 6;
+	//  *parp += (pDph_t->spdeftltoff - 6);		/* Add in spdef offset */
 #endif
+	/* Use -6 to allow higher tilts eab TILT IS A MESSS FULL OF UNKNOWN FUDGE FACTORS LIKE THIS -6
+	AND IN GENERAL TOO STRONG, TOM HAS FOUND THE TILT FILTER TO HAVE TERRIBLE CHARACTERISTICS SO
+	I'M DOING A QUICK FIX FOR NOE WHICH WILL BE MUCH REFINED WHEN TO CAN IMPLEMENT THE NEW FILTER TO ALL THE PLATFORMS*/
+
 	/* eab tilt down for an RR eab 3/5/98 Not seen in oliver's data 
 	so I removed rr tilt*/
 
-	
+
 	/* Breathy offset special code */
 	if (pDph_t->breathysw == 1)
-	{	/* Set in ph_setar.c */
+	{								   /* Set in ph_setar.c */
 		if (pDph_t->parstochip[OUT_AV] > 40)
-		{	/* Do only if AV on  */
+		{							   /* Do only if AV on  */
 			/* Add aspiration to voicing */
 			if (pDphsettar->breathyah < 27)
 			{
 				pDphsettar->breathyah += 2;		/* asp increase 32 db/100 ms */
 			}
-#ifdef FRENCH //from fphdraw.c
-		value = frac4mul (pDph_t->spdeflaxprcnt, (pDphsettar->breathyah + 30));	
-#else
 			value = frac4mul (pDph_t->spdeflaxprcnt, (pDphsettar->breathyah ));
-#endif
-	
-#ifndef UPGRADE1999
 			if (pDph_t->parstochip[OUT_AP] < value)
 			{
 #if defined (ENGLISH_US) || defined (GERMAN)
@@ -569,32 +599,13 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 				at voicing onset the old assumption that you didn't have aspiration during voicing */
 				pDph_t->parstochip[OUT_AP] += value;
 #endif
-#if defined (SPANISH) || defined (FRENCH)
+#ifdef SPANISH
 				pDph_t->parstochip[OUT_AP] =  value; 
-#endif //SPANISH || FRENCH
+#endif
 			}
-#endif	// UPGRADE1999
-
-#ifdef DEL_AV
-	pDph_t->del_av = 0;
-	if (pDph_t->malfem == FEMALE) {
-	    if ((pDph_t->parstochip[OUT_AV] > 40) && (pDph_t->parstochip[OUT_T0] > 225)) {
-	        pDph_t->del_av = (pDph_t->parstochip[OUT_T0] - 225)>>3;
-	    }
-	}
-	else {
-	    if ((pDph_t->parstochip[OUT_AV] > 40) && (pDph_t->parstochip[OUT_T0] > 370)) {
-		pDph_t->del_av = (pDph_t->parstochip[OUT_T0] - 370)>>3;
-	    }
-	}
-	if (pDph_t->del_av > 0) {
-	    if (pDph_t->del_av > 8)    pDph_t->del_av = 8;
-	    pDph_t->parstochip[OUT_AV] -= pDph_t->del_av;
-	    if (pDph_t->parstochip[OUT_AP] >= pDph_t->del_av) {
-		pDph_t->parstochip[OUT_AP] -= pDph_t->del_av;
-	    }
-	}
-#endif //DEL_AVs
+#ifdef SPANISH
+			value=0;
+#endif
 				
 			/* Tilt down voicing spectrum */
 			if (pDphsettar->breathytilt < 16)
@@ -606,7 +617,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 #if defined (WIN32) && defined (PRINTFDEBUG)
 				WINprintf("til2=%d \n",*parp);
 #endif
-#endif	// DEBUGPHT
+#endif
 		}
 	}
 	else
@@ -621,48 +632,18 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	{
 		*parp = 31;
 	}
-	
 	if (*parp < 0)
 	{
 		*parp = 0;
 	}
-	
-	if(*parp > 18)	// end of this if ???????????????? for the different languages
-	{
+	if(*parp > 18)
 #ifdef DEBUGPHT
 #if defined (WIN32) && defined (PRINTFDEBUG)
 	WINprintf("til3=%d \n",*parp);
 #endif
 #endif
-	}
-
-/*  OPEN QUOTIENT (pDph_t->oqtarget is set in PHCLAUSE.C from alloopenq[] */
-/*    which is an array set in PHINTON.C) */
-/*    Move toward target, rate of change is 2 percent every 6.4 msec */
-
-	if (pDph_t->openquo < pDph_t->oqtarget) 
-	{
-	         pDph_t->openquo++;
-	    if (pDph_t->openquo < pDph_t->oqtarget) {
-		     pDph_t->openquo++;
-	    }
-	}
-	else if (pDph_t->openquo > pDph_t->oqtarget) 
-	{
-			pDph_t->openquo--;
-	    if (pDph_t->openquo > pDph_t->oqtarget) 
-		{
-			pDph_t->openquo--;
-	    }
-	}
-
-//WINprintf("%d \n", pDph_t->openquo);
-#ifndef NWSNOAA
-//	pDph_t->parstochip[OUT_OQ] = pDph_t->openquo;  /* Add speaker dependent offset */
-#endif
-
 	/* I think this should be in verify with oliver*/
-#if defined (ENGLISH_US) || defined (SPANISH) || defined (GERMAN) || defined (FRENCH)
+#if defined (ENGLISH_US) || defined (SPANISH) || defined (GERMAN)
 	/* Compensate for loudness decrease when strongly tilted */
 	if (pDph_t->parstochip[OUT_AV] > 3)
 	{
@@ -675,6 +656,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	}
 #endif
 
+
 #ifdef GERMAN
 
 	/* eab 6/25/98 cleanup*/
@@ -685,7 +667,8 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	/* EAB boolean true false in r_mod simply defines whether we're done and it's
 	 time to increment the counter*/
 
-	if (pDph_t->allophons[ pDph_t->nphone] == GRP_KH)
+
+	if (pDph_t->allophons[pDphsettar->np_drawt0] == KH)
 	{
 	
 		r_modulation (phTTS,pDph_t->param[A2].outp, N10PRCNT, FALSE);
@@ -693,19 +676,20 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		r_modulation (phTTS,pDph_t->param[AV].outp, N8PRCNT, TRUE);
 	}
 
-	else if (pDph_t->allophons[ pDph_t->nphone] == GRP_RR)
+	else if (pDph_t->allophons[pDphsettar->np_drawt0] == RR)
 	{
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 		{
+
 			r_modulation (phTTS,pDph_t->param[AB].outp, 0, FALSE);
-			r_modulation (phTTS,pDph_t->param[AV].outp, N5PRCNT-300, FALSE);
+			r_modulation (phTTS,pDph_t->param[AV].outp, N5PRCNT, FALSE);
 			r_modulation (phTTS,pDph_t->param[A2].outp, N20PRCNT, FALSE);
 			r_modulation (phTTS,pDph_t->param[A3].outp, N20PRCNT, TRUE);
 		}
 		else
 		{
 			r_modulation (phTTS,pDph_t->param[AB].outp, 0, FALSE);
-			r_modulation (phTTS,pDph_t->param[AV].outp, N5PRCNT, FALSE);
+			r_modulation (phTTS,pDph_t->param[AV].outp, N10PRCNT, FALSE);
 			r_modulation (phTTS,pDph_t->param[A2].outp, N10PRCNT, FALSE);
 			r_modulation (phTTS,pDph_t->param[A3].outp, N10PRCNT, TRUE);
 		}
@@ -714,19 +698,17 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	else
 		/* Initialiatize the modulation counter eab 2/6/98*/
  		pDph_t->modulcount =0;
-#endif	// GERMAN
+
+
+#endif
 
 
 
 #ifdef SPANISH
+		
 /* eab 6/25/98 cleanup in AD and RND Old code that helps nothing */
 	 
-#ifdef SPANISH_SP
-	if (pDph_t->allophons[ pDph_t->nphone] == SPP_R)
-#endif
-#ifdef SPANISH_LA
-	if (pDph_t->allophons[ pDph_t->nphone] == LAP_R)
-#endif
+	if (pDph_t->allophons[pDphsettar->np_drawt0] == E_R)
 	{
 		// NEW_SPANISH  EAB		7/13/98			BATS 711
 		if(pDph_t->modulcount <=2)
@@ -740,15 +722,9 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	/* if current phone is uvular /RR/, modulate several parameters      */
 	/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*/
 	/* eab 2/14/97 Improve perception of rr by adding an av component*/
-
-#ifdef SPANISH_SP
-	else if (pDph_t->allophons[ pDph_t->nphone] == SPP_RR)
-#endif
-
-#ifdef SPANISH_LA
-	else if (pDph_t->allophons[ pDph_t->nphone] == LAP_RR)
-#endif
+	else if (pDph_t->allophons[pDphsettar->np_drawt0] == E_RR)
 	{
+	
 		// NEW_SPANISH  EAB		7/13/98			BATS 711
 	
 #ifdef SPANISH_LA
@@ -756,22 +732,28 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		r_modulation (phTTS,pDph_t->param[A2].outp, N20PRCNT, FALSE);
 		r_modulation (phTTS,pDph_t->param[A3].outp, N20PRCNT, TRUE);
 #endif
-
 #ifdef SPANISH_SP
 		r_modulation (phTTS,pDph_t->param[AV].outp, N20PRCNT, FALSE);
 		r_modulation (phTTS,pDph_t->param[A2].outp, N20PRCNT, FALSE);
 		r_modulation (phTTS,pDph_t->param[A3].outp, N20PRCNT, TRUE);
-#endif	
+#endif
+
+	
 	}
 	else
 		/* Initialiatize the modulation counter eab 2/6/98*/
 		pDph_t->modulcount =0;
 
-#endif	// SPANISH
 
-#ifdef ENGLISH_US //for hebrew phonemes
+#endif
 
-	if(pDphsettar->phcur == USP_TZ )
+	/* eab 12/12/96 Special code to allow for a burst + frication which occurs in the
+	german sound TS the present code does not allow for this. This is a quick hack for 44
+	until we're able to rewrite the burst/frication code in general This is not
+	elegant but will work fine*/
+#ifdef GERMAN
+	/* eab 3/25/98 warning at high speeds this breaks*/
+	if(pDphsettar->phcur == TS )
 	{
 		pDphsettar->delay_cnt++;
 		if(pDphsettar->delay_cnt <5)
@@ -791,86 +773,11 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 				pDph_t->parstochip[OUT_A4]=0;
 				pDph_t->parstochip[OUT_A3]=0;
 				pDph_t->parstochip[OUT_A2]=0;
-			//  CHANGES EAB	7/13/98	BATS 711 Way too h
-				pDph_t->parstochip[OUT_AB]=55;
-		}
-		else if(pDphsettar->delay_cnt <=7)
-		{
-				pDph_t->parstochip[OUT_A6]=0;
-				pDph_t->parstochip[OUT_A5]=0;
-				pDph_t->parstochip[OUT_A4]=0;
-				pDph_t->parstochip[OUT_A3]=0;
-				pDph_t->parstochip[OUT_A2]=0;
-				pDph_t->parstochip[OUT_AB]=0;
-		}
-
-	}
-	else
-			/* if phcur !=ts then reset count*/
-		pDphsettar->delay_cnt =0;
-
-
-
-
-	/* eab 6/25/98 cleanup*/
-	//EAB		7/13/98			BATS 711 
-	/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
-	/* if current phone is uvular /RR/, modulate several parameters      */
-	/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
-	/* EAB boolean true false in r_mod simply defines whether we're done and it's
-	 time to increment the counter*/
-
-	// if (pDph_t->allophons[pDph_t->nphone] == CZ)
-	if (pDphsettar->phcur == USP_CZ)
-	{
-
-	//	h_modulation (phTTS,pDph_t->param[A2].outp, N5PRCNT, FALSE);
-	//	h_modulation (phTTS,pDph_t->param[A3].outp, N5PRCNT, TRUE);
-	//	h_modulation (phTTS,pDph_t->param[A4].outp, N10PRCNT, FALSE);
-	//	h_modulation (phTTS,pDph_t->param[A5].outp, N10PRCNT, FALSE);
-			*pDph_t->param[AP].outp = 50;
-			h_modulation (phTTS,pDph_t->param[AP].outp , N20PRCNT, TRUE);
-			*pDph_t->param[AV].outp = 20;
-			h_modulation (phTTS,pDph_t->param[AV].outp , N20PRCNT, TRUE);
-	//	*pDph_t->param[F0].outp = 175;
-	}
-	else
-		/* Initialiatize the modulation counter eab 2/6/98*/
- 		pDph_t->modulcount =0;
-
-#endif	// ENGLISH_US
-
-	/* eab 12/12/96 Special code to allow for a burst + frication which occurs in the
-	german sound TS the present code does not allow for this. This is a quick hack for 44
-	until we're able to rewrite the burst/frication code in general This is not
-	elegant but will work fine*/
-#ifdef GERMAN
-	/* eab 3/25/98 warning at high speeds this breaks*/
-	if(pDphsettar->phcur == GRP_TS )
-	{
-		pDphsettar->delay_cnt++;
-		if(pDphsettar->delay_cnt <5)
-		{
-				pDph_t->parstochip[OUT_A6]=0;
-				pDph_t->parstochip[OUT_A5]=0;
-				pDph_t->parstochip[OUT_A4]=0;
-				pDph_t->parstochip[OUT_A3]=0;
-				pDph_t->parstochip[OUT_A2]=0;
-				pDph_t->parstochip[OUT_AB]=0;
-		}
-
-		else if(pDphsettar->delay_cnt == 5)
-		{
-				pDph_t->parstochip[OUT_A6]=60;
-				pDph_t->parstochip[OUT_A5]=0;
-				pDph_t->parstochip[OUT_A4]=0;
-				pDph_t->parstochip[OUT_A3]=0;
-				pDph_t->parstochip[OUT_A2]=0;
 			//  CHANGES EAB		7/13/98			BATS 711 Way too hot!
-				pDph_t->parstochip[OUT_AB]=0;
+				pDph_t->parstochip[OUT_AB]=53;
 		}
 	}
-	else if( pDphsettar->phcur == GRP_TJ)
+	else if( pDphsettar->phcur == TJ)
 	{
 		pDphsettar->delay_cnt++;
 		if(pDphsettar->delay_cnt <5)
@@ -943,8 +850,11 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 			/* if phcur !=ts then reset count*/
 		pDphsettar->delay_cnt =0;
 
-#endif	// GERMAN
+	
 
+
+	
+#endif
 #ifdef PH_DEBUG
 
 /* DEBUG Code  verifies variables that should never hit 
@@ -954,9 +864,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	{
 		pDph_t->parstochip[OUT_F1] = 200;
 	}
-		//printf(" %d \n",pDph_t->parstochip[OUT_F2]);		
-		if(pDph_t->parstochip[OUT_F2] <= 708)
-			pDph_t->parstochip[OUT_F2] +=1;
+		
 	if ((pDph_t->parstochip[OUT_T0] < 0)  ||
 		   (pDph_t->parstochip[OUT_F1] < 0)  ||
 		   (pDph_t->parstochip[OUT_F2] < 0)  ||
@@ -980,7 +888,8 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 #endif
 		}
 
-#endif	// PH_DEBUG
+	
+#endif
 
 
 #ifdef NEW_VTM
@@ -989,54 +898,43 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 	/* eab same as before except new added parameters*/
 
 		pDph_t->parstochip[OUT_GS] = pDph_t->spdefglspeed ;
-#ifdef NEW_VOCAL_TRACT_NASAL
-		if(pDph_t->parstochip[OUT_FZ] == 1050)
+		pDph_t->parstochip[OUT_FNP] = 290; 
+#ifdef plosivevocalstart		
+		if(pDph_t->parstochip[OUT_AP] >0 && pDph_t->parstochip[OUT_AV] ==0  )
 		{
-			pDph_t->parstochip[OUT_FNP]=850; //labial nasal consonant
+			pDph_t->sinstart=800;
 		}
-		else if(pDph_t->parstochip[OUT_FZ] == 1800)
-		{
-			pDph_t->parstochip[OUT_FNP]=1025; //alevelar nasal consonant
-		}
-		else
-		{
-			pDph_t->parstochip[OUT_FNP] = 500; 
-		}
-#else
-#ifdef FRENCH
-			pDph_t->parstochip[OUT_FNP] = 290; 
-#else 
-			pDph_t->parstochip[OUT_FNP] = 290;
-#endif // French
-#endif // NEW_VOCAL_TRACT_NASAL
-			
-			if(pDph_t->allophons[ pDph_t->nphone] == GRP_R)
+		if( pDph_t->parstochip[OUT_AV] > 0)
+			if(pDph_t->sinstart >0 && pDph_t->sinstart <2000 )
 			{
-			if((phone_feature(pDph_t,pDph_t->allophons[pDph_t->nphone+1]) & FVOICD) IS_MINUS)
-				{
-					pDph_t->parstochip[OUT_AV] -= 10;
-					if(pDph_t->parstochip[OUT_AP] <= 54)
-					{
-					pDph_t->parstochip[OUT_AP] = 54;
-					}
-				}
+				pDph_t->sinstart+=150;
+			if(pDph_t->sinstart <= 1500)
+				pDph_t->parstochip[OUT_T0] += 100;
+				pDph_t->parstochip[OUT_AV] -= 5;
 			}
-			
 
+			else
+				pDph_t->sinstart=0;
+
+		pDph_t->parstochip[OUT_GS] += pDph_t->sinstart;
+#endif
+		
+		
 
 #ifdef GERMAN
-	if(pDph_t->allophons[ pDph_t->nphone] == GRP_RR)
+	if(pDph_t->allophons[pDphsettar->np_drawt0] == RR)
 	{
 			pDph_t->parstochip[OUT_GS] += 1200;
 	}
 
 
-	if((phone_feature( pDph_t, pDph_t->allophons[ pDph_t->nphone]) & FNASAL) IS_PLUS)
+
+	if((featb[ pDph_t->allophons[pDphsettar->np_drawt0]] & FNASAL) IS_PLUS)
 	{
 		if(pDph_t->malfem == MALE)
 		{
 			/* eab 4/23/98 If phoneme is less than M then it's a nasalized french vowel*/
-			if(pDph_t->allophons[ pDph_t->nphone] <	GRP_M)
+			if(pDph_t->allophons[pDphsettar->np_drawt0] <	M)
 			{
 				pDph_t->parstochip[OUT_GS] = 1400;
 			}
@@ -1047,12 +945,13 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 				//  EAB		7/13/98			BATS 711
 				pDph_t->parstochip[OUT_GS] = 1100;
 			}
-			
+			//pDph_t->parstochip[OUT_FNP] = 969;
+			//pDph_t->parstochip[OUT_FZ] += 180;
 		}
 		else
 		{
 				/* eab 4/23/98 If phoneme is less than M then it's a nasalized french vowel*/
-			if(pDph_t->allophons[ pDph_t->nphone] <	GRP_M)
+			if(pDph_t->allophons[pDphsettar->np_drawt0] <	M)
 			{
 				pDph_t->parstochip[OUT_GS] = 1500;
 			}
@@ -1064,7 +963,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		}
 
 	}
-	if(pDph_t->allophons[ pDph_t->nphone ] == GRP_Z)
+	if(pDph_t->allophons[pDphsettar->np_drawt0 ] == Z)
 	{
 		if (pDph_t->malfem == MALE)
 		{
@@ -1079,10 +978,20 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 
 	}
 
+		/* In a lateral like l av jumps whem mouth and tongue open tract*/
+	if(pDph_t->allophons[pDphsettar->np_drawt0] == L )
+	{
+		pDph_t->parstochip[OUT_AV] -=6;
+			/* BATS 690 There is evidently a slight discrepancy between where ph_draw
+		thinks it is and where other parts of the code think they are, but this is too big
+		to ponder now- this boiler plate will solve the problem*/
+		if(pDph_t->parstochip[OUT_AV] <0)
+			pDph_t->parstochip[OUT_AV]=0;
+	}
 	/* eab 4/23/98 Reduce av when a release schwa this code had the undesireable effect
 	of reducing al occurrances of ex in  final position but it may be OKAY*/
-	if ((pDph_t->allophons[ pDph_t->nphone+1] == GEN_SIL)
-		&& (pDph_t->allophons[ pDph_t->nphone] == GRP_EX))
+	if ((pDph_t->allophons[pDphsettar->np_drawt0+1] == SIL)
+		&& (pDph_t->allophons[pDphsettar->np_drawt0] == EX))
 
 		pDph_t->parstochip[OUT_AV] -=3;
 
@@ -1090,13 +999,11 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 #endif	/* GERMAN*/
 			// CHANGES EAB		7/13/98			BATS 711 All of this stuff
 		    // needs to go into rnd code
-		//if((phone_feature( pDph_t, pDph_t->allophons[ pDph_t->nphone]) & FNASAL) IS_PLUS)
 
-		//		pDph_t->parstochip[OUT_TLT] += 10;
 #ifdef SPANISH
 
 	
-	if((phone_feature( pDph_t, pDph_t->allophons[ pDph_t->nphone]) & FNASAL) IS_PLUS)
+	if((featb[ pDph_t->allophons[pDphsettar->np_drawt0]] & FNASAL) IS_PLUS)
 	{
 		if(pDph_t->malfem == MALE)
 		{				
@@ -1111,24 +1018,19 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		}
 
 	}
-#ifdef SPANISH_SP
-	if(pDph_t->allophons[ pDph_t->nphone] == SPP_RR)
-#endif
 
-#ifdef SPANISH_LA
-	if(pDph_t->allophons[ pDph_t->nphone] == LAP_RR)
-#endif
+	
+
+
+	if(pDph_t->allophons[pDphsettar->np_drawt0] == E_RR)
 	{
 			pDph_t->parstochip[OUT_GS] += 2200;
 	}
 
-#ifdef SPANISH_SP
-	if(pDph_t->allophons[ pDph_t->nphone ] == SPP_Z)
-#endif
 
-#ifdef SPANISH_LA
-	if(pDph_t->allophons[ pDph_t->nphone ] == LAP_Z)
-#endif
+
+	
+	if(pDph_t->allophons[pDphsettar->np_drawt0 ] == E_Z)
 	{
 		if (pDph_t->malfem == MALE)
 		{
@@ -1140,27 +1042,31 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 			pDph_t->parstochip[OUT_GS] = 600;
 			pDph_t->parstochip[OUT_AP] = 20;
 		}
+
 	}
 
+		
+	if(pDph_t->allophons[pDphsettar->np_drawt0] == E_L )
+		{
+		
+		pDph_t->parstochip[OUT_AV] -=3;
+			/* BATS 690 There is evidently a slight discrepancy between where ph_draw
+		thinks it is and where other parts of the code think they are, but this is too big
+		to ponder now- this boiler plate will solve the problem*/
+		if(pDph_t->parstochip[OUT_AV] <0)
+			pDph_t->parstochip[OUT_AV]=0;
+		}
 
-#ifdef SPANISH_SP
+
 	/* eab 4/23/98 Reduce av when a release schwa this code had the undesireable effect
 	of reducing al occurrances of ex in  final position but it may be OKAY*/
-	if ((pDph_t->allophons[ pDph_t->nphone+1] == GEN_SIL)
-		&& (pDph_t->allophons[ pDph_t->nphone] == SPP_IX))
+	if ((pDph_t->allophons[pDphsettar->np_drawt0+1] == SIL)
+		&& (pDph_t->allophons[pDphsettar->np_drawt0] == E_IX))
 		pDph_t->parstochip[OUT_AV] -=3;
 
-	if(pDph_t->allophons[ pDph_t->nphone] == SPP_BH )
-	
-#endif
-#ifdef SPANISH_LA
-	if ((pDph_t->allophons[ pDph_t->nphone+1] == GEN_SIL)
-		&& (pDph_t->allophons[ pDph_t->nphone] == LAP_IX))
-		pDph_t->parstochip[OUT_AV] -=3;
-
-	if(pDph_t->allophons[ pDph_t->nphone] == LAP_BH )
-#endif
+	if(pDph_t->allophons[pDphsettar->np_drawt0] == E_BH )
 	{
+		
 		if (pDph_t->malfem == MALE)
 		{
 			pDph_t->parstochip[OUT_GS] = 1200;
@@ -1177,84 +1083,73 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 
 #endif	/* spanish*/
 #endif /*NEW_VTM*/
-
-		/* eab 4/5/98 For 5.0 all languages should do this    */
+#if (defined NOAA || defined ENGLISH_UK)
+		/* eab 4/5/98 NFor 5.0 all languages should do this*/
 		/* In a lateral like l av jumps whem mouth and tongue open tract*/
-			if(pDph_t->allophons[ pDph_t->nphone] == UKP_LL
-				|| pDph_t->allophons[ pDph_t->nphone] == USP_LL
-				|| pDph_t->allophons[ pDph_t->nphone] == FP_L
-				|| pDph_t->allophons[ pDph_t->nphone] == SPP_L 
-				|| pDph_t->allophons[ pDph_t->nphone] == LAP_L 
-				|| pDph_t->allophons[ pDph_t->nphone] == GRP_L
-				)
+			if(pDph_t->allophons[pDphsettar->np_drawt0] == LL)
 
 				pDph_t->parstochip[OUT_AV] -=6;
 				/* BATS 690 There is evidently a slight discrepancy between where ph_draw
 		thinks it is and where other parts of the code think they are, but this is too big
-		to ponder now- this boiler plate will solve hte problem   */
+		to ponder now- this boiler plate will solve hte problem*/
 		if(pDph_t->parstochip[OUT_AV] <0)
 			pDph_t->parstochip[OUT_AV]=0;
-	
-
-
-#ifndef NWSNOAA
-//			if(pDph_t->malfem == FEMALE)
-
-//				pDph_t->parstochip[OUT_GS] =0;
 #endif
 
+#ifdef GERMAN
+			if( (pDph_t->allophons[pDphsettar->np_drawt0] == RR) &&
+				((featb[ pDph_t->allophons[pDphsettar->np_drawt0]] & FVOWEL) IS_PLUS))
+
+				pDph_t->parstochip[OUT_AV] +=4;
+
+#endif
+
+//WINprintf(" %d  %d %d \n",	pDph_t->parstochip[OUT_GS],	pDph_t->parstochip[OUT_FNP],
+//		  pDph_t->parstochip[OUT_F1]);
 
 #ifdef PH_SWAPDATA
-	
-		j=sprintf(outbuf,"phdata%d",pDph_t->PHSwapCnt);
-		j=sprintf(outbuf+j,".out");
-
-
-        if (pDph_t->PHSwapIn == NULL && pDph_t->PHSwapOut == NULL)
+        if (PHSwapIn == NULL && PHSwapOut == NULL)
         {
-                pDph_t->PHSwapIn = fopen("phdata.in","rb");
-				if(pDph_t->PHSwapIn == NULL)
-				{
-					pDph_t->PHSwapOut = fopen(outbuf,"wb");
-					fprintf(pDph_t->PHSwapOut," AP   F1   A2   A3   A4   A5   A6   AB  TILT  T0   AV   F2   F3    FZ   B1   B2   B3       \r\n");
-				}
-                if (pDph_t->PHSwapIn != NULL)   fscanf(pDph_t->PHSwapIn," AP   F1   A2   A3   A4   A5   A6   AB  TILT  T0   AV   F2   F3   FZ   B1   B2   B3\r\n");
+                PHSwapIn = fopen("phdata.in","rb");
+                PHSwapOut = fopen("phdata.out","wb");
+                fprintf(PHSwapOut," AP   F1   A2   A3   A4   A5   A6   AB  TILT  T0   AV   F2   F3    FZ   B1   B2   B3    \r\n");
+                if (PHSwapIn != NULL)   fscanf(PHSwapIn," AP   F1   A2   A3   A4   A5   A6   AB  TILT  T0   AV   F2   F3   FZ   B1   B2   B3\r\n");
         }
-        if (pDph_t->PHSwapOut != NULL) {
+        if (PHSwapOut != NULL) {
                 for (ii = 0; ii < 24; ii++) {
-                        fprintf(pDph_t->PHSwapOut,"%4d ",pDph_t->parstochip[ii]);
+                        fprintf(PHSwapOut,"%4d ",pDph_t->parstochip[ii]);
                 }
-                fprintf(pDph_t->PHSwapOut,"\r\n");
+                fprintf(PHSwapOut,"\r\n");
         }
-        if (pDph_t->PHSwapIn != NULL) {
+        if (PHSwapIn != NULL) {
                 for (ii = 0; ii < 24; ii++) {
-                        fscanf(pDph_t->PHSwapIn,"%4d ",&pDph_t->parstochip[ii]);
+                        fscanf(PHSwapIn,"%4d ",&pDph_t->parstochip[ii]);
                 }
-                fscanf(pDph_t->PHSwapIn,"\r\n");
-                if (feof(pDph_t->PHSwapIn)) {
-                        fclose(pDph_t->PHSwapIn);
-                        pDph_t->PHSwapIn = fopen("phdata.in","rb");
-                        fscanf(pDph_t->PHSwapIn," AP   F1   A2   A3   A4   A5   A6   AB  TILT  T0   AV   F2   F3   F4   FZ   B1   B2   B3   B4   PH   DU   DP  OPENQ FNP  FNF  GNF GSPD\r\n");
+                fscanf(PHSwapIn,"\r\n");
+                if (feof(PHSwapIn)) {
+                        fclose(PHSwapIn);
+                        PHSwapIn = fopen("phdata.in","rb");
+                        fscanf(PHSwapIn," AP   F1   A2   A3   A4   A5   A6   AB  TILT  T0   AV   F2   F3   F4   FZ   B1   B2   B3   B4   PH   DU   DP  OPENQ FNP  FNF  GNF GSPD\r\n");
                 }
         }
-
-#endif	// PH_SWAPDATA
-		
+#endif
+		/* for testing vtm only 
+				pDph_t->parstochip[OUT_FNP] = 950;
+				pDph_t->parstochip[OUT_FZ] = 1850;  */
 #ifdef PH_DEBUG
 	if(DT_DBG(PH_DBG,0x020))
 	{
-	if( (pDphsettar->phcur & PVALUE) != 0)
+	if( pDphsettar->phcur != 0)
 	{
 #ifdef DEBUGPHT
 #if defined (WIN32) && defined (PRINTFDEBUG)
 		WINprintf ("*phcur= %d \n", pDphsettar->phcur);
 #else
 		printf ("*phcur= %d \n", pDphsettar->phcur);
-#endif	// defined (WIN32) && defined (PRINTFDEBUG)
-#endif	// DEBUGPHT
-
+#endif
+#endif
 #ifndef UNDER_CE
-		WINprintf ("phon= %d  ", ((pDph_t->allophons[ pDph_t->nphone]& PVALUE)));
+		WINprintf ("phon= %d  ", (pDph_t->allophons[pDphsettar->np_drawt0]));
 #endif
 		for (ii = 0; ii<=24; ii++)			   /* EAB FOR REGRESSION TESTING */
 		{
@@ -1263,7 +1158,7 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 			WINprintf("%d ", pDph_t->parstochip[ii]);
 #else
 			printf("%d ", pDph_t->parstochip[ii]);
-#endif // defined (WIN32) && defined (PRINTFDEBUG)
+#endif
 			SIGNAL_PRINT;
 		}
 		WAIT_PRINT;
@@ -1272,11 +1167,14 @@ void phdraw (LPTTS_HANDLE_T phTTS)
 		WINprintf ("\n");
 #else
 		printf ("\n");
-#endif	// defined (WIN32) && defined (PRINTFDEBUG)
+#endif
+
 		SIGNAL_PRINT;
 	}
 	}
-#endif	// PH_DEBUG
+#endif
+	
+
 }
 
 
@@ -1303,7 +1201,7 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
-	short					arg1, arg2;		/* arguments for mlsh1 */
+	short            arg1, arg2;		/* arguments for mlsh1 */
 
 	arg1 = *formpointer;
 
@@ -1474,7 +1372,7 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
-	short            		arg1, arg2;		/* arguments for mlsh1 */
+	short            arg1, arg2;		/* arguments for mlsh1 */
 
 	arg1 = *formpointer;
 
@@ -1493,14 +1391,14 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 		arg2 = percent;
 		pDph_t->parstochip[OUT_AP] = 30;
 		pDph_t->parstochip[OUT_AB] = 60;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]] & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 4:
 		arg2 = -(percent) ;
 		pDph_t->parstochip[OUT_AP] =20;
 		pDph_t->parstochip[OUT_AB] =40;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]] & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 5:
@@ -1512,13 +1410,13 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 	case 7:
 		arg2 = percent>>1;
 		pDph_t->parstochip[OUT_AP] =15;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]] & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 8:
 		arg2 = -(percent);
 		pDph_t->parstochip[OUT_AP] =10;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]] & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 9:
@@ -1533,13 +1431,13 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 	case 13:
 		arg2 =  percent>>1;
 		pDph_t->parstochip[OUT_AP] =25;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]] & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 14:
 		arg2 = -(percent);
 		pDph_t->parstochip[OUT_AP] = 10;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]] & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 15:
@@ -1554,6 +1452,8 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 		{
 			pDph_t->modulcount=-1;
 		}
+
+
 	}
 	
 	*formpointer += mlsh1 (arg1,arg2);
@@ -1619,14 +1519,14 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 		break;
 	case 3:
 		arg2 = percent;
-		pDph_t->parstochip[OUT_AP] = 35;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		pDph_t->parstochip[OUT_AP] = 45;
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 4:
 		arg2 = -(percent) ;
-		pDph_t->parstochip[OUT_AP] =25;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		pDph_t->parstochip[OUT_AP] =35;
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 5:
@@ -1637,14 +1537,14 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 		break;
 	case 7:
 		arg2 = percent>>1;
-		pDph_t->parstochip[OUT_AP] =30;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		pDph_t->parstochip[OUT_AP] =40;
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 8:
 		arg2 = -(percent);
-		pDph_t->parstochip[OUT_AP] =25;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		pDph_t->parstochip[OUT_AP] =30;
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 9:
@@ -1658,14 +1558,14 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 		break;
 	case 13:
 		arg2 =  percent>>1;
-		pDph_t->parstochip[OUT_AP] =25;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		pDph_t->parstochip[OUT_AP] =30;
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 14:
 		arg2 = -(percent);
 		pDph_t->parstochip[OUT_AP] = 20;
-		if ((phone_feature( pDph_t, pDph_t->allophons[( pDph_t->nphone-1)]) & FVOWEL) IS_PLUS)
+		if ((featb[ pDph_t->allophons[(pDphsettar->np_drawt0-1)]] & FVOWEL) IS_PLUS)
 			pDph_t->parstochip[OUT_AP] -=5;
 		break;
 	case 15:
@@ -1698,115 +1598,6 @@ void r_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short
 /* r_modulation */
 #endif
 
-#ifdef ENGLISH
-	// R_MOD CHANGES EAB		7/13/98			BATS 711
-/*
- *      Function Name: r_modulation()     
- *
- *  	Description: Sets parameters for the Spanish r phoneme
- *
- *      Arguments: PDPH_T pDph_t,
- *				   short *formpointer, 
- *				   short percent, 
- *				   short bool
- *
- *      Return Value: void
- *
- *      Comments: Seems to be about the same as k_modulation; is used in phdraw()
- *					but k_modulation is not (don't know why).
- *
- */
 
-void h_modulation (LPTTS_HANDLE_T phTTS,short *formpointer, short percent, short temp)
-{
-	PDPH_T                  pDph_t = phTTS->pPHThreadData;
-	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
-	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
-	short  arg1, arg2;		/* arguments for mlsh1 */
 
-	arg1 = *formpointer;
-	/* EAB I SEE TOO KINDS OR R ONE TAPPED THE OTHER SIMPLE S DEVOIED REGION BOTH SEE IN THE SAME 
-	ENVIROMENTS--WHAT TO DO???? WAITING FOR JUAN'S RETURN*/
-
-	
-	switch (pDph_t->modulcount)
-	{
-	case 0:
-		arg2 = -(percent);
-		break;
-	case 1:
-		arg2 = -(percent);
-		break;
-	case 2:
-		arg2 = -(percent);
-		break;
-	case 3:
-		arg2 = -(percent);
-		break;
-	case 4:
-		arg2 = +(percent);
-		break;
-	case 5:
-		arg2 =  +(percent);
-		break;
-	case 6:
-		arg2 = -(percent);
-		break;
-	case 7:
-		arg2 = -(percent);
-		break;
-	case 8:
-		arg2 = -(percent);
-		break;
-	case 9:
-		arg2 = -(percent);
-		break;
-	case 10:
-		arg2 = -(percent);
-		break;
-	case 11:
-		arg2 = +(percent);
-		break;
-	case 12:
-		arg2 = +(percent);
-		break;
-	case 13:
-		arg2 =  -(percent);
-		break;
-	case 14:
-		arg2 = -(percent);
-		break;
-	case 15:
-		arg2 = -(percent);
-		break;
-	case 16:
-		arg2 = -(percent);
-		break;
-	case 17:
-		arg2 = -(percent);
-		break;
-	case 18:
-		arg2 = -(percent);
-		break;
-	case 19:
-		arg2 = +(percent);
-		break;
-	default:
-		arg2 = +(percent);
-		if (temp == TRUE)
-		{
-			pDph_t->modulcount=-1;
-		}
-	}
-
-	*formpointer += mlsh1 (arg1,arg2);
-	//ph_t->parstochip[OUT_AV] += 3;
-	if (temp == TRUE)
-	{
-		pDph_t->modulcount++;
-	}
-}
-/* r_modulation */
-
-#endif /*english-hebrew*/
 /***********************************end of ph_draw.c********************************************/

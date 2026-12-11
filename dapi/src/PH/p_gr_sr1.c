@@ -1,9 +1,8 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -30,18 +29,15 @@
  * Rev  Who     Date            Description
  * ---  -----   -----------     -------------------------------------------- 
  * 001	GL		04/21/1997		BATS#357 Add/remove code for __osf__ build 
- * 002  EAB		04/29/1998 		Remove old non-functioning German code I'll
+ * 002  EAB		04/29/98 		Remove old non-functioning German code I'll
  *								also add a Bat report to really remove this
- *								and the non-function phsyl.c code.
- * 003	MGS		04/13/2000		Changes for integrated phoneme set 
- * 004  EAB     06/28/2000     	Unified Phoneme Set Changes 
- * 005 	CAB		10/18/2000		Changed copyright info
+ *								and the non-function phsyl.c code. 
  */
 
 #define NOCLUSTER   	0
 #define CLUSTER      	1
 #define CLUSTER_TRYS   	2 
-
+
 /*
  *      Function Name: get_stress_of_conson()      
  *
@@ -58,11 +54,8 @@
  *      Comments:
  *
  */                      
-
-static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compound_destress)
+static void get_stress_of_conson (PDPH_T pDph_t, short msym, short compound_destress)
 {
-	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
-	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	short                   m, mcl, cl, sy, stresslevel;
 	/* GL 04/21/1997  add this as the latest OSF code */
 	/* extern short            phcluster ();*/
@@ -104,18 +97,18 @@ static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compou
 				if (compound_destress == TRUE)
 				{
 					/* printf ("at sy stuff");*/
-					add_feature (pDph_t,FSTRESS_2, (short)(CURRPHONE) ); // NAL warning removal
+					add_feature (pDph_t,FSTRESS_2, CURRPHONE);
 				}
 				else
 				{
-					add_feature (pDph_t,FSTRESS_1, (short)(CURRPHONE) ); // NAL warning removal
+					add_feature (pDph_t,FSTRESS_1, CURRPHONE);
 				}
 			}
 			if (sy == S2)
 			{
 				if (compound_destress == FALSE)
 				{
-					add_feature (pDph_t,FSTRESS_2, (short)(CURRPHONE) ); // NAL warning removal
+					add_feature (pDph_t,FSTRESS_2, CURRPHONE);
 				}
 			}
 			/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
@@ -125,16 +118,16 @@ static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compou
 			{
 				if (compound_destress == FALSE)
 				{
-					add_feature (pDph_t,FSTRESS_2, (short)(CURRPHONE) ); // NAL warning removal
+					add_feature (pDph_t,FSTRESS_3, CURRPHONE);
 				}
 			}
 			if (sy == SEMPH)
 			{
-				add_feature (pDph_t,FEMPHASIS, (short)(CURRPHONE) ); // NAL warning removal
+				add_feature (pDph_t,FEMPHASIS, CURRPHONE);
 			}
 			return;
 		}
-		if ((phone_feature( pDph_t,sy & FSYLL) IS_PLUS))
+		if ((featb[sy] & FSYLL) IS_PLUS)
 		{
 			return;					   /* No stress before vowel */
 		}
@@ -146,7 +139,7 @@ static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compou
 	}
 
 }
-
+ 
 /*
  *      Function Name: get_next_bound_type()      
  *
@@ -160,11 +153,8 @@ static void get_stress_of_conson (LPTTS_HANDLE_T phTTS, short msym, short compou
  *      Comments:
  *
  */
-static void get_next_bound_type (LPTTS_HANDLE_T phTTS, short msym)
+static void get_next_bound_type (PDPH_T pDph_t, short msym)
 {
-	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
-	PDPH_T                  pDph_t = phTTS->pPHThreadData;
-
 	extern short            bounftab[];
 	short                   m;
 	short                   btyp;
@@ -212,11 +202,11 @@ static void get_next_bound_type (LPTTS_HANDLE_T phTTS, short msym)
 					btyp |= FWBEND;
 				}
 			}
-			add_feature (pDph_t,btyp, (short)(CURRPHONE) ); // NAL warning removal
+			add_feature (pDph_t,btyp, CURRPHONE);
 
 			return;
 		}
-		else if ((phone_feature( pDph_t,pDph_t->symbols[m]) & FSYLL) IS_PLUS)
+		else if ((featb[pDph_t->symbols[m]] & FSYLL) IS_PLUS)
 		{
 			return;					   /* Abort if see vowel first */
 		}
@@ -417,7 +407,7 @@ static void move_stdangle (LPTTS_HANDLE_T phTTS, short msym)
 			printf ("delete rule 5\n");
 #endif
 
-			delete_symbol (phTTS, (short)(m - 1) ); // NAL warning removal
+			delete_symbol (phTTS, m - 1);
 			return;
 		}
 		/* %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
@@ -436,11 +426,11 @@ static void move_stdangle (LPTTS_HANDLE_T phTTS, short msym)
 			printf ("delete rule 6\n");
 #endif
 
-			delete_symbol (phTTS, (short)(m - 1) ); // NAL warning removal
+			delete_symbol (phTTS, m - 1);
 			return;
 		}
-		else if (((phone_feature( pDph_t,pDph_t->symbols[m]) & FSYLL) IS_PLUS) &&
-				 (pDph_t->symbols[m] != GRP_EX))
+		else if (((featb[pDph_t->symbols[m]] & FSYLL) IS_PLUS) &&
+				 (pDph_t->symbols[m] != EX))
 		{
 			pDph_t->symbols[m - 1] = stdangle;	/* Found syllabic, put stress here */
 			pDph_t->user_durs[m - 1] = durdangle;

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -26,17 +25,15 @@
  *
  ***********************************************************************
  *    Revision History:
- * 001	11/06/1995	tek		add FLUSH_type_char subcode.
- * 002	12/13/1995	tek		merge dtex 
- * 003	03/01/1996	tek		added error codes for wrong-software-for-module
- * 004	04/21/1997	GL      BATS#360  remove spaces before "#define" or "#if" 
- * 005	09/25/1997	GL      change the dictionary pointer structure to support
- *							UK_english and language expansion and add "lang" item for
- *							PKT_set_dic and dma_set_dic data structure.
- * 006	06/22/1998	mfg     Added LANG_latin_american support
- * 007	10/05/1998  ETT     Added Linux code.
- * 008	06/12/2000	nal		warning removal (fuzzy #ifdefs)
- * 009	01/19/2001	cab		Fixed copyright info
+ * 06nov95	...tek		add FLUSH_type_char subcode.
+ * 13dec95	...tek		merge dtex 
+ * 01mar96	...tek		added error codes for wrong-software-for-module
+ * 21apr97      ...GL           BATS#360  remove spaces before "#define" or "#if" 
+ * 25sep97      ...GL           change the dictionary pointer structure to support
+ *                              UK_english and language expansion and add "lang" item for
+ *                              PKT_set_dic and dma_set_dic data structure.
+ * 22jun98		mfg     Added LANG_latin_american support
+ * 10/05/1998   ETT     Added Linux code.
  */
 
 #ifndef PCPORTH
@@ -81,16 +78,16 @@
 #define    	    POST_load_dsp		0x000D /* loading the default DSP code.. */
 
 	/*xxxx eab changed to free up bit for flush done*/
-
-#ifdef MSDOS			// NAL warning removal
-#define MODE_ready          0x1000                          /* module ready for next phase */
-#else
-#define MODE_ready          0xc000                    /*       module ready for next phase */
-#define READY_boot          0x0000                                                  
+#ifndef __linux__
+#define         MODE_ready                      0x1000                          /* module ready for next phase */
 #endif
-#define READY_kernel        0x0001                          
-#define FLUSH_DONE          0x2000                  /*xxx needed to interlock module*/
-#define MODE_error          0xf000
+#ifndef MSDOS
+#define               MODE_ready                      0xc000                    /*       module ready for next phase */
+#define               READY_boot                      0x0000                                                  
+#endif
+#define               READY_kernel            0x0001                          
+#define         FLUSH_DONE                      0x2000                  /*xxx needed to interlock module*/
+#define MODE_error                              0xf000
 
 #define CMD_mask                                        0xf000                  /* mask for command nibble */
 #define CMD_null                                        0x0000                  /* post status */

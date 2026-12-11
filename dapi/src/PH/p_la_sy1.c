@@ -1,8 +1,7 @@
 /* 
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incoporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -31,7 +30,6 @@
  *  001 MGS     03/25/1996  	Moved spanish dependent code from sphsyl.c to here
  *  002 SIK		07/12/1996  	Cleaning up and maintenance
  *  003	MFG		06/17/1998		Copied from p_la_sy1.c
- *  004 CAB		10/18/2000		Changed copyright info
  */
 
 unsigned char           ascky_check[] =
@@ -89,7 +87,7 @@ unsigned char          *syl_cons[] =
 
 void saysyllable (LPTTS_HANDLE_T phTTS) /* changed name from nsaysyllable MGS */
 {
-	int                     i;
+	int                     i, j, k, m;
 	int                     last, old_tot;
 	short                   temp_symbols[NPHON_MAX + SAFETY + 2];
 	short                   temp_user_durs[NPHON_MAX + SAFETY + 2];

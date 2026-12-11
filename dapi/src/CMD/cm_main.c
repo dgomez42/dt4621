@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -30,20 +29,17 @@
  *
  * Rev     Who     Date            Description
  * ---     -----   -----------     --------------------------------------------
- * 0001    tek     12/15/1995		merge dtex; this includes adding the 
- *                               		undocumented :vs command which only 
- *                                 		worked before because there were no other
- *                                 		:v commands. Note that the dtex version 
- *                                 		command isn't enabled for the dtpc.
- * 0002    sik     3/22/1996       	Re-structured and merged in the win95 code.
- * 0003	   SIK	   07/08/1996  	   	Cleaning up and maintenance
- * 0004	   GL	   04/21/1997	   	BATS#357  Add the code for __osf__ build 
- * 0005	   GL	   04/21/1997	   	BATS#360  remove spaces before "#define" or "#if" 
- * 0006    NS      05/02/1997      	Removed form-feed character.  Needed for stripper.
- * 0007    ETT     10/05/1998      	added linux code
- * 0008    mfg     10/29/1999      	added the FreeCMDThreadMemory declaration for Windows CE
- * 0009    NAL     05/23/2000      	Added function prototype (warning removal)
- * 0010 CAB			10/16/00		Changed copyright info
+ * 0001    tek     12/15/1995      merge dtex; this includes adding the 
+ *                                 undocumented :vs command which only 
+ *                                 worked before because there were no other
+ *                                 :v commands. Note that the dtex version 
+ *                                 command isn't enabled for the dtpc.
+ * 0002    sik     3/22/1996       Re-structured and merged in the win95 code.
+ * 0003	   SIK	   07/08/1996  	   Cleaning up and maintenance
+ * 0004	   GL	   04/21/1997	   BATS#357  Add the code for __osf__ build 
+ * 0005	   GL	   04/21/1997	   BATS#360  remove spaces before "#define" or "#if" 
+ * 0006    NS      05/02/1997      Removed form-feed character.  Needed for stripper.
+ * 0007    ETT     05oct98         added linux code
  */
 
 /*
@@ -53,11 +49,10 @@
 
 #include "cm_def.h"
 
-#if (defined  __linux__) || (defined UNDER_CE)
+#ifdef __linux__
 #include <stdlib.h>
 extern void FreeCMDThreadMemory(PCMD_T);
 #endif
-void FreeCMDThreadMemory(PCMD_T); // NAL warning removal
 
 /*
  * The following #ifdef must be before includes to defeat extern declarations.

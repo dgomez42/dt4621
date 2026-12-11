@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -26,8 +25,6 @@
  *
  ***********************************************************************
  *    Revision History:
- * 001	MGS		04/13/2000		Changes for integrated phoneme set 
- * 002 	CAB		10/18/2000		Changed copyright info
  *
  */
 
@@ -48,45 +45,45 @@ struct math_symbols math_table[] = {
 
 
 ASCKY_TAB ascky_tab[]	= {			/* Phoneme name table (again)	*/
-	{ 'e',	(PFSP <<PSFONT)+SP_E },
-	{ 'a',	(PFSP <<PSFONT)+SP_A },
-	{ 'i',	(PFSP <<PSFONT)+SP_I },
-	{ 'o',	(PFSP <<PSFONT)+SP_O },
-	{ 'u',	(PFSP <<PSFONT)+SP_U },
-	{ 'p',	(PFSP <<PSFONT)+SP_P },
-	{ 't',	(PFSP <<PSFONT)+SP_T },
-	{ 'k',	(PFSP <<PSFONT)+SP_K },
-	{ 'j',	(PFSP <<PSFONT)+SP_J },
-	{ 'f',	(PFSP <<PSFONT)+SP_F },
-	{ 'T',	(PFSP <<PSFONT)+SP_TH },
-	{ 's',	(PFSP <<PSFONT)+SP_S },
-	{ 'z',	(PFSP <<PSFONT)+SP_Z },
-	{ 'C',	(PFSP <<PSFONT)+SP_CH },
-	{ '1',	(PFSP <<PSFONT)+SP_NH },
-	{ '2',	(PFSP <<PSFONT)+SP_YH },
-	{ 'y',	(PFSP <<PSFONT)+SP_Y },
-	{ 'w',	(PFSP <<PSFONT)+SP_W },
-	{ 'W',	(PFSP <<PSFONT)+SP_WX },
-	{ 'l',	(PFSP <<PSFONT)+SP_L	},
-	{ 'L',	(PFSP <<PSFONT)+SP_LL	},
-	{ '1',	(PFSP <<PSFONT)+SP_NH },
-	{ 'N',	(PFSP <<PSFONT)+SP_NX	},
-	{ 'd',	(PFSP <<PSFONT)+SP_D	},
-	{ 'b',	(PFSP <<PSFONT)+SP_B	},
-	{ 'p',	(PFSP <<PSFONT)+SP_P	},
-	{ 'B',	(PFSP <<PSFONT)+SP_BH	},
-	{ 'g',	(PFSP <<PSFONT)+SP_G	},
-	{ 'D',	(PFSP <<PSFONT)+SP_DH},
-	{ 'm',	(PFSP <<PSFONT)+SP_M	},
-	{ 'n',	(PFSP <<PSFONT)+SP_N	},
-	{ 'G',	(PFSP <<PSFONT)+SP_GH	},
-	{ 'R',	(PFSP <<PSFONT)+SP_RR },
-	{ 'r',	(PFSP <<PSFONT)+SP_R	},
-	{ 'q',	(PFSP <<PSFONT)+SP_Q	},
-	{ 'V',	(PFSP <<PSFONT)+SP_V	},
-	{ 'I',	(PFSP <<PSFONT)+SP_IX	},
-	{ 'M',	(PFSP <<PSFONT)+SP_MX	},
-	{ 'P',	(PFSP <<PSFONT)+SP_PH	},
+	{ 'e',	E_E },
+	{ 'a',	E_A },
+	{ 'i',	E_I },
+	{ 'o',	E_O },
+	{ 'u',	E_U },
+	{ 'p',	E_P },
+	{ 't',	E_T },
+	{ 'k',	E_K },
+	{ 'j',	E_J },
+	{ 'f',	E_F },
+	{ 'T',	E_TH },
+	{ 's',	E_S },
+	{ 'z',	E_Z },
+	{ 'C',	E_CH },
+	{ '1',	E_NH },
+	{ '2',	E_YH },
+	{ 'y',	E_Y },
+	{ 'w',	E_W },
+	{ 'W',	E_WX },
+	{ 'l',	E_L	},
+	{ 'L',	E_LL	},
+	{ '1',	E_NH },
+	{ 'N',	E_NX	},
+	{ 'd',	E_D	},
+	{ 'b',	E_B	},
+	{ 'p',	E_P	},
+	{ 'B',	E_BH	},
+	{ 'g',	E_G	},
+	{ 'D',	E_DH},
+	{ 'm',	E_M	},
+	{ 'n',	E_N	},
+	{ 'G',	E_GH	},
+	{ 'R',	E_RR },
+	{ 'r',	E_R	},
+	{ 'q',	E_Q	},
+	{ 'V',	E_V	},
+	{ 'I',	E_IX	},
+	{ 'M',	E_MX	},
+	{ 'P',	E_PH	},
 	{ ',', 	COMMA	},
 	{ ' ',	WBOUND	},
 	{ '\t',	WBOUND	},

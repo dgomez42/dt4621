@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                             
- *	  Copyright © 2000 Force Computers, a Solectron Company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,11 +9,11 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
- *    authorized sublicensor.
+ *    only pursuant to a valid written license from Digital or an        
+ *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
  *    File Name:    ls_suff.c
@@ -50,10 +49,6 @@
  * 015  MFG		05/19/1998		excluded dbglog logging when build 16-bit code (MSDOS)	 
  * 016  GL		09/29/1998		clean up the formclass display in non-MSDOS section	 
  * 017  ETT		10/05/1998      Added Linux code.
- * 018	MGS		04/13/2000		Changes for integrated phoneme set 
- * 019  NAL     06/12/2000      cast params (warning removal)
- * 020	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 021 	CAB		10/16/00		Added copyright info
  *
  */
 
@@ -234,7 +229,7 @@ int ls_suff_suffix_find(LPTTS_HANDLE_T phTTS,unsigned char      __far *str_end,s
 							{
 								/* GL 06/19/1997  add one more argument */
 #ifdef GERMAN
-								stat=ls_dict_ufind_word(phTTS,0,(short)(hit_tail & hit_suff)); // NAL warning removal
+								stat=ls_dict_ufind_word(phTTS,0,(hit_tail & hit_suff));
 #else
 								stat=ls_dict_ufind_word(phTTS,0);
 #endif
@@ -243,7 +238,7 @@ int ls_suff_suffix_find(LPTTS_HANDLE_T phTTS,unsigned char      __far *str_end,s
 							if(DICT_ENTRY !=0 && stat != HIT)
 							{
 #ifdef GERMAN
-								stat = ls_dict_find_word(phTTS,(short)(hit_tail & hit_suff)); // NAL warning removal
+								stat = ls_dict_find_word(phTTS,(hit_tail & hit_suff));
 #else
 								stat = ls_dict_find_word(phTTS);
 #endif
@@ -256,7 +251,7 @@ int ls_suff_suffix_find(LPTTS_HANDLE_T phTTS,unsigned char      __far *str_end,s
 							{
 #ifndef MSDOS
                            	if(pKsd_t->dbglog)
-							fprintf((FILE *)pKsd_t->dbglog,"\nHITS(%s)",pLts_t->comp_str); /*mfg 04/24/98 added debug log support*/
+							fprintf(pKsd_t->dbglog,"\nHITS(%s)",pLts_t->comp_str); /*mfg 04/24/98 added debug log support*/
 #endif
 							printf("\nHITS(%s)",pLts_t->comp_str);
 							}
@@ -264,12 +259,12 @@ int ls_suff_suffix_find(LPTTS_HANDLE_T phTTS,unsigned char      __far *str_end,s
 							/* GL 04/28/98, send "g" for -en, -er, -es, -e */
 							if ((hit_tail & hit_suff) != 0 && hit_tail == 1)
 							{
-								ls_util_send_phone(phTTS,GR_G);
+								ls_util_send_phone(phTTS,G);
 							}
 							/* GL 04/28/98, send "v" for -en, -er, -es, -e */
 							if ((hit_tail & hit_suff) != 0 && hit_tail == 3)
 							{
-								ls_util_send_phone(phTTS,GR_V);
+								ls_util_send_phone(phTTS,V);
 							}
 #endif
 							ls_suff_append_pron(phTTS,sp);
@@ -279,7 +274,7 @@ int ls_suff_suffix_find(LPTTS_HANDLE_T phTTS,unsigned char      __far *str_end,s
 						{
 							pLts_t->fc_struct[pLts_t->fc_index] = 0;
 						}
-						for(i=0;(pLts_t->comp_str[i] = save_str[i]);i++);
+						for(i=0;pLts_t->comp_str[i] = save_str[i];i++);
 					} /* if(*sp++ == SF_REPLACE_WITH) */
 					bp = sbp;
 				} /* if(*sp++ == SF_REPLACE) */
@@ -471,7 +466,7 @@ void ls_suff_print_fc(LPTTS_HANDLE_T phTTS)
   
 #ifndef MSDOS
   if (pKsd_t->dbglog)	/*mfg 04/28/98 added debug support*/
-		fprintf((FILE *)pKsd_t->dbglog,"\n[:form ");
+		fprintf(pKsd_t->dbglog,"\n[:form ");
 #endif
 
 #ifdef PRINTFDEBUG
@@ -503,7 +498,7 @@ void ls_suff_print_fc(LPTTS_HANDLE_T phTTS)
 #endif
 #ifndef MSDOS
 			if (pKsd_t->dbglog)	/*mfg 04/28/98 added debug support*/
-				fprintf((FILE *)pKsd_t->dbglog," %s fc ",form_class_strings[i] );
+				fprintf(pKsd_t->dbglog," %s fc ",form_class_strings[i] );
 #endif
 
 			if (pKsd_t->logflag & LOG_FORM_TYPES)
@@ -528,7 +523,7 @@ void ls_suff_print_fc(LPTTS_HANDLE_T phTTS)
 #endif
 #ifndef MSDOS
 	  if (pKsd_t->dbglog)	/*mfg 04/28/98 added debug support*/
-		fprintf((FILE *)pKsd_t->dbglog,"\n  %d : unknown. \n",j);
+		fprintf(pKsd_t->dbglog,"\n  %d : unknown. \n",j);
 #endif
 	  if (pKsd_t->logflag & LOG_FORM_TYPES)
 	  {
@@ -549,7 +544,7 @@ void ls_suff_print_fc(LPTTS_HANDLE_T phTTS)
 #endif
 #ifndef MSDOS
 		if (pKsd_t->dbglog)	/*mfg 04/28/98 added debug support*/
-			fprintf((FILE *)pKsd_t->dbglog,"/ ");
+			fprintf(pKsd_t->dbglog,"/ ");
 #endif
 	}
 
@@ -560,7 +555,7 @@ void ls_suff_print_fc(LPTTS_HANDLE_T phTTS)
 #endif
 #ifndef MSDOS
 	if (pKsd_t->dbglog)	/*mfg 04/28/98 added debug support*/
-		fprintf((FILE *)pKsd_t->dbglog,"]\n");
+		fprintf(pKsd_t->dbglog,"]\n");
 #endif
 
   if (pKsd_t->logflag & LOG_FORM_TYPES)

@@ -112,6 +112,9 @@ extern TLOCK tl_gnInstanceCounter; // tek 27may98
 
 extern int *gpufdic_index;
 extern unsigned char *gpufdic_data;
+#ifdef DT499
+extern int far *gpufdic;	/* DECtalk 4.60 main dictionary (LTS) */
+#endif
 extern S32 gufdic_entries;
 extern S32 gufdic_bytes;
 extern HANDLE gufdicMapObject;

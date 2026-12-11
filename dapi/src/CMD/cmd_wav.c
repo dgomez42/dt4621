@@ -1,7 +1,6 @@
 /************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997, 1998. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -33,8 +32,6 @@
  * 003  CJL     03/18/1998  Removed specific path for dectalkf.h.
  * 004  ETT     05oct98     added linux code
  * 005  mfg		10/15/1998	for WINDOWS CE sndPlaySound() added to play wav files  
- * 006  mfg		10/10/2000	for WINDOWS CE pc support for the new compilier  
- * 007 	CAB		10/16/00	Changed copyright info
  */
 
 
@@ -47,9 +44,6 @@
 #ifdef WIN32
 #include <windows.h>
 #include <mmsystem.h>
-#ifdef UNDER_CE
-#include "cemm.h"
-#endif
 #endif
 
 /* GL 04/21/1997  change this for OSF build */
@@ -158,9 +152,6 @@ int cm_cmd_digitized(LPTTS_HANDLE_T phTTS)
 
 int cm_cmd_play(LPTTS_HANDLE_T phTTS)
 {
-
-#ifndef UNDER_CE
-
   int i;
   int iLength;
   int iError;
@@ -175,13 +166,11 @@ int cm_cmd_play(LPTTS_HANDLE_T phTTS)
   LPWAVEFORMATEX pWaveFormat;
   LPWAVEFORMATEX pOldWaveFormat;
   HMMIO hMmio = (int)NULL;
-#endif
   PKSD_T pKsd_t = phTTS->pKernelShareData;
   PCMD_T pCmd_t = phTTS->pCMDThreadData;
   /*
   LPTTS_HANDLE_T phTTS;
   */
-
   /********************************************************************/
   /*  Initialize local variables.                                     */
   /********************************************************************/
@@ -190,11 +179,9 @@ int cm_cmd_play(LPTTS_HANDLE_T phTTS)
 	wchar_t instring[128]={0x00};
 #endif
 
-#ifndef UNDER_CE
   bMulawFlag = FALSE;
   pWaveFormat = NULL;
   pOldWaveFormat = NULL;
-#endif
 
   /********************************************************************/
   /*  Get the text to speech handle.                                  */
@@ -219,7 +206,7 @@ int cm_cmd_play(LPTTS_HANDLE_T phTTS)
 	MultiByteToWideChar(CP_ACP,0,pCmd_t->pString[0],strlen(pCmd_t->pString[0]),&string,sizeof(string));
 
 
-	wcscpy(instring,TEXT("\\"));
+	wcscpy(instring,"\\");
 	wcscat(instring,string);
 
 
@@ -234,8 +221,6 @@ int cm_cmd_play(LPTTS_HANDLE_T phTTS)
 #endif
 
 
-#ifndef UNDER_CE
-
   if ( phTTS->dwOutputState == STATE_OUTPUT_AUDIO )
   {
 	/******************************************************************/
@@ -246,7 +231,7 @@ int cm_cmd_play(LPTTS_HANDLE_T phTTS)
 	{
 /* GL 04/21/1997  add this for OSF build */
 #ifdef WIN32
-	mmioClose( hMmio, 0 );
+	  mmioClose( hMmio, 0 );
 #endif
 #ifdef __osf__ 
 	  DTK_MMIO_CLOSE( hMmio, 0 );
@@ -607,14 +592,10 @@ int cm_cmd_play(LPTTS_HANDLE_T phTTS)
   }
 
   return(CMD_success);
-
-#endif
 }
 
 #endif /* WIN32 || __osf__ */
 
-
-#ifndef UNDER_CE
 /**********************************************************************/
 /**********************************************************************/
 /*  Function: wave_file_open                                          */
@@ -886,5 +867,3 @@ static HMMIO wave_file_open( char * file_name,
 }
 
 #endif
-
-#endif //UNDER_CE

@@ -1,7 +1,6 @@
 /************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights 
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -55,45 +54,45 @@
  * 020  sik     03/22/1996      Merge with win95 code.
  * 021  gl      04/03/1996      handle cmd_number same as cmd_count to fix the problem of setv command.
  * 022  MGS     04/23/1996      Added MSDOS #ifdefs for things forgotten by SIK
- * 023  MGS     05/16/1996      removed 2 if(lang_curr==LANG_spanish ||
- * 024  MGS     05/21/1996      SAY_WORD and SAY_LINE now both go through the preprocessor
- * 025  MGS     05/21/1996      Removed all the old text pre-processing rules
- * 026  SIK		07/16/1996      Cleaning up and maintenance 
- * 027  GL      07/30/1996      look for "]" for setting STATE_TOSS
- * 028  GL      08/01/1996      rollback some of escape sequence code int get_seq()
- * 029  MGS     08/02/1996      Added code for the new indexing in #ifdef NEW_INDEXING
- * 030  GL      08/22/1996      rollback to support the white space between "[" and ":" for state_brckert
- * 031  GL      08/30/1996      add PAR_INIT/PAR_INDEX_INIT for cmd_flushing
- * 032  GL      09/11/1996      add start_thread for debug window in WIN95
- * 033  GL      09/13/1996      change 0x9 to 0xb if the previous character is not
+ * 023  MGS             05/16/1996              removed 2 if(lang_curr==LANG_spanish ||
+ * 024  MGS             05/21/1996              SAY_WORD and SAY_LINE now both go through the preprocessor
+ * 025  MGS             05/21/1996              Removed all the old text pre-processing rules
+ * 026  SIK             07/16/1996              Cleaning up and maintenance 
+ * 027  GL              07/30/1996              look for "]" for setting STATE_TOSS
+ * 028  GL              08/01/1996              rollback some of escape sequence code int get_seq()
+ * 029  MGS             08/02/1996              Added code for the new indexing in #ifdef NEW_INDEXING
+ * 030  GL              08/22/1996              rollback to support the white space between "[" and ":" for state_brckert
+ * 031  GL              08/30/1996              add PAR_INIT/PAR_INDEX_INIT for cmd_flushing
+ * 032  GL              09/11/1996              add start_thread for debug window in WIN95
+ * 033  GL              09/13/1996              change 0x9 to 0xb if the previous character is not
  *                                                              return(0xd) and 0x9
- * 034  SIK     09/23/1996      Add old CMD_PARS code to support the VOCAL build
- * 035  GL      10/25/1996      initialize the index_counter
- * 036  GL      10/29/1996      move the mode_table processing code to getclause()
- * 037  GL      11/07/1996      fix the DTEX [:index reply xx] and DTPC [:say letter] extra space
+ * 034  SIK             09/23/1996              Add old CMD_PARS code to support the VOCAL build
+ * 035  GL              10/25/1996              initialize the index_counter
+ * 036  GL              10/29/1996              move the mode_table processing code to getclause()
+ * 037  GL              11/07/1996              fix the DTEX [:index reply xx] and DTPC [:say letter] extra space
  *                                                              bug.
- * 038  GL      11/22/1996      fix the text logging problem
- * 039  GL      12/04/1996      add [:skip cpg] support to skip code page translation.
- * 040  GL      12/13/1996      call cm_util_flush_init() for text flush
- * 041  GL      02/06/1997      add email help entry in debug mode help menu
+ * 038  GL              11/22/1996              fix the text logging problem
+ * 039  GL              12/04/1996              add [:skip cpg] support to skip code page translation.
+ * 040  GL              12/13/1996              call cm_util_flush_init() for text flush
+ * 041  GL              02/06/1997              add email help entry in debug mode help menu
  * 042  GL      03/18/1997      For BATS#301
- *                              add #ifdef to block away the bolck() call for WIN32/VOCAL build
+ *                                                              add #ifdef to block away the bolck() call for WIN32/VOCAL build
  * 043  GL      03/25/1997      For BATS#314
- *                              force SYNC after each control-K(oxb)
- * 044  GL      04/21/1997      BATS#357  Add the code for __osf__ build 
- * 045  GL      04/21/1997      BATS#360  remove spaces before "#define" or "#if" 
- * 046  GL      06/04/1997      BATS#382  posord need to initialized to zero in VOCAL mode 
- * 047  GL      06/04/1997      BATS#383  fix want2go problem in VOCAL mode 
- * 048  MGS     06/27/1997      BATS#397  increase consecutive whitespace check to 40
+ *                                                              force SYNC after each control-K(oxb)
+ * 044  GL              04/21/1997          BATS#357  Add the code for __osf__ build 
+ * 045  GL              04/21/1997              BATS#360  remove spaces before "#define" or "#if" 
+ * 046  GL              06/04/1997              BATS#382  posord need to initialized to zero in VOCAL mode 
+ * 047  GL              06/04/1997              BATS#383  fix want2go problem in VOCAL mode 
+ * 048  MGS             06/27/1997              BATS#397  increase consecutive whitespace check to 40
  *                              also move 001 debug switch to the right place.
  * 049  CL      06/25/1997      Move "#include <tts.h>" into WIN32 and _osf_ code block
  *                              to fix the process problem.
- * 050  GL      08/22/1997      For BATS#449, fix the Xerox Cash problem
+ * 050  GL              08/22/1997          For BATS#449, fix the Xerox Cash problem
  *                              skip the 0x80, 0x81, 0x82 and 0xff for WIN32 build.  This character will be
- *                              ignored in LTS but maintain in typing table.  The typing mode will
+ *                                                              ignored in LTS but maintain in typing table.  The typing mode will
  *                              bypass CMD. So it should not be harmful to remove them here.
- * 051	MGS		08/22/1997		Added timing for parser debug switch 8100
- * 052	MFG		04/28/98		added dbglog.txt logging for debug switch[:debug 8001]
+ * 051	MGS		08/22/1997	Added timing for parser debug switch 8100
+ * 052	MFG		04/28/98	added dbglog.txt logging for debug switch[:debug 8001]
  * 053  MFG		05/19/98		exclude dbglog logging when build 16-bit code (MSDOS)	
  * 054	mfg		06/29/98		added LANG_latin_american and LANG_british conditional feedback
  * 055  ETT     05oct98         added linux code 
@@ -101,10 +100,6 @@
  * 057	MGS		11/19/1998		BATS #812 fixed say-letter mode extra spaces 
  * 058	GL		12/17/1998		BATS#846 add say_fletter mode to skip control character 
  * 059	GL		01/13/1999		remove the dummy "if" in VOCAL area for 16 bits build
- * 060	MGS		10/05/2000		Redhat 6.2 and linux warning removal
- * 061  CAB		10/13/2000		Fixed copyright
- * 062	MGS		02/08/2001		Fixed linux compiler/envrionment issue
- * 063	MFG		02/28/2003		Merged in DECtalk version 5.00 changes
  */
 
 #if defined (WIN32) && defined (PRINTFDEBUG)
@@ -447,7 +442,7 @@ void _far cm_pars_loop(LPTTS_HANDLE_T phTTS)
  *      Comments:
  *
  */
-static void cm_pars_proc_char(LPTTS_HANDLE_T phTTS,unsigned int c, 
+void cm_pars_proc_char(LPTTS_HANDLE_T phTTS,unsigned int c, 
 						char *cbuf,int *cbufcnt,
 						int *pcnt,int *isAdigit,
 						int *sndtel,int *modechng,
@@ -1158,7 +1153,7 @@ void cm_pars_new_state(PCMD_T pCmd_t, int state)
  */
 
 	pCmd_t->p_count = 0;
-	pCmd_t->cmd_p_flag = 0;
+	pCmd_t->p_flag = 0;
 
 #ifdef DEBUGPARS
 		printf("CMD_PARS: cm_pars_new_state:\n");
@@ -1187,10 +1182,6 @@ void cm_pars_new_state(PCMD_T pCmd_t, int state)
 
 #else  /* Use new DTParser */
 
-#if defined (WIN32) && defined (PRINTFDEBUG) && defined _DEBUG
-extern int Thread_Alive;
-extern int in_winmain;
-#endif
 
 /*set debug printing on */
 /*#define DEBUGPARS 1   */
@@ -1223,9 +1214,7 @@ void _far cm_pars_loop(LPTTS_HANDLE_T phTTS)
 	PCMD_T pCmd_t = 0;
 	PKSD_T pKsd_t = 0; 
 	unsigned short temp;
-#if defined (WIN32) && defined (PRINTFDEBUG)
 	short windbg_flag=0;
-#endif
 
 	/* MVP : Add a variable for kernel share data and initialize it */
 	pCmd_t = phTTS->pCMDThreadData;
@@ -1244,9 +1233,10 @@ void _far cm_pars_loop(LPTTS_HANDLE_T phTTS)
 
 #if defined (WIN32) && defined (PRINTFDEBUG)
 		/* open debug window for window environement */
-		if ((Thread_Alive == 0) && (in_winmain==0) && (pKsd_t->debug_switch != 0 || pKsd_t->logflag != 0))
+		if ((windbg_flag == 0) && (pKsd_t->debug_switch != 0 || pKsd_t->logflag != 0))
 		{
 			WINstart_thread();
+			windbg_flag = 1;
 		}
 #endif
 		/* display debug switch manual once */
@@ -1278,7 +1268,7 @@ void _far cm_pars_loop(LPTTS_HANDLE_T phTTS)
 		{
 #ifndef MSDOS
 			if (pKsd_t->dbglog)		/* mfg added for dbglog.txt suport*/
-			fprintf((FILE *)pKsd_t->dbglog,"\nCMD input:%c(%x)",pCmd_t->ParseChar,pCmd_t->ParseChar);
+			fprintf(pKsd_t->dbglog,"\nCMD input:%c(%x)",pCmd_t->ParseChar,pCmd_t->ParseChar);
 #endif
 			printf("\nCMD input:%c(%x)",pCmd_t->ParseChar,pCmd_t->ParseChar);
 		}
@@ -1286,6 +1276,28 @@ void _far cm_pars_loop(LPTTS_HANDLE_T phTTS)
 		/* try to flush data for TAB, GL. 9/13/1996     */
 		/* hack for the table reading                           */
 		/* it should take care of regular text with leading TAB */
+		/* GL. 10/29/1996,  implement the mode_table to force HT, CR and LF to become
+		   a contol-k.  Move the code to cm_text.c getclause() */
+#if 0
+		if ((pKsd_t->modeflag & MODE_TABLE) == 0)
+		{
+			if (pCmd_t->ParseChar == 0x9)
+			{
+//                              if (pCmd_t->last_char != 0xd && pCmd_t->last_char != 0x9)
+				if ((char_types[pCmd_t->last_char] & MARK_space) == 0)
+					pCmd_t->ParseChar = 0xb;
+				else
+					pCmd_t->ParseChar = ' ';
+			}
+		}
+		else
+		{
+			if (pCmd_t->ParseChar == 0x9 || pCmd_t->ParseChar == 0xa || pCmd_t->ParseChar == 0xd)
+			{
+				pCmd_t->ParseChar = 0xb;
+			}               
+		}
+#endif  
 		/* MGS 06/27/1997  BATS#397 increase the number to 40 */
 		/* force to flush if see too many consecutive whitespace */
 		if ((char_types[pCmd_t->ParseChar] & MARK_space)!=0 && (char_types[pCmd_t->last_char] & MARK_space)!=0)
@@ -1605,7 +1617,7 @@ void cm_pars_new_state(PCMD_T pCmd_t, int state)
 	 */
 
 	pCmd_t->p_count = 0;
-	pCmd_t->cmd_p_flag = 0;
+	pCmd_t->p_flag = 0;
 
 #ifdef DEBUGPARS
 		printf("CMD_PARS: cm_pars_new_state:\n");
@@ -1685,24 +1697,11 @@ unsigned int cm_pars_getseq(LPTTS_HANDLE_T phTTS)
   while(TRUE)
     {
       /* GL 04/21/1997  change this for OSF build */
-#if defined (WIN32) || defined (__osf__) || defined (__linux__) || defined VXWORKS || defined _SPARC_SOLARIS_
-#ifdef CUP28PROJECT 
-	  //special temp hack for mit to read kjhkj,kjlkj as two phrases--no comma pronounced 
-      if(pCmd_t->lastchar == ',')
-	  {
-	  c = ' ';
-	  }
-	  else
-	  {
-#endif
-
+#if defined (WIN32) || defined (__osf__) || defined (__linux__)
       read_pipe( pKsd_t->cmd_pipe, &inchar, 1 );
       
       c = (int)inchar;
-#ifdef CUP28PROJECT
-	  }
-      pCmd_t->lastchar = c;
-#endif
+      
       /* GL 08/21/1997 for BATS#449 fix the Xeorx Crash problem */
       /* 0xff will be threw away in LTS even go through here */
       /*

@@ -1,7 +1,6 @@
 /************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -10,9 +9,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -46,21 +45,12 @@
  * xx	tek		07jan98		support visual notification in DAPI (bats 546)
  * xx	tek		12feb98		fix detection of no-more-audio in WFASTP
  * 011  MGS		05/22/1998	Added include pf playaudd.h for __osf__
- * xx	tek		16sep98		change WFASTP to bail out on reset
+ * xx		tek	16sep98		change WFASTP to bail out on reset
  * xx	tek		30sep98		free visual marks on reset to avoid memory leak
- * 014  ETT		10/05/1998  Added Linux code.
+ * 014  ETT		10/05/1998      Added Linux code.
  * 014	GL		11/20/1998	BATS#828 use VTM_DEBUG to replace _DEBUG
  * 015	tek		13jan98		bats850: use PumpModeMessage when sleeping.
  * 016	mfg	    13apr99		to fixed ACCESS32 studder for ARM211 tek fix
- * 017  nal		06/12/2000	Warning removal
- * 018	MGS		07/14/2000	Sapi 5 additions
- * 019	MGS		10/05/2000	Redhat 6.2 and linux warning removal
- * 020 	CAB		10/16/2000	Changed copyright info
- * 021	MFG		12/21/2000	fixed Windows CE warnings
- * 022	MGS		02/08/2001	Added some Linux debugging code
- * 023  CAB		02/12/2001	Updated copyright info
- * 024	MGS		02/28/2001	Merged in base changes needed for ACCESS32 merge
- * 025	MGS		03/27/2001	Visual marks for Tru64
  */
 
 /**********************************************************************/
@@ -83,9 +73,6 @@
 #if defined (__osf__) || defined (__linux__)
 #include "playaudd.h"
 #include "opthread.h"
-#include <sys/time.h>
-#include <unistd.h>
-#include <stdlib.h>
 #ifndef __linux__
 #include <mmsystem.h>
 #endif
@@ -99,18 +86,6 @@
 #include "vtminst.h"            /* MVP MI */
 #endif
 /*extern FILE * pFileDebug;*/  /*MVP MI comment it out :never used */
-
-#ifdef UNDER_CE
-extern DWORD timeGetTime(void);
-#endif
-#ifdef VTM_DEBUG
-#if defined __osf__ || defined __linux__
-#undef timeGetTime
-#define timeGetTime() (unsigned long)(time(NULL))
-#undef OutputDebugString
-#define OutputDebugString(x) printf(x)
-#endif	/* defined __osf__ || defined __linux__ */
-#endif	/* VTM_DEBUG */
 
 /**********************************************************************/
 /*  Symbol Definitions                                                */
@@ -157,14 +132,12 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 {
   DWORD control;
   DWORD	dwSampleToWaitFor=0;	//tek 07aug97 sapi notifications
-//#ifdef WIN32 // this is for visual notifications.  we may want to turn these on for UNIX
   DWORD dwTimeSamplePlayed=0;	// tek 08jan98 bats 546
-//#endif
   DWORD dwSyncParams[3];
   LPAUDIO_HANDLE_T pAudioHandle;
   /*MVP : Get the instance kernel_share data structure,instance VTM thread data */
   PKSD_T pKsd_t = phTTS->pKernelShareData;
-  //PVTM_T pVtm_t = phTTS->pVTMThreadData; // MGS warning removal
+  PVTM_T pVtm_t = phTTS->pVTMThreadData;
   LPARAM	lparmIndexValue=0; // 01aug97 bats 404 et al
   
 #if defined (__osf__) || defined (__linux__)
@@ -228,16 +201,12 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 		// this is a lot like the index types below, but that was getting so 
 		// cluttered that I put it in a separate case arm. 
 		read_pipe( pKsd_t->sync_pipe, dwSyncParams, 3 );  // get the rest of the pkt
-//#ifdef WIN32 // tek 08jan98 we only process these for WIN32 for now.
+#ifdef WIN32 // tek 08jan98 we only process these for WIN32 for now.
 		// wait for it to play
 		if (dwSyncParams[2]) //toss nulls
 		{
-#ifdef __osf__ 
-			PVISUAL_DATA pvdData = (PVISUAL_DATA)((((long)(dwSyncParams[1])) << 32) | (long)(dwSyncParams[2])); // tek 21sep98
-#else
 			PVISUAL_DATA pvdData = (PVISUAL_DATA)(dwSyncParams[2]); // tek 21sep98
-#endif
-			dwSampleToWaitFor = (DWORD)((PVISUAL_DATA)(pvdData))->qTimeStamp&0x00000000FFFFFFFF; // NAL warning removal
+			dwSampleToWaitFor = ((PVISUAL_DATA)(dwSyncParams[2]))->qTimeStamp&0x00000000FFFFFFFF;
 			// tek 03sep97 note that we always get a visual notification before we send any samples, 
 			// so we need to bump this by one so that this first notification doesn't happen
 			// before we catually start playing audio..
@@ -320,12 +289,9 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 				  PHONEME_TAG ptTag;
 				  // fill in the fields..
 				  ptTag.pmData.cThisPhoneme = pvdData->cEnginePhoneme;
-				  ptTag.pmData.cNextPhoneme = '\0'; // NAL warning removal
+				  ptTag.pmData.cNextPhoneme = NULL;
 				  ptTag.pmData.wDuration = (WORD)(pvdData->dwDuration);
 
-#if defined __osf__ || defined __linux__
-				if (phTTS->uiID_Visual_Message!=0xDEADC0DE)
-#endif
 				  Report_TTS_Status(  phTTS,
 								phTTS->uiID_Visual_Message,
 								(WPARAM)dwTimeSamplePlayed,
@@ -337,7 +303,7 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 #endif //OLEDECTALK
 			}
 		}
-//#endif //WIN32
+#endif //WIN32
 
 	break; // end of SPC_type_visual
 
@@ -347,7 +313,6 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 	case (SPC_type_index|SPC_subtype_wordpos):
 	case (SPC_type_index|SPC_subtype_start):
 	case (SPC_type_index|SPC_subtype_stop):
-	case (SPC_type_index|SPC_subtype_volume):
 	// tek 15aug97 these are now all changed to always either process the
 	// mark or free the contained memory,
 
@@ -440,6 +405,9 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 			break;
 
 		  default:
+#ifdef DTUSB
+			{ extern void rt_index_mark(unsigned,unsigned); rt_index_mark((unsigned)dwSyncParams[0], (unsigned)dwSampleToWaitFor); }
+#endif
  			Report_TTS_Status(phTTS,phTTS->uiID_Index_Message,(WPARAM)TTS_INDEX_MARK,(LPARAM)dwSyncParams[0]);
 			break;
 		  } // switch
@@ -515,8 +483,8 @@ OP_THREAD_ROUTINE(sync_main, LPTTS_HANDLE_T phTTS)
 /*  Output:                                                           */
 /*                                                                    */
 /*    time, in system milliseconds, when the sample actually played.                 */
-/*    (note that this is a bogus number for non-Windows at this point;*/
-/*    other systems don't use the information.)                       */
+/*    (note that this is a bogus number for non-Windows at this point;
+/*    other systems don't use the information.)
 /*                                                                    */
 /**********************************************************************/
 
@@ -529,19 +497,15 @@ static DWORD WaitForAudioSampleToPlay( PKSD_T pKsd_t ,
 	UINT uiPhCount;
 	UINT uiLtsCount;
 	int	iQueueCount;
-	DWORD dwPosition=0;
+	DWORD dwPosition;
 	int iSleepTimeInMsec;
 	MMRESULT mmStatus;
 	double		dMsecPerSample=0;	//22may97 tek
 	DWORD	dwTime=0;	// tek 08jan98 bats 546 this generally
 	// holds the current system time, but is
 	// not used for OSF.
-#if defined __osf__ || defined __linux__
-	struct timeval tv;
-#endif
-
 #ifndef OLEDECTALK // tek 30jun97 not used in SAPI
-	//WAVEFORMATEX	wfexWaveFormat;	//22may97 tek // NAL warning removal
+	WAVEFORMATEX	wfexWaveFormat;	//22may97 tek
 #endif //OLEDECTALK
 	
 	//22may97 tek calculate the factor we use to figure our sleeps
@@ -584,10 +548,6 @@ static DWORD WaitForAudioSampleToPlay( PKSD_T pKsd_t ,
 		// we only keep track of time on windows systems
 		dwTime = timeGetTime();
 #endif //WIN32
-#if defined __osf__ || defined __linux__
-		gettimeofday(&tv,NULL);
-		dwTime=(tv.tv_sec%1000000)*1000 + (tv.tv_usec/1000);
-#endif
 		
 #ifdef VTM_DEBUG
 		{
@@ -643,12 +603,7 @@ static DWORD WaitForAudioSampleToPlay( PKSD_T pKsd_t ,
 						iQueueCount = (qwCount>0) ? 1:0;
 					}
 #else //OLEDECTALK
-#ifdef SAPI5DECTALK
-					iQueueCount = pAudioHandle->pAudioQueue->iQueueCount; // tek 07apr99 DAPI needs this too, at least on CE
-#else
 					iQueueCount = pAudioHandle->pPlayAudioRing->iQueueCount; // tek 07apr99 DAPI needs this too, at least on CE
-#endif
-
 #endif //OLEDECTALK
 					
 #ifdef VTM_DEBUG
@@ -730,7 +685,7 @@ static DWORD WaitForAudioSampleToPlay( PKSD_T pKsd_t ,
 		  OutputDebugString(szTemp);
 	  }
 #endif //VTM_DEBUG  
-	  lTemp = (long)( ((long)dwPosition-(long)dwSampleNumber) * dMsecPerSample ); // NAL warning removal
+	  lTemp = ((long)dwPosition-(long)dwSampleNumber) * dMsecPerSample;
 	  dwTime  = dwTime - lTemp;
 #ifdef VTM_DEBUG
 	  {

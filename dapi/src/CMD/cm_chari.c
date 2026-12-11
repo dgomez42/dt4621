@@ -1,9 +1,8 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
- *    Digital Equipment Corporation 1995, 1996. All rights reserved.
+ *                           Coryright (c)
+ *    _ Digital Equipment Corporation 1995, 1996. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
  *    Government is subject to restrictions as set forth in subparagraph
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computer Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -31,16 +30,15 @@
  * Rev	Who		Date		Description
  * ---  ------	-----------	--------------------------------------------
  *	
- * 001	CJL		01/25/1996	Added comments to each entry for sanity.
+ * 001	CJL		1/25/96		Added comments to each entry for sanity.
  *                   		Updated MARKs for non-English chars.
- * 002	CJL		01/26/1996 	Corrected ASCII to ISO for > 7E.
- * 003	GL		02/01/1996  change 0xa1, 0xb7 and 0xbf to _punct
- * 004	EAB		02/02/1996  add new table nchar_types[] for Span Pre-processing.
- * 005	GL		02/12/1996  restore 0xdf to MARK_cons
- * 006	MGS		05/15/1996	Removed EAB's char_ntypes table
+ * 002	CJL		1/26/96 	Corrected ASCII to ISO for > 7E.
+ * 003	GL		2/01/96   	change 0xa1, 0xb7 and 0xbf to _punct
+ * 004	EAB		2/02/96  	add new table nchar_types[] for Span Pre-processing.
+ * 005	GL		2/12/96   	restore 0xdf to MARK_cons
+ * 006	MGS		15-MAY-1996	Removed EAB's char_ntypes table
  *							this table is now in par_char.c with the 
  *							name parser_char_types
- * 007	CAB		10/18/2000	Changed copyright info and formatted comments
  *
  */
 

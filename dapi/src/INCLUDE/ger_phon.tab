@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -26,12 +25,9 @@
  ***********************************************************************
  *    Revision History:
  *    
- *	001	3/27/96   	GL  	0x61 in the reverse table should be (A) instead
- *                 		    (AH)
- *  002	6/29/98   	GL    	BATS#702 add DOUBLCONS marker "&"
- *  003	04/13/2000	MGS		Changes for integrated phoneme set 
- *  004 10/16/00	CAB		Changed copyright info
- *  005 2/21/01		EAB		Added in new short vowels phonemes and correct rev_asci errors in table. 
+ *    3/27/96   GL      0x61 in the reverse table should be (A) instead
+ *                      (AH)
+ *    6/29/98   GL      BATS#702 add DOUBLCONS marker "&"
  */
 
 
@@ -42,16 +38,15 @@ unsigned char german_ascky[] =  {
 
 	'_',    'a',    'E',    'V',    '@',    'I',    'c',    'Q', 
 	'U',    'Y',    '1',    '2',    '7',    '3',    '4',    'q',
-	'5',    '6',    'A',    'W',    'H',    '8',    '^',    '9',
+	'5',    'y',    'A',    'W',    'H',    '8',    '^',    '9',
 	'%',    'j',    'l',    'r',    'R',    'h',    'm',    'n',
 	'G',    'L',    'M',    'N',    'f',    'v',    's',    'z',
 	'S',    'Z',    'x',    'X',    'p',    'b',    't',    'd',
 	'k',    'g',    '|',    'P',    'T',    'J',    'C',    '?',
-	'i',    'e',    'o',    'u',    'y', 
 
 /* place holders for null range */
 
-	     0,      0,      0,
+	0,      0,      0,      0,      0,      0,      0,      0,
 	0,      0,      0,      0,      0,      0,      0,      0,
 	0,      0,      0,      0,      0,      0,      0,      0,
 	0,      0,      0,      0,      0,      0,      0,      0,
@@ -62,7 +57,7 @@ unsigned char german_ascky[] =  {
 
 	'~',    '=',    '`',    '\'',   '"',	'/',	'\\',	'<',	
 	'-',    '*',    '#',    ' ',    '(',    ')',    ';',    ',',
-	'.',    '?',    '!',    '+',    '^',    '&',	'>'
+	'.',    '?',    '!',    '+',    '^',    '&'
 };
 #ifndef VMS
 unsigned int german_ascky_rev[] = {
@@ -84,44 +79,44 @@ unsigned int german_ascky_rev[] = {
 /* 0x20 */
 
 	PGR(WBOUND),    PGR(EXCLAIM),   PGR(SEMPH),     PGR(HYPHEN),
-	NULL_ASCKY,     PGR(GR_ON),        NULL_ASCKY,     PGR(S1),
+	NULL_ASCKY,     PGR(ON),        NULL_ASCKY,     PGR(S1),
 	PGR(PPSTART),   PGR(VPSTART),   PGR(MBOUND),    PGR(NEW_PARAGRAPH),
 	PGR(COMMA),     PGR(SBOUND),    PGR(PERIOD),    PGR(HAT_RISE),
 
 /* 0x30 */
 
-	PGR(GR_ON),        PGR(GR_AH),        PGR(GR_EH),        PGR(GR_IH),
-	PGR(GR_OH),        PGR(GR_UH),        PGR(GR_UEH),        PGR(GR_AEH),
-	PGR(GR_AN),        PGR(GR_UM),        PITCH_CHANGE,      PGR(RELSTART),
-	PGR(HAT_RF),       PGR(S3),           NULL_ASCKY,        PGR(QUEST),
+	PGR(ON),        PGR(AH),        PGR(EH),        PGR(IH),
+	PGR(OH),        PGR(UH),        PGR(EU),        PGR(AEH),
+	PGR(AN),        PGR(UM),        PITCH_CHANGE,   PGR(RELSTART),
+	PGR(HAT_RF),    PGR(S3),        NULL_ASCKY,     PGR(QUEST),
 
 /* 0x40 */
 
-	PGR(GR_EX),        PGR(GR_EI),        NULL_ASCKY /*PGR(GR_B)*/,         PGR(GR_TJ),
-	NULL_ASCKY/*PGR(GR_D)*/,         PGR(GR_E),         NULL_ASCKY /*PGR(GR_F)*/,         PGR(GR_NG),
-	PGR(GR_EU),        PGR(GR_I),         PGR(GR_DJ),        NULL_ASCKY/*PGR(GR_K)*/,
-	PGR(GR_EL),        PGR(GR_EM),        PGR(GR_EN),        NULL_ASCKY/*PGR(GR_O)*/,
+	PGR(EX),        PGR(EI),        PGR(B),         PGR(TJ),
+	PGR(D),         PGR(E),         PGR(F),         PGR(NG),
+	PGR(EU),        PGR(I),         PGR(DJ),        PGR(K),
+	PGR(EL),        PGR(EM),        PGR(EN),        PGR(O),
 
 /* 0x50 */
 
-	PGR(GR_PF),        PGR(GR_OE),        PGR(GR_R),         PGR(GR_SH),
-	PGR(GR_TS),        PGR(GR_U),         PGR(GR_AE),        PGR(GR_AU),
-	PGR(GR_KH),        PGR(GR_UE),        PGR(GR_ZH),        NULL_ASCKY,
-	PGR(S1),        NULL_ASCKY,     PGR(GR_IM),        PGR(SIL),
+	PGR(PF),        PGR(OE),        PGR(R),         PGR(SH),
+	PGR(TS),        PGR(U),         PGR(AE),        PGR(AU),
+	PGR(KH),        PGR(UE),        PGR(ZH),        NULL_ASCKY,
+	PGR(S1),        NULL_ASCKY,     PGR(IM),        PGR(SIL),
 
 /* 0x60 */
 	
-	PGR(S2),		   PGR(GR_A),         PGR(GR_B),         PGR(GR_O),
-	PGR(GR_D),         PGR(GR_EH),        PGR(GR_F),         PGR(GR_G),
-	PGR(GR_H),         PGR(GR_I1),        PGR(GR_J),         PGR(GR_K),
-	PGR(GR_L),         PGR(GR_M),         PGR(GR_N),         PGR(GR_O1),
+	PGR(S2),        PGR(A),         PGR(B),         PGR(O),
+	PGR(D),         PGR(EH),        PGR(F),         PGR(G),
+	PGR(H),         PGR(IH),        PGR(J),         PGR(K),
+	PGR(L),         PGR(M),         PGR(N),         PGR(OH),
 
 /* 0x70 */
 	
-	PGR(GR_P),         PGR(GR_OEH),       PGR(GR_RR),                PGR(GR_S),
-	PGR(GR_T),         PGR(GR_U1),        PGR(GR_V),                 NULL_ASCKY,
-	PGR(GR_CH),        PGR(GR_Y1),       PGR(GR_Z),                 NULL_ASCKY,
-	PGR(GR_Q),         NULL_ASCKY,     PGR(BLOCK_RULES),       NULL_ASCKY
+	PGR(P),         PGR(OEH),       PGR(RR),                PGR(S),
+	PGR(T),         PGR(UH),        PGR(V),                 NULL_ASCKY,
+	PGR(CH),        PGR(UEH),       PGR(Z),                 NULL_ASCKY,
+	PGR(Q),         NULL_ASCKY,     PGR(BLOCK_RULES),       NULL_ASCKY
 };
 #endif
 unsigned char   german_arpa[] = {
@@ -143,7 +138,7 @@ unsigned char   german_arpa[] = {
 	'o',    'h',           /* 14   = 4 */
 	'o',    'z',           /* 15   = q */
 	'u',    'h',           /* 16   = 5 */
-	'u',    'z',           /* 17   = 6 */
+	'u',    'z',           /* 17   = y */
 	'e',    'i',           /* 18   = A */
 	'a',    'u',           /* 19   = W */
 	'e',    'u',           /* 20   = H */
@@ -185,12 +180,12 @@ unsigned char   german_arpa[] = {
 		   
 /* place holders for null range */
 
-	'i', '1',              /* 56  = i */
-	'e', '1',              /* 57  = e */
-	'o', '1',              /* 58  = o  */
-	'u', '1',              /* 59  = u */
+	0,      0,             /* 56  = */
+	0,      0,             /* 57  = */
+	0,      0,             /* 58  = */
+	0,      0,             /* 59  = */
 
-	'y', '1',              /* 60  = y */
+	0,      0,             /* 60  = */
 	0,      0,             /* 61  = */
 	0,      0,             /* 62  = */
 	0,      0,             /* 63  = */
@@ -234,28 +229,26 @@ unsigned char   german_arpa[] = {
 	0,      0,             /* 98  = */
 	0,      0,             /* 99  = */
 
-	'~',	' ',	/* BLOCK_RULES =	~	*/
-	'=',	' ',	/* S3 =  			=	*/
-	'`',	' ',	/* S2 = 			` 	*/
-	'\'',	' ',	/* S1 =				' 	*/
-	'\"',	' ',	/* SEMPH =			"   */
-	'/',	' ',	/* HAT_RISE  = 		/	*/
-	'\\',	' ',	/* HAT_FALL  = 		\	*/
-	'/',	'\\',	/* HAT_RF  = 		<	*/
-	'-',	' ',	/* SBOUND  =		-	*/
-	'*',	' ',	/* MBOUND  = 		*	*/
-	'#',	' ',	/* HYPHEN  = 		#	*/
-	' ',	' ',	/* WBOUND  = 	 		*/
-	'(',	' ',	/* PPSTART =		(	*/
-	')',	' ',	/* VPSTART = 		)	*/
-	';',	' ',	/* RELSTART  = 		;	*/
-	',',	' ',	/* COMMA  =			,	*/
-	'.',	' ',	/* PERIOD =			.	*/
-	'?',	' ',	/* QUEST  =			?	*/
-	'!',	' ',	/* EXCLAIM  = 		!	*/
-	'+',	' ',	/* NEW_PARAGRAPH =	+	*/
-	'^',	' ',	/* SPECIALWORD =	^	*/
-	'&',	' ',	/* LINKRWORD =		&	*/
-	'>',	' '		/* DOUBLCONS =		>	*/
-};			       
-
+	'~',    ' ',           /* BLOCK_RULES =  ~      */
+	'=',    ' ',           /* S3 =           =      */
+	'`',    ' ',           /* S2 =           `      */
+	'\'',   ' ',           /* S1 =           '      */
+	'\"',	' ',	       /* SEMPH =	 " */
+	'/',    ' ',           /* HAT_RISE  =    /      */
+	'\\',   ' ',           /* HAT_FALL  =    \      */
+	'/',    '\\',          /* HAT_RF  =      <      */
+	'-',    ' ',           /* SBOUND  =      -       */
+	'*',    ' ',           /* MBOUND  =      *      */
+	'#',    ' ',           /* HYPHEN  =      #      */
+	' ',    ' ',           /* WBOUND  =             */
+	'(',    ' ',           /* PPSTART =      (      */
+	')',    ' ',           /* VPSTART =      )      */
+	';',    ' ',           /* RELSTART  =    ;      */
+	',',    ' ',           /* COMMA  =       ,      */
+	'.',    ' ',           /* PERIOD =       .      */
+	'?',    ' ',           /* QUEST  =       ?      */
+	'!',    ' ',           /* EXCLAIM  =     !      */
+	'+',    ' ',           /* NEW_PARAGRAPH = +     */
+	'^',    ' ',
+	'&',    ' '                        /* DOUBLCONS marker = &      */
+};                             

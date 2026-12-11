@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright ©
- *	  Copyright © 2000-2001 Force Computers Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -25,13 +24,11 @@
  *
  ***********************************************************************
  *    Revision History:
- *  001	CJL		02/08/1995	Added code to exclude multiple
- *							inclusions and included spa_def.h
- *	002	MFG		06/19/1998	Cpoied from file spa_phon.tab to support latin american 
- *	003	GL		11/03/1998	BATS#785 use "v" instead of "V" for LA_V in ascky symbol 
- *	004	GL		11/19/1998	BATS#825 add "S2" support in reverse ascky table 
- * 	005	MGS		04/13/2000	Changes for integrated phoneme set 
- *	006	CAB		01/19/2001	Fixed copyright info
+ *  08-FEB-1995 Carl Leeber, Added code to exclude multiple
+ *              inclusions and included spa_def.h
+ *	002	MFG	06/19/1998	Cpoied from file spa_phon.tab to support latin american 
+ *	003	GL	11/03/1998	BATS#785 use "v" instead of "V" for E_V in ascky symbol 
+ *	004	GL	11/19/1998	BATS#825 add "S2" support in reverse ascky table 
  */
 
 #ifndef LA_PHONTAB
@@ -65,7 +62,7 @@ unsigned char la_ascky[] = {
 
 	'~',    '=',    '`',    '\'',   '"',	'/',	'\\',	'<',	
 	'-',    '*',    '#',    ' ',    '(',    ')',    ';',    ',',
-	'.',    '?',    '!',    '+',	'^' ,	'&',	'>'
+	'.',    '?',    '!',    '+'
 };
 
 unsigned int la_ascky_rev[] = {
@@ -93,37 +90,37 @@ unsigned int la_ascky_rev[] = {
 
 /* 0x30 */
 
-	NULL_ASCKY,     PLA(LA_NH),     PLA(LA_YH),     NULL_ASCKY,
+	NULL_ASCKY,     PLA(E_NH),     PLA(E_YH),     NULL_ASCKY,
 	NULL_ASCKY,     NULL_ASCKY,     NULL_ASCKY,     NULL_ASCKY,
 	NULL_ASCKY,     NULL_ASCKY,     PITCH_CHANGE,   PLA(RELSTART),
 	PLA(HAT_RF),   PLA(S3),       NULL_ASCKY,     PLA(QUEST),
 
 /* 0x40 */
 
-	NULL_ASCKY,     NULL_ASCKY,     PLA(LA_BH),     PLA(LA_CH),     
-	PLA(LA_DH),     NULL_ASCKY,     NULL_ASCKY,     PLA(LA_GH),     
-	NULL_ASCKY,     PLA(LA_IX),     NULL_ASCKY,     NULL_ASCKY,
-	PLA(LA_LL),     PLA(LA_MX),     PLA(LA_NX),     NULL_ASCKY,
+	NULL_ASCKY,     NULL_ASCKY,     PLA(E_BH),     PLA(E_CH),     
+	PLA(E_DH),     NULL_ASCKY,     NULL_ASCKY,     PLA(E_GH),     
+	NULL_ASCKY,     PLA(E_IX),     NULL_ASCKY,     NULL_ASCKY,
+	PLA(E_LL),     PLA(E_MX),     PLA(E_NX),     NULL_ASCKY,
 
 /* 0x50 */
 
-	PLA(LA_PH),     NULL_ASCKY,     PLA(LA_RR),     NULL_ASCKY,
-	PLA(LA_TH),     NULL_ASCKY,     NULL_ASCKY,     PLA(LA_WX),     
-	NULL_ASCKY,     PLA(LA_YX),     NULL_ASCKY,     NULL_ASCKY,
+	PLA(E_PH),     NULL_ASCKY,     PLA(E_RR),     NULL_ASCKY,
+	PLA(E_TH),     NULL_ASCKY,     NULL_ASCKY,     PLA(E_WX),     
+	NULL_ASCKY,     PLA(E_YX),     NULL_ASCKY,     NULL_ASCKY,
 	PLA(S1),       NULL_ASCKY,     NULL_ASCKY,     PLA(SIL),
 
 /* 0x60 */
 	
-	PLA(S2),       PLA(LA_A),      PLA(LA_B),      NULL_ASCKY,
-	PLA(LA_D),      PLA(LA_E),      PLA(LA_F),      PLA(LA_G),      
-	NULL_ASCKY,     PLA(LA_I),      PLA(LA_J),      PLA(LA_K),      
-	PLA(LA_L),      PLA(LA_M),      PLA(LA_N),      PLA(LA_O),      
+	PLA(S2),       PLA(E_A),      PLA(E_B),      NULL_ASCKY,
+	PLA(E_D),      PLA(E_E),      PLA(E_F),      PLA(E_G),      
+	NULL_ASCKY,     PLA(E_I),      PLA(E_J),      PLA(E_K),      
+	PLA(E_L),      PLA(E_M),      PLA(E_N),      PLA(E_O),      
 
 /* 0x70 */
 	
-	PLA(LA_P),      PLA(LA_Q),      PLA(LA_R),              PLA(LA_S),      
-	PLA(LA_T),      PLA(LA_U),      PLA(LA_V),              PLA(LA_W),              
-	NULL_ASCKY,     PLA(LA_Y),      PLA(LA_Z),              NULL_ASCKY,
+	PLA(E_P),      PLA(E_Q),      PLA(E_R),              PLA(E_S),      
+	PLA(E_T),      PLA(E_U),      PLA(E_V),              PLA(E_W),              
+	NULL_ASCKY,     PLA(E_Y),      PLA(E_Z),              NULL_ASCKY,
 	NULL_ASCKY,     NULL_ASCKY,     PLA(BLOCK_RULES),      NULL_ASCKY
 };
 
@@ -241,30 +238,27 @@ unsigned char   la_arpa[] = {
 	0,      0,             /* 99  = */
 
 
-	'~',	' ',	/* BLOCK_RULES =	~	*/
-	'=',	' ',	/* S3 =  			=	*/
-	'`',	' ',	/* S2 = 			` 	*/
-	'\'',	' ',	/* S1 =				' 	*/
-	'\"',	' ',	/* SEMPH =			"   */
-	'/',	' ',	/* HAT_RISE  = 		/	*/
-	'\\',	' ',	/* HAT_FALL  = 		\	*/
-	'/',	'\\',	/* HAT_RF  = 		<	*/
-	'-',	' ',	/* SBOUND  =		-	*/
-	'*',	' ',	/* MBOUND  = 		*	*/
-	'#',	' ',	/* HYPHEN  = 		#	*/
-	' ',	' ',	/* WBOUND  = 	 		*/
-	'(',	' ',	/* PPSTART =		(	*/
-	')',	' ',	/* VPSTART = 		)	*/
-	';',	' ',	/* RELSTART  = 		;	*/
-	',',	' ',	/* COMMA  =			,	*/
-	'.',	' ',	/* PERIOD =			.	*/
-	'?',	' ',	/* QUEST  =			?	*/
-	'!',	' ',	/* EXCLAIM  = 		!	*/
-	'+',	' ',	/* NEW_PARAGRAPH =	+	*/
-	'^',	' ',	/* SPECIALWORD =	^	*/
-	'&',	' ',	/* LINKRWORD =		&	*/
-	'>',	' '		/* DOUBLCONS =		>	*/
-};			       
+	'~',    ' ',           /* BLOCK_RULES =  ~      */
+	'=',    ' ',           /* S3 =           =      */
+	'`',    ' ',           /* S2 =           `      */
+	'\'',   ' ',           /* S1 =           '      */
+	'\"',	' ',	       /* SEMPH =	 " */
+	'/',    ' ',           /* HAT_RISE  =    /      */
+	'\\',   ' ',           /* HAT_FALL  =    \      */
+	'/',    '\\',          /* HAT_RF  =      <      */
+	'-',    ' ',           /* SBOUND  =      -       */
+	'*',    ' ',           /* MBOUND  =      *      */
 
+	'#',    ' ',           /* HYPHEN  =      #      */
+	' ',    ' ',           /* WBOUND  =             */
+	'(',    ' ',           /* PPSTART =      (      */
+	')',    ' ',           /* VPSTART =      )      */
+	';',    ' ',           /* RELSTART  =    ;      */
+	',',    ' ',           /* COMMA  =       ,      */
+	'.',    ' ',           /* PERIOD =       .      */
+	'?',    ' ',           /* QUEST  =       ?      */
+	'!',    ' ',           /* EXCLAIM  =     !      */
+	'+',    ' '            /* NEW_PARAGRAPH = +     */
+};                             
 #endif
 

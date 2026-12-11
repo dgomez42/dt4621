@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *
- *                           Copyright (c)
- *    Copyright © 2000-2001 Force Computers, Inc. A Solectron Company. All rights reserved.
+ *                           Coryright (c)
  *    © Digital Equipment Corporation 1996, 1997 All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computer Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -66,20 +65,13 @@
  * 0025 EAB		02/10/1997		Adjust the timing section of the code to make it more of a common code base
  * 0026 EAB		02/11/1997		Adjust the timing based on Barabara's perception it was slightly fast
  * 0027	MGS		08/26/1997		Merged in fasttalk
- * 0028 EAB     10/7/1997         Modified to improve slow speaking rates(< 75 wpm)
- * 0029	EAB		10/13/1997		Removed redundant checks and obsolete code
+ * 0028 EAB     10/7/97         Modified to improve slow speaking rates(< 75 wpm)
+ * 0029	EAB		10/13/97		Removed redundant checks and obsolete code
  *								also comment the dummy rate check code.(checked in deadstop() call in ph_task.c)						
- * 0030	EAB		12/12/1997		adjust speak rate for UK_English
- * 0031 EAB		2/3/1997		Needed to re-adjust speaking rate after tuning BATS 589
- * 0032 EAB		03/20/1998      German speedup no longer needed after tuning eab 3/20/98 
+ * 0030	EAB		12/12/97		adjust speak rate for UK_English
+ * 0031 EAB		2/3/97			Needed to re-adjust speaking rate after tuning BATS 589
+ * 0032 EAB		3/20/98         German speedup no longer needed after tuning eab 3/20/98 
 								Rate will be calibrated later
- * 0033 EAB     02/3/1999		EAB First pass at tuning refernece rate for x timed rythm
- * 0034 EAB		02/10/1999		EAB slow down slighlty for release later check durations......
- * 0035	CHJ		07/20/2000		Added French
- * 0036 CAB		10/18/2000		Changed copyright info and formatted comments
- * 0037	MGS		01/18/2001		Removed arg1 arg2 and arg3 from calculations
- * 0038 EAB 	03/13/2000		TUning towards 4.61 release
- * 0039 CAB		03/16/2001		Fixed copyright info to conform
  */
 /* #define MSDBG4 */
 /* #define MSDBG5 */
@@ -114,9 +106,9 @@
  * Tables located in language specific files
  * P_US_ROM.C, P_SP_ROM.C, P_GR_ROM.C
  */
-//extern short *inhdr;	   /* Inherent duration for each phone */
-//extern short *mindur;	   /* Minimum duration for each phone  */
-extern short *featb;	   /* Phonetic features                */
+extern short inhdr[];	   /* Inherent duration for each phone */
+extern short mindur[];	   /* Minimum duration for each phone  */
+extern short featb[];	   /* Phonetic features                */
 
 
 #define   BASE_ASP			500
@@ -170,29 +162,12 @@ static void init_timing (LPTTS_HANDLE_T phTTS)
 	PKSD_T                  pKsd_t = phTTS->pKernelShareData;
 	PDPH_T                  pDph_t = phTTS->pPHThreadData;
 	PDPHSETTAR_ST           pDphsettar = pDph_t->pSTphsettar;
-	int temp2,temp3;
 	
 	if (pKsd_t->sprate != pDphsettar->sprlast)
 	{
 	/* eab 2/10/97 These are older limits no need noit to have all have same limits
 	the US and Spanish used to be 120 and 550*/
-		// 033 EAB     2/3/99			EAB First pass at tuning refernece rate for x timed rythm
-#ifdef ENGLISH 
-	pDph_t->timeref=13000/pKsd_t->sprate; //stressed timed language
-#endif
-#ifdef GERMAN
-	pDph_t->timeref=13000/pKsd_t->sprate; //stressed timed language
-	pKsd_t->sprate = pKsd_t->sprate - 10;
-#endif
-#ifdef SPANISH
-		pDph_t->timeref=6000/pKsd_t->sprate; //syllable timed language
-		pKsd_t->sprate = pKsd_t->sprate - 10;
-#endif
-#ifdef FRENCH
-	if (pKsd_t->sprate < 120) pKsd_t->sprate = 120;
-    if (pKsd_t->sprate > 350) pKsd_t->sprate = 350;
-	pDph_t->timeref=6000/pKsd_t->sprate; //stressed timed language
-#endif
+	pDph_t->timeref=4000/pKsd_t->sprate;
 
 
 /* EAB/GL  10/19/1997,  dummy checking, rate have been checked in deadstop() call in ph_task.c
@@ -213,9 +188,6 @@ static void init_timing (LPTTS_HANDLE_T phTTS)
 		{
 			pDphsettar->sprat0 = pKsd_t->sprate;
         }
-#ifdef SPANISH
-		pDphsettar->sprat0 = pKsd_t->sprate-12; //slow down slightly per CHRIS
-#endif
 #ifdef ENGLISH_UK
 		/*eab 12/12/97 adjust so that 200 is "normal speaking
 		rate as measured with real speakers 2/3/98 further adjustment needed this
@@ -228,11 +200,6 @@ static void init_timing (LPTTS_HANDLE_T phTTS)
 			pDphsettar->sprat0=65;
 #endif
 /* German speedup no longer needed after tuning eab 3/20/98 Rate will be calibrated later*/
-/* still slightly too slow so I will speed up here eab 2/14/900 */
-#ifdef GERMAN
-	pDphsettar->sprat0 += 30;
-#endif
-	
 #ifdef SLOWTALK
 		/*EAB 9/97 AT slower speeds unvoice glotal stops should be added rather than
 		sounding like a retard rate goes below 100 sprat0 doesn't*/
@@ -247,28 +214,32 @@ static void init_timing (LPTTS_HANDLE_T phTTS)
 		/* Effect of speaking rate on additive pauses (sprat1) */
 		if (pDphsettar->sprat0 >= 180)
 		{
-			temp3 = 220;
-			temp2 = 425 - pDphsettar->sprat0;
+			pDph_t->arg3 = 220;
+	
+
+		pDph_t->arg2 = 425 - pDphsettar->sprat0;
+
+
 		}
 		else
 		{
-			temp3 = 120;
-			temp2 = 300 - pDphsettar->sprat0;
+			pDph_t->arg3 = 120;
+			pDph_t->arg2 = 300 - pDphsettar->sprat0;
 
 		}
-		//pDph_t->arg1 = FRAC_ONE;
-		if (temp2 < 0)
-			temp2 = 1;
-		pDphsettar->sprat1 = muldv (FRAC_ONE, temp2, temp3);
+		pDph_t->arg1 = FRAC_ONE;
+		if (pDph_t->arg2 < 0)
+			pDph_t->arg2 = 1;
+		pDphsettar->sprat1 = muldv (pDph_t->arg1, pDph_t->arg2, pDph_t->arg3);
 
 		/* Effect of sp. rate on compressible part of seg dur (sprat2) */
 		if (pDphsettar->sprat0 > 180)
 		{
-			temp2 = 460 - pDphsettar->sprat0;
-			temp3 = 280;
-			if (temp2 <= 0)
-				temp2 = 1;
-			pDphsettar->sprat2 = muldv (FRAC_ONE, temp2, temp3);
+			pDph_t->arg2 = 460 - pDphsettar->sprat0;
+			pDph_t->arg3 = 280;
+			if (pDph_t->arg2 <= 0)
+				pDph_t->arg2 = 1;
+			pDphsettar->sprat2 = muldv (pDph_t->arg1, pDph_t->arg2, pDph_t->arg3);
 		}
 		else
 		{
@@ -279,8 +250,8 @@ static void init_timing (LPTTS_HANDLE_T phTTS)
 
 	/* nrises_sofar = 0; *//* Number of accent rises in clause sofar  */
 	pDph_t->longcumdur = 0;
-	/* pholas = GEN_SIL; *//* Moved to phtiming() */
-	/* fealas = featb[GEN_SIL]; *//* Moved to phtiming() */
+	/* pholas = SIL; *//* Moved to phtiming() */
+	/* fealas = featb[SIL]; *//* Moved to phtiming() */
 	/* struclas = 0; *//* Moved to phtiming() */
 	/* emphasissw = FALSE;  *//* Moved to phtiming() */
 }
@@ -374,98 +345,4 @@ void prphdurs (PDPH_T pDph_t)
 #endif /* VERBOSE */
 }
 /***************************end of ph_timng.c*********************************/
-int min_timing(LPTTS_HANDLE_T phTTS, int phone)
-{
-
-extern short us_mindur[];
-extern short gr_mindur[];
-extern short la_mindur[];
-extern short sp_mindur[];
-extern short uk_mindur[];
-extern short fr_mindur[];
-
-	int tmp;
-	tmp = phone & PFONT;
-	if((phone & PVALUE) >= 100 )
-		return(0);
-	if(tmp == PFUSA<<PSFONT)
-	{
-		return(us_mindur[phone & PVALUE]);
-	}
-	else if(tmp == PFUK<<PSFONT)
-	{
-		return(uk_mindur[phone & PVALUE]);
-	}
-	else if(tmp == PFGR<<PSFONT)
-	{
-		return(gr_mindur[phone & PVALUE]);
-	}
-	else if(tmp == PFLA<<PSFONT)
-	{
-		return(la_mindur[phone & PVALUE]);
-	}
-	else if(tmp == PFSP<<PSFONT)
-	{
-		return(sp_mindur[phone & PVALUE]);
-	}
-	else if(tmp == PFFR<<PSFONT)
-	{
-		return(fr_mindur[phone & PVALUE]);
-	}
-	else 
-	{
-#ifdef _DEBUG
-	printf("OH MY GOD! THEY'VE KILLED KENNY\n");
-#endif
-	return(us_mindur[phone & PVALUE]);
-	}    
-}
-
-int inh_timing(LPTTS_HANDLE_T phTTS, int phone)
-{
-extern short us_inhdr[];
-extern short uk_inhdr[];
-extern short gr_inhdr[];
-extern short la_inhdr[];
-extern short sp_inhdr[];
-extern short fr_inhdr[];
-
-	int tmp;
-	tmp = phone & PFONT;
-	if((phone & PVALUE) >= 100 )
-		return(0);
-	if(tmp == PFUSA<<PSFONT)
-	{
-		tmp=phone & PVALUE;
-		return(us_inhdr[tmp/*phone & PVALUE*/]);
-	}
-	else if(tmp == PFUK<<PSFONT)
-	{
-		return(uk_inhdr[phone & PVALUE]);
-	}
-	else if(tmp == PFGR<<PSFONT)
-	{
-		return(gr_inhdr[phone & PVALUE]);
-	}
-	else if(tmp == PFLA<<PSFONT)
-	{
-		return(la_inhdr[phone & PVALUE]);
-	}
-	else if(tmp == PFSP<<PSFONT)
-	{
-		return(sp_inhdr[phone & PVALUE]);
-	}
-	else if(tmp == PFFR<<PSFONT)
-	{
-		return(fr_inhdr[phone & PVALUE]);
-		//when we have french change to fr_
-	}
-	else 
-	{
-#ifdef _DEBUG
-	printf("OH MY GOD! THEY'VE KILLED KENNY\n");
-#endif
-	return(us_inhdr[phone & PVALUE]);
-	}    
-}
 

@@ -1,8 +1,7 @@
 /*
  ***********************************************************************
  *                                                                      
- *                           Copyright ©                              
- *    Copyright © 2000 Force Computer, Inc., a Solectron company. All rights reserved.
+ *                           Coryright (c)                              
  *    © Digital Equipment Corporation 1996, 1997. All rights reserved.        
  *                                                                      
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.    
@@ -10,10 +9,10 @@
  *    (c) (1) (ii) of DFARS 252.227-7013, or in FAR 52.227-19, or in FAR
  *    52.227-14 Alt. III, as applicable.                                
  *                                                                      
- *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    This software is proprietary to and embodies the confidential     
+ *    technology of Digital Equipment Corporation and other parties.    
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an        
  *    authorized sublicensor.                                            
  *                                                                       
  *********************************************************************** 
@@ -31,8 +30,6 @@
  * 001  DR/GL	07/21/1997		Created, Copied from l_us_ad1.c
  * 002  GL      09/24/1997      BATS#470  Add LDS debug switch 
  * 003  GL      11/04/1997      Tune UK allophone R rule 
- * 004	MGS		04/13/2000		Changes for integrated phoneme set 
- * 005 	CAB		10/18/2000		Changed copyright info
  * 
  */
 
@@ -69,55 +66,55 @@ int ls_adju_cluster(int f, int s)
 {
 	switch (f) 
 	{
-		case UK_P:
-			if (s==UK_LL || s==UK_R)
+		case P:
+			if (s==LL || s==R)
 				return (TRYS);
 			break;
 	
-		case UK_B:
-			if (s==UK_LL || s==UK_R)
+		case B:
+			if (s==LL || s==R)
 				return (OK);
 			break;
 
-		case UK_F:
-			if (s ==UK_R)
+		case F:
+			if (s ==R)
 				return (TRYS);
-			if (s ==UK_LL)
+			if (s ==LL)
 				return (OK);
 			break;
 	
-		case UK_T:
-			if (s ==UK_R)
+		case T:
+			if (s ==R)
 				return (TRYS);
-			if (s ==UK_W)
+			if (s ==W)
 				return (OK);
 			break;
 
-		case UK_D:
-		case UK_TH:
-			if (s==UK_W || s==UK_R)
+		case D:
+		case TH:
+			if (s==W || s==R)
 				return (OK);
 			break;
 	
-		case UK_K:
-			if (s==UK_W || s==UK_LL || s==UK_R)
+		case K:
+			if (s==W || s==LL || s==R)
 				return (TRYS);
 			break;
 	
-		case UK_G:
-			if (s==UK_W || s==UK_LL || s==UK_R)
+		case G:
+			if (s==W || s==LL || s==R)
 				return (OK);
 			break;
 	
-		case UK_S:
-			if (s==UK_W || s==UK_LL || s==UK_P || s==UK_T || s==UK_K
-			||  s==UK_M || s==UK_N  || s==UK_F)
+		case S:
+			if (s==W || s==LL || s==P || s==T || s==K
+			||  s==M || s==N  || s==F)
 				return (OK);
 			break;
 
-		case UK_SH:
-			if (s==UK_W || s==UK_LL || s==UK_R || s==UK_P || s==UK_T
-			||  s==UK_M || s==UK_N)
+		case SH:
+			if (s==W || s==LL || s==R || s==P || s==T
+			||  s==M || s==N)
 				return (OK);
 	} /* 	switch (f) */
 	return (ILLEGAL);
@@ -219,15 +216,15 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		 * [x][l] => [L] / - +, [-Stress]
 		 * [|][l] => [L] / - +, [-Stress]
 		 */
-		if (sthis==SUN && (ph1==UK_AX || ph1==UK_IX)) 
+		if (sthis==SUN && (ph1==AX || ph1==IX)) 
 		{
 			pp2 = pp1->p_fp;
-			if (pp2->p_sphone == UK_LL
+			if (pp2->p_sphone == LL
 			&& (pp2->p_flag&PFSYLAB) == 0
 			&& (pp2->p_fp->p_flag&PFMORPH) != 0) 
 			{
 				ls_adju_del_phone(pLts_t,pp2);
-				pp1->p_sphone = UK_EL;
+				pp1->p_sphone = EL;
 				pp1 = pp1->p_fp;
 				continue;
 			}
@@ -238,25 +235,25 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		 */
 
 		if (sthis != SUN
-		&& (ph1==UK_LL)
+		&& (ph1==LL)
 		&& ls_adju_is_obs(pp1->p_bp) != FALSE
 		&& (pp1->p_fp->p_flag&PFMORPH) != 0) 
 		{
-			pp1->p_sphone = UK_EL;
+			pp1->p_sphone = EL;
 			pp1 = pp1->p_fp;
 			continue;
 		}
 		/*
 		 * [x][r] => [R]	/ - [+stress]	(urge)(bird)(heard)
 		 */
-		if (ph1 == UK_AX
-		&& (pp2=pp1->p_fp)->p_sphone == UK_R
+		if (ph1 == AX
+		&& (pp2=pp1->p_fp)->p_sphone == R
 		&& (pp2->p_flag&PFSYLAB) == 0
 		&& sleft == SUN
 		&& sthis != SUN) 
 		{
 			ls_adju_del_phone(pLts_t,pp2);
-			pp1->p_sphone = UK_RR;
+			pp1->p_sphone = RR;
 			pp1 = pp1->p_fp;
 			continue;
 		}
@@ -267,17 +264,17 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		 * [x][=][r] => [x][=][r]	(around)
 		 * [x][r][=][r] => [x][=][r]	(arrange)
 		 */
-		if (ph1 == UK_AX
-		&& (pp2=pp1->p_fp)->p_sphone == UK_R
+		if (ph1 == AX
+		&& (pp2=pp1->p_fp)->p_sphone == R
 		&& (pp2->p_flag&PFSYLAB) == 0)
 		{
 			ls_adju_del_phone(pLts_t,pp2);
-			if ((pp2=pp1->p_fp)->p_sphone == UK_R)
+			if ((pp2=pp1->p_fp)->p_sphone == R)
 			{
 				if ((pp2->p_flag&PFSYLAB) == 0)
 				{
 					ls_adju_del_phone(pLts_t,pp2);
-					pp1->p_sphone = UK_RR;
+					pp1->p_sphone = RR;
 				}
 /*
 				if ((pp2->p_flag&PFSYLAB) == 0)
@@ -289,7 +286,7 @@ void ls_adju_allo2(PLTS_T pLts_t)
 			} 
 			else
 			{
-				pp1->p_sphone = UK_RR;
+				pp1->p_sphone = RR;
 			}
 				pp1 = pp1->p_fp;
 				continue;
@@ -299,15 +296,15 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		 * [n] => [n][y] / - [u][L] +
 		 */
 		/* 06 Hack.						*/
-		if (ph1 == UK_N) 
+		if (ph1 == N) 
 		{
-		 	if ((pp2=pp1->p_fp)->p_sphone == UK_UW) 
+		 	if ((pp2=pp1->p_fp)->p_sphone == UW) 
 		 	{
-		  		if ((pp3=pp2->p_fp)->p_sphone == UK_EL) 
+		  		if ((pp3=pp2->p_fp)->p_sphone == EL) 
 		  		{
 		   			if ((pp3->p_fp->p_flag&PFMORPH) != 0) 
 		   			{
-						if (ls_adju_ins_phone(pLts_t,pp2, UK_Y, SIL, SNONE) == FALSE)
+						if (ls_adju_ins_phone(pLts_t,pp2, Y, SIL, SNONE) == FALSE)
 							return;
 						pp1 = pp2;
 						continue;
@@ -318,11 +315,11 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		/*
 		 * [n] => [G] / - {[k],[g]}
 		 */
-		if (ph1 == UK_N
-		&& ((pp2=pp1->p_fp)->p_sphone==UK_K || pp2->p_sphone==UK_G)
+		if (ph1 == N
+		&& ((pp2=pp1->p_fp)->p_sphone==K || pp2->p_sphone==G)
 		&& (pp2->p_flag&PFSYLAB) == 0) 
 		{
-			pp1->p_sphone = UK_NX;
+			pp1->p_sphone = NX;
 			pp1 = pp1->p_fp;
 			continue;	
 		}
@@ -337,15 +334,15 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		 *	      / - [|][s][t] +
 		 *	      / - [|][d] +
 		 */
-		if (ph1==UK_G || ph1==UK_K) 
+		if (ph1==G || ph1==K) 
 		{
-			if (ph1 == UK_G)		/* [g] => [J]		*/
-				ph1 = UK_JH;
+			if (ph1 == G)		/* [g] => [J]		*/
+				ph1 = JH;
 			else				/* [k] => [s]		*/
-				ph1 = UK_S;
+				ph1 = S;
 			pp2 = pp1->p_fp;
-			if (pp2->p_sphone == UK_AY
-			&& (pp2=pp2->p_fp)->p_sphone == UK_Z
+			if (pp2->p_sphone == AY
+			&& (pp2=pp2->p_fp)->p_sphone == Z
 			&& (pp2->p_fp->p_flag&PFMORPH) != 0) 
 			{
 				pp1->p_sphone = ph1;
@@ -354,10 +351,10 @@ void ls_adju_allo2(PLTS_T pLts_t)
 			} /*if (pp2->p_sphone == AY */
 			else
 			{ 
-				if (pp2->p_sphone == UK_IX) 
+				if (pp2->p_sphone == IX) 
 				{
 					pp2 = pp2->p_fp;
-					if (pp2->p_sphone == UK_D
+					if (pp2->p_sphone == D
 					&& (pp2->p_fp->p_flag&PFMORPH) != 0) 
 					{
 						pp1->p_sphone = ph1;
@@ -365,10 +362,10 @@ void ls_adju_allo2(PLTS_T pLts_t)
 						continue;
 					}
 					/* 06 Hack.				*/
-					if (pp2->p_sphone == UK_Z) {
-				 		if ((pp3=pp2->p_fp)->p_sphone == UK_AX) 
+					if (pp2->p_sphone == Z) {
+				 		if ((pp3=pp2->p_fp)->p_sphone == AX) 
 				 		{
-				  			if ((pp3=pp3->p_fp)->p_sphone == UK_M) 
+				  			if ((pp3=pp3->p_fp)->p_sphone == M) 
 				  			{
 				   				if ((pp3->p_fp->p_flag&PFMORPH) != 0) 
 				   				{
@@ -380,9 +377,9 @@ void ls_adju_allo2(PLTS_T pLts_t)
 				 		}
 					}
 					/* 06 Hack.				*/
-					if (pp2->p_sphone == UK_S) 
+					if (pp2->p_sphone == S) 
 					{
-				 		if ((pp3=pp2->p_fp)->p_sphone == UK_T) 
+				 		if ((pp3=pp2->p_fp)->p_sphone == T) 
 				 		{
 				  			if ((pp3->p_fp->p_flag&PFMORPH) != 0) 
 				  			{
@@ -398,18 +395,18 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		/*
 		 * D rules.
 		 */
-		if (ph1 == UK_D) 
+		if (ph1 == D) 
 		{
 			/*
 			 * [d] => [J] / - [u][l] +
 			 * [d] => [J] / - [u][L] +
 			 */
-			if ((pp2=pp1->p_fp)->p_sphone == UK_UW
-			&& ((pp2=pp2->p_fp)->p_sphone == UK_LL
-			|| pp2->p_sphone == UK_EL)
+			if ((pp2=pp1->p_fp)->p_sphone == UW
+			&& ((pp2=pp2->p_fp)->p_sphone == LL
+			|| pp2->p_sphone == EL)
 			&& (pp2->p_fp->p_flag&PFMORPH) != 0) 
 			{
-				pp1->p_sphone = UK_JH;
+				pp1->p_sphone = JH;
 				pp1 = pp1->p_fp;
 				continue;
 			}
@@ -417,35 +414,35 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		/*
 		 * S rules.
 		 */
-		if (ph1 == UK_S) 
+		if (ph1 == S) 
 		{
 			/*
 			 * [k][s] => [g][z] / [|] - [+Voc,+Stress]
 			 */
-			if ((pp2=pp1->p_bp)->p_sphone == UK_K
-			&& pp2->p_bp->p_sphone == UK_IX
+			if ((pp2=pp1->p_bp)->p_sphone == K
+			&& pp2->p_bp->p_sphone == IX
 			&& sleft == SUN
 			&& ls_adju_is_voc(pp1->p_fp) != FALSE
 			&& sthis != SUN) 
 			{
-				pp2->p_sphone = UK_G;
-				pp1->p_sphone = UK_Z;
+				pp2->p_sphone = G;
+				pp1->p_sphone = Z;
 				continue;
 			}
 			/*
 			 * [s][s] => [S] / - [u] +
 			 */
 			/* 06 Hack.					*/
-			if ((pp2=pp1->p_bp)->p_sphone == UK_S) 
+			if ((pp2=pp1->p_bp)->p_sphone == S) 
 			{
-			 	if ((pp3=pp1->p_fp)->p_sphone == UK_UW) 
+			 	if ((pp3=pp1->p_fp)->p_sphone == UW) 
 			 	{
 			  		if ((pp3->p_fp->p_flag&PFMORPH) != 0) 
 			  		{
 						if ((pp2->p_flag&PFSYLAB) != 0)
 							return;
 						ls_adju_del_phone(pLts_t,pp2);
-						pp1->p_sphone = UK_SH;
+						pp1->p_sphone = SH;
 						pp1 = pp1->p_fp;
 						continue;
 			  		}
@@ -455,18 +452,18 @@ void ls_adju_allo2(PLTS_T pLts_t)
 			 * [s][i] => [S] / - [x][s] +
 			 */
 			/* 06 Hack.					*/
-			if ((pp2=pp1->p_fp)->p_sphone == UK_IY) 
+			if ((pp2=pp1->p_fp)->p_sphone == IY) 
 			{
-			 	if ((pp3=pp2->p_fp)->p_sphone == UK_AX) 
+			 	if ((pp3=pp2->p_fp)->p_sphone == AX) 
 			 	{
-			 		if ((pp4=pp3->p_fp)->p_sphone == UK_S) 
+			 		if ((pp4=pp3->p_fp)->p_sphone == S) 
 			 		{
 					   	if ((pp4->p_fp->p_flag&PFMORPH) != 0) 
 					   	{
 							if ((pp2->p_flag&PFSYLAB) != 0)
 								return;
 							ls_adju_del_phone(pLts_t,pp2);
-							pp1->p_sphone = UK_SH;
+							pp1->p_sphone = SH;
 							pp1 = pp1->p_fp;
 							continue;
 			 		  	}
@@ -478,22 +475,22 @@ void ls_adju_allo2(PLTS_T pLts_t)
 		/*
 		 * T rules.
 		 */
-		if (ph1 == UK_T) 
+		if (ph1 == T) 
 		{
 			pp2 = pp1->p_fp;
 			/*
 			 * [t] => [C] / - [j][r][i] +
 			 */
-			if (pp2->p_sphone == UK_UR) 
+			if (pp2->p_sphone == UR) 
 			{
 				pp3 = pp2->p_fp;
-				if (pp3->p_sphone == UK_R) 
+				if (pp3->p_sphone == R) 
 				{
-				 	if ((pp4=pp3->p_fp)->p_sphone == UK_IY) 
+				 	if ((pp4=pp3->p_fp)->p_sphone == IY) 
 				 	{
 				   		if ((pp4->p_fp->p_flag&PFMORPH) != 0) 
 				   		{
-								pp1->p_sphone = UK_CH;
+								pp1->p_sphone = CH;
 								pp1 = pp1->p_fp;
 								continue;
 				   		}
@@ -504,21 +501,21 @@ void ls_adju_allo2(PLTS_T pLts_t)
 			 * [t] => [C] / - [u][L] +
 			 * [t] => [C] / - [u] +
 			 */
-			if (pp2->p_sphone == UK_UW) 
+			if (pp2->p_sphone == UW) 
 			{
 				pp3 = pp2->p_fp;
 				if ((pp3->p_flag&PFMORPH) != 0) 
 				{
-					pp1->p_sphone = UK_CH;
+					pp1->p_sphone = CH;
 					pp1 = pp1->p_fp;
 					continue;
 				}
 				/* 06 Hack.				*/
-				if (pp3->p_sphone == UK_EL) 
+				if (pp3->p_sphone == EL) 
 				{
 				 	if ((pp3->p_fp->p_flag&PFMORPH) != 0) 
 				 	{
-						pp1->p_sphone = UK_CH;
+						pp1->p_sphone = CH;
 						pp1 = pp1->p_fp;
 						continue;
 				 	}
@@ -530,25 +527,25 @@ void ls_adju_allo2(PLTS_T pLts_t)
 			}	/* if (pp2->p_sphone == UW)*/ 
 			else 
 			{
-				if (pp2->p_sphone == UK_IY) 
+				if (pp2->p_sphone == IY) 
 				{
 					pp3 = pp2->p_fp;
-					if (pp3->p_sphone == UK_AX
+					if (pp3->p_sphone == AX
 					&& (pp3->p_fp->p_flag&PFMORPH) != 0) 
 					{
 						if ((pp2->p_flag&PFSYLAB) != 0)
 							return;
 						ls_adju_del_phone(pLts_t,pp2);
-						pp1->p_sphone = UK_SH;
+						pp1->p_sphone = SH;
 						pp1 = pp1->p_fp;
 						continue;
 					}
 					/* 06 Hack.				*/
-					if (pp3->p_sphone == UK_EY) {
-				 	if ((pp4=pp3->p_fp)->p_sphone == UK_T) {
-				  	if ((pp4=pp4->p_fp)->p_sphone == UK_AX) {
+					if (pp3->p_sphone == EY) {
+				 	if ((pp4=pp3->p_fp)->p_sphone == T) {
+				  	if ((pp4=pp4->p_fp)->p_sphone == AX) {
 				   	if ((pp4->p_fp->p_flag&PFMORPH) != 0) {
-						pp1->p_sphone = UK_SH;
+						pp1->p_sphone = SH;
 						pp1 = pp1->p_fp;
 						continue;
 				   	}

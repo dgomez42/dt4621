@@ -2,7 +2,6 @@
  ***********************************************************************
  *
  *                           Copyright (c)
- *	  Copyright © 2000 Force Computers, Inc., a Solectron Company. All rights reserved.
  *    © Digital Equipment Corporation 1995. All rights reserved.
  *
  *    Restricted Rights: Use, duplication, or disclosure by the U.S.
@@ -11,9 +10,9 @@
  *    52.227-14 Alt. III, as applicable.
  *
  *    This software is proprietary to and embodies the confidential
- *    technology of Force Computers Incorporated and other parties.
+ *    technology of Digital Equipment Corporation and other parties.
  *    Possession, use, or copying of this software and media is authorized
- *    only pursuant to a valid written license from Force or an
+ *    only pursuant to a valid written license from Digital or an
  *    authorized sublicensor.
  *
  ***********************************************************************
@@ -32,9 +31,6 @@
  *	002	MGS		2/26/1996	added missing comma after entry 0xD4
  *	003	DR/GL	10/01/1996	modified from usa_type.tab
  *	004	GL		11/23/1998	BATS#824 added missing : for upper case extend character
- * 	005	MGS		10/05/2000	Redhat 6.2 and linux warning removal
- *  006 CAB		10/16/2000	Changed copyright info
- *  007	CAB		03/21/2001	Edit comment for {,[,},]
  */
 
 unsigned char _far *uk_type[] =	{
@@ -51,12 +47,12 @@ unsigned char _far *uk_type[] =	{
 	"",
         "b'Ex",                                  /* bell */
 	"b'@k*spes",			/* backspace */
-     //	"hBr|z'BntL*t@b",	/* horizontal tab */
+     /*	"hBr|z'BntL*t@b",	/* horizontal tab */
 	"t@b",          		/* tab */
 	"l'An*fid",				/* line feed */
 	"v'Rt|kL*t@b",			/* vertical tab */
 	"f'cm*fid",				/* form feed */
-     //	"k'@r|J*r|t'Rn",	/* carriage return */
+     /*	"k'@r|J*r|t'Rn",	/* carriage return */
 	"'Entx",              	/* enter */
 	"",
 	"",
@@ -152,9 +148,9 @@ unsigned char _far *uk_type[] =	{
 	":'Eks",			/* Upper case X */
 	":w'A",				/* Upper case Y */
 	":z'Ed",			/* Upper case Z */
-	"l'Eft skw'K#br`@k|t",		/* Left square bracket */
+	"l'Eft skw'K#br`@k|t",		/* Left bracket */
 	"b'@ksl`@S",		/* Back slash */
-	"r'At skw'K#br`@k|t",		/* Right square bracket */
+	"r'At skw'K#br`@k|t",		/* Right bracket */
 	"k'Erxt",			/* Caret */
 	"'^ndxskc",			/* Underscore */
 
@@ -190,9 +186,9 @@ unsigned char _far *uk_type[] =	{
 	"'Eks",				/* Lower case X */
 	"w'A",				/* Lower case Y */
 	"z'Ed",				/* Lower case Z */
-	"l'Eft k'Rli#br`@k|t",		/* Left curly brace */
+	"l'Eft k'Rli#br`@k|t",		/* Left brace */
 	"v'Rt|kL b'a",		/* Vertical line */
-	"r'At k'Rli#br`@k|t",		/* Right curly brace */
+	"r'At k'Rli#br`@k|t",		/* Right brace */
 	"t'Ildx",			/* Tilde */
 	"",
 
