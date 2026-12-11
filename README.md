@@ -55,4 +55,5 @@ program's folder, or else from the DLL's own folder, so you can replace it with 
 - `dapi/src/API/dt460front.c`: start-up finds the dictionary next to the DLL, the audio device stays open between
   utterances, American text normalization.
 - `dapi/src/dectalk_dt460.def`, `dapi/src/build_dt460.sh`, `dapi/src/sources_dt460.txt`: the build.
-- `nvda_dt460/`: an NVDA add-on that uses the US English DLL.
+- `nvda_dt460/`: the NVDA add-on (US English DLL). The DLL runs in `dthost.exe`, a small 32-bit helper, so the
+  add-on works with 64-bit NVDA 2026 as well as 32-bit NVDA. `make_addon.sh` packs it.
