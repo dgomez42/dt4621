@@ -20,7 +20,7 @@ The rest of the engine (`CMD`, `LTS`, `PH`, `VTM`, `INCLUDE`, `PROTOS`, `KERNEL/
 - no licence check: the DLL runs as soon as it is loaded.
 
 French is not built: there is no DECtalk 4.60 French engine. The original Fonix tree, French included, is kept at
-the tag `fonix-4.62.1-original`.
+commit 453838b (the parent of the first DT460 commit).
 
 ## Building
 
