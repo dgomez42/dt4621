@@ -2,7 +2,8 @@
 # build_dt460.sh [LANG ...] [--rate 11|10] [--timing 40|30]
 #   Builds dectalk.dll (32-bit Windows) from this tree: this version's API/NT/KERNEL wrapper, ROM tables and
 #   transition rules, on the DECtalk 4.60 engine (4.60 text parser, 4.0 intonation, user-guide voices,
-#   Digital phoneme entry, A440 singing with smooth glides, classic Klatt vocal tract). No licence check.
+#   Digital phoneme entry, A440 singing with smooth glides, classic Klatt vocal tract, smooth head size,
+#   speaking rate 20 to 960). No licence check.
 #   LANG = us uk sp la gr (default: all). Output: out_dt460/<lang>/<rate> kHz/dectalk.dll (+ dictionary).
 # Needs Linux x86_64 (or WSL/Docker), curl or wget, tar with xz, sha256sum, perl. Downloads llvm-mingw 20241119
 # once into ./toolchain unless CC is set to an i686-w64-mingw32-clang.

@@ -16,7 +16,13 @@ The rest of the engine (`CMD`, `LTS`, `PH`, `VTM`, `INCLUDE`, `PROTOS`, `KERNEL/
 - Digital phoneme entry (the 4.60 phoneme set and parsing, `[y]` accepted for `[yx]`), none of the later Fonix changes;
 - singing tuned to A440 with smooth glides between notes;
 - the breathiness (BR), laryngealization (LA) and baseline fall (BF) fixes;
-- the classic Klatt vocal tract in every language, with the head-size fix and an output limiter;
+- the classic Klatt vocal tract in every language, with an output limiter;
+- head size that changes smoothly from 65 to 145: each voice keeps its own loudness at every head size, without clipping
+  or squawks (formant bandwidths follow the formants, and formants near the top of the band are widened instead of
+  dropped), while the default voices sound exactly as before;
+- a speaking rate from 20 to 960 words a minute: the phonetics always work between 75 and 180, and faster or slower
+  speech plays the same frames shorter or longer, so fast speech no longer slurs and slow speech adds no extra phrase
+  breaks; pitch and formants stay the same and sung notes keep their length at any rate;
 - no licence check: the DLL runs as soon as it is loaded.
 
 French is not built: there is no DECtalk 4.60 French engine. The original Fonix tree, French included, is kept at

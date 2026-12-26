@@ -1,3 +1,4 @@
+#include "ratesplit.h"
 /**********************************************************************/
 /*                                                                    */
 /*  COPYRIGHT NOTICE                                                  */
@@ -393,6 +394,12 @@ WS_SYSMENU)
 #endif	/* ACCESS32 */
 
 #define  MAX_SPEAKING_RATE  600
+#ifdef RATESPLIT
+#undef MIN_SPEAKING_RATE
+#undef MAX_SPEAKING_RATE
+#define MIN_SPEAKING_RATE RS_MIN
+#define MAX_SPEAKING_RATE RS_MAX
+#endif
 
 
 #define  CMD_PIPE_LENGTH          64
@@ -6418,7 +6425,7 @@ MMRESULT TextToSpeechGetRate( LPTTS_HANDLE_T phTTS,
 	if ( IsBadWritePtr( phTTS, sizeof(phTTS)))
 		return( MMSYSERR_INVALHANDLE );
 	
-	*pdwRate = (DWORD) phTTS->pKernelShareData->sprate ;
+	*pdwRate = (DWORD) phTTS->pKernelShareData->sprate_req ;
 	
 	/********************************************************************/
 	/*  The following range test should never fail, so the error return */
@@ -6482,7 +6489,7 @@ MMRESULT TextToSpeechSetRate( LPTTS_HANDLE_T phTTS,
 	if (( dwRate < MIN_SPEAKING_RATE ) || ( dwRate > MAX_SPEAKING_RATE ))
 		return( MMSYSERR_INVALPARAM );
 	
-	phTTS->pKernelShareData->sprate = (short)dwRate;
+	RS_SET (phTTS->pKernelShareData, dwRate);
 	
 	return( MMSYSERR_NOERROR );
 }
